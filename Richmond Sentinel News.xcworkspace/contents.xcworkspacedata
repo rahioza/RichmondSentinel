@@ -2,7 +2,7 @@
 <Workspace
    version = "1.0">
    <FileRef
-      location = "group:/Users/intelli/Desktop/Projects/RichmondSentinelGit/Richmond Sentinel News.xcodeproj">
+      location = "group:Richmond Sentinel News.xcodeproj">
    </FileRef>
    <FileRef
       location = "group:Pods/Pods.xcodeproj">

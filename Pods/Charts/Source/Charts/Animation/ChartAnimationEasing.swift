@@ -341,7 +341,9 @@ internal struct EasingFunctions
         let s: TimeInterval = 1.70158
         var position: TimeInterval = elapsed / duration
         position -= 1.0
-        return Double( position * position * ((s + 1.0) * position + s) + 1.0 )
+        let innerexp = ((s + 1.0) * position + s)
+        let ans = Double( position * position * innerexp + 1.0 )
+        return ans
     }
     
     internal static let EaseInOutBack = { (elapsed: TimeInterval, duration: TimeInterval) -> Double in

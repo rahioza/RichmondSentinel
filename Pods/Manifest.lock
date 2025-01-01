@@ -12,7 +12,7 @@ PODS:
   - Fabric (1.10.2)
   - FSCalendar (2.8.0)
   - IQKeyboardManagerSwift (6.5.1)
-  - JTAppleCalendar (8.0.3)
+  - JTAppleCalendar (8.0.5)
   - KeychainAccess (3.2.0)
   - Kingfisher (5.8.1):
     - Kingfisher/Core (= 5.8.1)
@@ -84,15 +84,15 @@ SPEC REPOS:
 SPEC CHECKSUMS:
   AACarousel: e0dbd2d3153c56c36df8aa282553f20fc88e132b
   Alamofire: afc3e7c6db61476cb45cdd23fed06bad03bbc321
-  Charts: b1e3a1f5a1c9ba5394438ca3b91bd8c9076310af
-  Crashlytics: 540b7e5f5da5a042647227a5e3ac51d85eed06df
+  Charts: 888b39ae772b3dc79d0a0e659f0419ff9bd3e963
+  Crashlytics: 9220f5bc89e7a618df411b4f639389dbfb0e03d2
   CropViewController: 1aac40093c5739e60d992b04724a55d12a689a4c
   CRRefresh: 1415d4ae06837fa7bb064c44f2e102f3ef517044
   CVCalendar: 1174c1b43c1a258970e14c1e8b19ef4106c5900b
-  Fabric: 706c8b8098fff96c33c0db69cbf81f9c551d0d74
+  Fabric: ea977e3cd9c20425516d3dafd3bf8c941c51223f
   FSCalendar: 3a5ed3636e2ba1b83ebebfcf0c2603105a6f5efe
   IQKeyboardManagerSwift: 9ac7524fad9f9fe9a3b98c927e7772471ca546d2
-  JTAppleCalendar: 932cadea40b1051beab10f67843451d48ba16c99
+  JTAppleCalendar: 16c6501b22cb27520372c28b0a2e0b12c8d0cd73
   KeychainAccess: 3b1bf8a77eb4c6ea1ce9404c292e48f948954c6b
   Kingfisher: de969e451c81ca6c07a454bc36fea84b8b08c3c7
   MBCircularProgressBar: 0b795b722a5eb5b0923822f90474e2576a1a7855
@@ -108,4 +108,4 @@ SPEC CHECKSUMS:
 
 PODFILE CHECKSUM: fea258d1611b4282b08104c4e2805a152b7a0c30
 
-COCOAPODS: 1.9.3
+COCOAPODS: 1.16.2
