@@ -35,7 +35,6 @@
 		434BDBDE2201A7CB002B3A01 /* EmptyViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 434BDBDD2201A7CB002B3A01 /* EmptyViewController.swift */; };
 		434BFF9F22310E0B00AF4FFE /* BannerAdvtTblCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 434BFF9D22310E0B00AF4FFE /* BannerAdvtTblCell.swift */; };
 		434BFFA022310E0B00AF4FFE /* BannerAdvtTblCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 434BFF9E22310E0B00AF4FFE /* BannerAdvtTblCell.xib */; };
-		434BFFA522313DC200AF4FFE /* SquareAdvtTblCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 434BFFA322313DC200AF4FFE /* SquareAdvtTblCell.swift */; };
 		434BFFA622313DC200AF4FFE /* SquareAdvtTblCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 434BFFA422313DC200AF4FFE /* SquareAdvtTblCell.xib */; };
 		434DB757220BF1F4001556E9 /* CouponDetailsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 434DB756220BF1F4001556E9 /* CouponDetailsViewController.swift */; };
 		434DB75A220C3406001556E9 /* HoursListTblCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 434DB758220C3406001556E9 /* HoursListTblCell.swift */; };
@@ -105,6 +104,7 @@
 		43F003082238FB800051B4A4 /* ClsCoupon.swift in Sources */ = {isa = PBXBuildFile; fileRef = 43F003072238FB800051B4A4 /* ClsCoupon.swift */; };
 		68DBA849F50350129394B183 /* Pods_Richmond_Sentinel_News.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A13D2F97786CECECB2BA456C /* Pods_Richmond_Sentinel_News.framework */; };
 		7961CFE18A8B2AE40F3FF1EC /* Pods_Richmond_Sentinel_NewsUITests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 5F26F8154EB145D093EEE039 /* Pods_Richmond_Sentinel_NewsUITests.framework */; };
+		842DB8372D25785700FF85BA /* SquareAdvtTblCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 842DB8362D25785700FF85BA /* SquareAdvtTblCell.swift */; };
 		F22EDC0B71A5C063D8880DEF /* Pods_Richmond_Sentinel_NewsTests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = B07E6196E6CA35E68435D869 /* Pods_Richmond_Sentinel_NewsTests.framework */; };
 /* End PBXBuildFile section */
 
@@ -235,6 +235,7 @@
 		43F003072238FB800051B4A4 /* ClsCoupon.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClsCoupon.swift; sourceTree = "<group>"; };
 		51BC402DA10A0A425B396549 /* Pods-Richmond Sentinel NewsUITests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Richmond Sentinel NewsUITests.release.xcconfig"; path = "Pods/Target Support Files/Pods-Richmond Sentinel NewsUITests/Pods-Richmond Sentinel NewsUITests.release.xcconfig"; sourceTree = "<group>"; };
 		5F26F8154EB145D093EEE039 /* Pods_Richmond_Sentinel_NewsUITests.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_Richmond_Sentinel_NewsUITests.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		842DB8362D25785700FF85BA /* SquareAdvtTblCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = SquareAdvtTblCell.swift; path = "Richmond Sentinel News/Custom Cells/SquareAdvtTblCell.swift"; sourceTree = "<group>"; };
 		8714DB6A390195E048EFE089 /* Pods-Richmond SentinelTests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Richmond SentinelTests.debug.xcconfig"; path = "Pods/Target Support Files/Pods-Richmond SentinelTests/Pods-Richmond SentinelTests.debug.xcconfig"; sourceTree = "<group>"; };
 		9F3AAE6B3428B95F0788DCFA /* Pods-Richmond Sentinel.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Richmond Sentinel.release.xcconfig"; path = "Pods/Target Support Files/Pods-Richmond Sentinel/Pods-Richmond Sentinel.release.xcconfig"; sourceTree = "<group>"; };
 		A13D2F97786CECECB2BA456C /* Pods_Richmond_Sentinel_News.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_Richmond_Sentinel_News.framework; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -409,6 +410,7 @@
 		43A14D5F21EF2C40007D7BC3 = {
 			isa = PBXGroup;
 			children = (
+				842DB8362D25785700FF85BA /* SquareAdvtTblCell.swift */,
 				43A14D6A21EF2C40007D7BC3 /* Richmond Sentinel News */,
 				43A14D7F21EF2C41007D7BC3 /* Richmond SentinelTests */,
 				43A14D8A21EF2C41007D7BC3 /* Richmond SentinelUITests */,
@@ -844,6 +846,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				842DB8372D25785700FF85BA /* SquareAdvtTblCell.swift in Sources */,
 				43F003082238FB800051B4A4 /* ClsCoupon.swift in Sources */,
 				4337857D2226A2D8009FE6F0 /* CustomInfiniteIndicator.swift in Sources */,
 				43737FCA221A70E7008C06C5 /* MoreViewController.swift in Sources */,
@@ -889,7 +892,6 @@
 				436F4CEB223655960005184D /* CalendarViewController.swift in Sources */,
 				434BFF9F22310E0B00AF4FFE /* BannerAdvtTblCell.swift in Sources */,
 				43A4B04C220857A400EAEC22 /* Coupon.swift in Sources */,
-				434BFFA522313DC200AF4FFE /* SquareAdvtTblCell.swift in Sources */,
 				431A845921F9D20200FF1D35 /* CategoryNewsViewController.swift in Sources */,
 				43E11BEE220B08980092449F /* MoreTblCell.swift in Sources */,
 				4357ED6621F983E600B3FA6E /* TabbarVC.swift in Sources */,
