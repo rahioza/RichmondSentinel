@@ -22,7 +22,8 @@ class MoreViewController: UIViewController, UITableViewDelegate, UITableViewData
         
         self.vw_navigation.backgroundColor = UIColor.ColorCodes.navigationbar
         //self.view.backgroundColor = UIColor.ColorCodes.navigationbar
-        self.MoreList = [("Contact Us","Contact"), ("About Us","AboutUs"), ("Place An Ad","Advertising"), ("Privacy Policy", "Privacy"), ("Terms Of Use", "Terms"), ("Settings", "Settings")]
+        //("Step Up Richmond","icon_step_up"),
+        self.MoreList = [("Contact Us","Contact"), ("About Us","AboutUs"), ("Place An Ad","PlaceAnAdv"), ("Privacy Policy", "Privacy"), ("Terms Of Use", "Terms"), ("Settings", "Settings")]
         
         self.tblMoreList.register(UINib.init(nibName: "MoreTblCell", bundle: nil), forCellReuseIdentifier: "MoreTblCell")
         self.tblMoreList.register(UINib.init(nibName: "MoreStaticSettingsTblCell", bundle: nil), forCellReuseIdentifier: "MoreStaticSettingsTblCell")
@@ -136,6 +137,39 @@ class MoreViewController: UIViewController, UITableViewDelegate, UITableViewData
         {
             self.tabBarController?.tabBar.isHidden = true
         }
+        
+//        if(indexPath.row == 0)
+//        {
+//            if(AppDelegate.sharedDelegate().UserEmail.count > 0)
+//            {
+//                if(AppDelegate.sharedDelegate().UserIsVerified == "1")
+//                {
+//                    if(AppDelegate.sharedDelegate().FetchMotionAuthStatus() == "Authorized")
+//                    {
+//                        let DBVC = StoryBoardConstant.SCONTENT_STORYBOARD.instantiateViewController(withIdentifier: "DashboardVC") as! DashboardVC
+//                        self.tabBarController?.tabBar.isHidden = true
+//                        self.navigationController?.pushViewController(DBVC, animated: false)
+//                    }
+//                    else
+//                    {
+//                         self.showErrorAlert(message: "Please allow Motion & Fitness permission for this app from Settings to continue.")
+//                    }
+//                }
+//                else
+//                {
+//                    let vc : EnterVCodeVC = StoryBoardConstant.SCONTENT_STORYBOARD.instantiateViewController(withIdentifier: "EnterVCodeVC") as! EnterVCodeVC
+//                    vc.emailId = AppDelegate.sharedDelegate().UserEmail
+//                    self.tabBarController?.tabBar.isHidden = true
+//                    self.navigationController?.pushViewController(vc, animated: false)
+//                }
+//            }
+//            else
+//            {
+//                let RegVC = StoryBoardConstant.SCONTENT_STORYBOARD.instantiateViewController(withIdentifier: "SignUpVC") as! SignUpVC
+//                self.tabBarController?.tabBar.isHidden = true
+//                self.navigationController?.pushViewController(RegVC, animated: false)
+//            }
+//        }
         
         if(indexPath.row == 0)
         {

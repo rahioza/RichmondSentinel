@@ -150,7 +150,11 @@ class CouponDetailsViewController: UIViewController, UITextFieldDelegate, UITabl
             fontSize = 22.0
         }
         
-        let HeaderTitle = "COUPON ZONE > \(self.CouponCategory.uppercased())"
+        var HeaderTitle = "COUPON ZONE > \(self.CouponCategory.uppercased())"
+        if(self.CouponCategory == "")
+        {
+            HeaderTitle = "COUPON ZONE"
+        }
         let attrText = NSMutableAttributedString(string: HeaderTitle, attributes: [NSAttributedString.Key.font :CustomFont.getHelveticaBoldWithSize(size: fontSize)])
         
         if(HeaderTitle.contains(">"))
@@ -402,7 +406,7 @@ class CouponDetailsViewController: UIViewController, UITextFieldDelegate, UITabl
      // MARK: - tableView methods
     
     func tableView(_ tableView: UITableView, heightForRowAt indexPath: IndexPath) -> CGFloat {
-        return 25.0
+        return UITableView.automaticDimension
     }
     
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {

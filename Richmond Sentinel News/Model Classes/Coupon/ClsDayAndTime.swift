@@ -13,6 +13,7 @@ class ClsDayAndTime: NSObject
 {
     var Day : String = ""
     var Timing : String = ""
+    var TimeSlot : [String] = []
     
     override init() {
         
@@ -24,6 +25,10 @@ class ClsDayAndTime: NSObject
         }
         self.Day = json[DateAndTimingKey.keyDay].stringValue
         self.Timing = json[DateAndTimingKey.keyTiming].stringValue
+        if let timeArray = json[DateAndTimingKey.keyTimeSlot].arrayObject as? [String]
+        {
+            self.TimeSlot = timeArray
+        }
     }
 }
 

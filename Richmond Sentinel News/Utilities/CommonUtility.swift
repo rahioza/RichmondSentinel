@@ -15,6 +15,68 @@ class CommonUtility: NSObject
     
     let soundVal = UserDefaults.standard.string(forKey: "isSoundOn") ?? "true"
     
+    
+    func setStepsCount(str : String)
+    {
+        let encodedData = NSKeyedArchiver.archivedData(withRootObject: str)
+        UserDefaults.standard.set(encodedData, forKey: UserDefaultKey.keyUserStepsCount)
+        UserDefaults.standard.synchronize()
+    }
+    
+    func getStepsCount() -> String
+    {
+        if UserDefaults.standard.object(forKey: UserDefaultKey.keyUserStepsCount) == nil{
+            let encodedData = NSKeyedArchiver.archivedData(withRootObject:  "0")
+            UserDefaults.standard.set(encodedData, forKey: UserDefaultKey.keyUserStepsCount)
+            UserDefaults.standard.synchronize()
+        }
+        let decoded = UserDefaults.standard.object(forKey: UserDefaultKey.keyUserStepsCount) as? Data
+        let decodedData =  try? (NSKeyedUnarchiver.unarchiveTopLevelObjectWithData(decoded!) as! String)
+        //NSKeyedUnarchiver.unarchiveObject(with: decoded! ) as! String
+        return decodedData!
+    }
+    
+    func setIsTutorialShown(str : String)
+    {
+        let encodedData = NSKeyedArchiver.archivedData(withRootObject: str)
+        UserDefaults.standard.set(encodedData, forKey: UserDefaultKey.keyIsTutorialShown)
+        UserDefaults.standard.synchronize()
+    }
+    
+    func getIsTutorialShown() -> String
+    {
+        if UserDefaults.standard.object(forKey: UserDefaultKey.keyIsTutorialShown) == nil{
+            let encodedData = NSKeyedArchiver.archivedData(withRootObject:  "NO")
+            UserDefaults.standard.set(encodedData, forKey: UserDefaultKey.keyIsTutorialShown)
+            UserDefaults.standard.synchronize()
+        }
+        let decoded = UserDefaults.standard.object(forKey: UserDefaultKey.keyIsTutorialShown) as? Data
+        let decodedData =  try? (NSKeyedUnarchiver.unarchiveTopLevelObjectWithData(decoded!) as! String)
+        //NSKeyedUnarchiver.unarchiveObject(with: decoded! ) as! String
+        return decodedData!
+    }
+    
+    func setIsDoNotShowCheckPermissionPopUp(str : String)
+    {
+        let encodedData = NSKeyedArchiver.archivedData(withRootObject: str)
+        UserDefaults.standard.set(encodedData, forKey: UserDefaultKey.keyIsDoNotShowCheckPermissionPopUp)
+        UserDefaults.standard.synchronize()
+    }
+    
+    func getIsDoNotShowCheckPermissionPopUp() -> String
+    {
+        if UserDefaults.standard.object(forKey: UserDefaultKey.keyIsDoNotShowCheckPermissionPopUp) == nil{
+            let encodedData = NSKeyedArchiver.archivedData(withRootObject:  "NO")
+            UserDefaults.standard.set(encodedData, forKey: UserDefaultKey.keyIsDoNotShowCheckPermissionPopUp)
+            UserDefaults.standard.synchronize()
+        }
+        let decoded = UserDefaults.standard.object(forKey: UserDefaultKey.keyIsDoNotShowCheckPermissionPopUp) as? Data
+        let decodedData =  try? (NSKeyedUnarchiver.unarchiveTopLevelObjectWithData(decoded!) as! String)
+        //NSKeyedUnarchiver.unarchiveObject(with: decoded! ) as! String
+        return decodedData!
+    }
+    
+    
     func setUserId(str : String)
     {
         
@@ -195,6 +257,25 @@ class CommonUtility: NSObject
         return decodedData!
     }
     
+    func setLatestSearch(Lsrc : [Int])
+    {
+        let encodedData = NSKeyedArchiver.archivedData(withRootObject: Lsrc)
+        UserDefaults.standard.set(encodedData, forKey: UserDefaultKey.keyLatestSearch)
+        UserDefaults.standard.synchronize()
+    }
+    
+    func getLatestSearch() -> [Int]
+    {
+        if UserDefaults.standard.object(forKey: UserDefaultKey.keyLatestSearch) == nil{
+            let encodedData = NSKeyedArchiver.archivedData(withRootObject: [])
+            UserDefaults.standard.set(encodedData, forKey: UserDefaultKey.keyLatestSearch)
+            UserDefaults.standard.synchronize()
+        }
+        let decoded = UserDefaults.standard.object(forKey: UserDefaultKey.keyLatestSearch) as? Data
+        let decodedData =  try? NSKeyedUnarchiver.unarchiveTopLevelObjectWithData(decoded!) as? [Int]
+        return decodedData!
+    }
+    
     func TabBarAppearanceSetUp()
     {
         UITabBar.appearance().barTintColor = UIColor.white
@@ -213,17 +294,22 @@ class CommonUtility: NSObject
     func setStatusBarAppearance()
     {
         if #available(iOS 13.0, *)
-        {
+        {           
             if((AppDelegate.sharedDelegate().CurrentDevice == "iphone" && UIDevice.current.orientation == .portrait) || (AppDelegate.sharedDelegate().CurrentDevice == "ipad"))
             {
+              
                 //print("FRame here is ........... \(UIApplication.shared.keyWindow?.safeAreaLayoutGuide.layoutFrame)")
                 let frm = UIApplication.shared.keyWindow?.safeAreaLayoutGuide.layoutFrame
+                //let height = UIApplication.shared.keyWindow?.windowScene?.statusBarManager?.statusBarFrame ?? .zero
                 let statusBar1 =  UIView()
                 statusBar1.tag = 18345
+                //statusBar1.frame = UIApplication.shared.statusBarFrame
+                statusBar1.layer.zPosition = 999999
                 statusBar1.frame = CGRect(x: 0,y: 0,width: (frm?.size.width)!,height: (frm?.origin.y)!) //UIApplication.shared.keyWindow?.windowScene?.statusBarManager!.statusBarFrame as! CGRect
                 statusBar1.backgroundColor = UIColor.ColorCodes.statusbar
-
+                
                 UIApplication.shared.keyWindow?.addSubview(statusBar1)
+                   
             }
         }
         else
@@ -360,5 +446,20 @@ class CommonUtility: NSObject
             tabPageViewController.option.unselectedFont = CustomFont.getHelveticaBoldWithSize(size: 15.0)
         }
         tabPageViewController.option.currentBarHeight = 0
+    }
+    
+    
+    func lockOrientation(_ orientation: UIInterfaceOrientationMask)
+    {
+        AppDelegate.sharedDelegate().orientationLock = orientation
+    }
+
+    /// OPTIONAL Added method to adjust lock and rotate to the desired orientation
+    func lockOrientation(_ orientation: UIInterfaceOrientationMask, andRotateTo rotateOrientation:UIInterfaceOrientation)
+    {
+           self.lockOrientation(orientation)
+
+           UIDevice.current.setValue(rotateOrientation.rawValue, forKey: "orientation")
+           UINavigationController.attemptRotationToDeviceOrientation()
     }
 }

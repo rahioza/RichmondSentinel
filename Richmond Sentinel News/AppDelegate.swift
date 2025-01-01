@@ -13,7 +13,8 @@ import CoreLocation
 import KeychainAccess
 import Fabric
 import Crashlytics
-
+import CoreMotion
+import HealthKit
 
  var appDelegate: AppDelegate = UIApplication.shared.delegate as! AppDelegate
 
@@ -33,6 +34,16 @@ class AppDelegate: UIResponder, UIApplicationDelegate, UITabBarControllerDelegat
     var MoreSeparatorArray : [Int] = []
     var UniqueDeviceId : String = ""
     var UserId : String = ""
+    var UserName : String = ""
+    var UserEmail : String = ""
+    var UserMob : String = ""
+    var UserPic : String = ""
+    var UserIsVerified : String = ""
+    var UserJoinedDate : String = Date().toString(dateFormat: "yyyy-MM-dd HH:mm:ss")
+    var CompStartDate : String = ""
+    var CompEndDate : String = ""
+    var LastCompDate : String = ""
+    var NextCompDate : String = ""
     var deviceToken : String = ""
     var allowAllNotificationsSetting : String = ""
     var LocationDetectionSetting : String = ""
@@ -71,20 +82,185 @@ class AppDelegate: UIResponder, UIApplicationDelegate, UITabBarControllerDelegat
     var isLocationChanged = false
     var LastlySelectedIndex = 0
     var CurrentDevice = "iphone"
+    var ArLastSearchedBusiness : [Int] = []
+    var topPadding : CGFloat = 0
+    var bottomPadding : CGFloat = 0
+    let activityManager = CMMotionActivityManager()
+    let pedometer = CMPedometer()
+    var startCount = "0"
+    var currentDate = Date()
+    var todayCount = "0"
+    var todayAllCount = "0"
+    var isUserAuthorizedforMotion = false
+    /// set orientations you want to be allowed in this property by default
+    var orientationLock = UIInterfaceOrientationMask.all
+    var blockRotation: Bool = false
+    var isTutorialShown = "NO"
+    var IsDoNotShowCheckPermissionPopUp = "NO"
     
+    var healthStore = HKHealthStore()
+    var isUserAuthorizedforHealthKit = false
+    let healthKitTypes: Set = [ HKObjectType.quantityType(forIdentifier: HKQuantityTypeIdentifier.stepCount)! ]
+    let stepsQuantityType = HKQuantityType.quantityType(forIdentifier: .stepCount)!
+    var LastUserStepsOnServer = "0"
+    var countFetchingSetupDone = false
+   
     //MARK:- Shared Delegate
     class func sharedDelegate() -> AppDelegate
     {
         return appDelegate
     }
     
+//    func application(_ app: UIApplication, open url: URL, options: [UIApplication.OpenURLOptionsKey : Any] = [:]) -> Bool {
+//        print("url is ............=== \(url.absoluteString)")
+////        if(url.absoluteString.lowercased().contains("http://rs.intelligrp.com"))
+////        {
+////            return true
+////        }
+////        else
+////        {
+////            return false
+////        }
+//        return true
+//    }
+    
+    func application(_ application: UIApplication, supportedInterfaceOrientationsFor window: UIWindow?) -> UIInterfaceOrientationMask {
+        if(self.blockRotation)
+        {
+            return .portrait
+        }
+        else
+        {
+            return .allButUpsideDown
+        }
+    }
+    
+    @objc func openArticleSharedLink(AId : String)
+    {
+        if((self.window?.rootViewController as? UITabBarController) != nil)
+        {
+            let NewsDetailVC = StoryBoardConstant.MAIN_STORYBOARD.instantiateViewController(withIdentifier: "NewsDetailsViewController") as! NewsDetailsViewController
+            NewsDetailVC.HeaderTitle = "Shared Story"
+            NewsDetailVC.NewsId = Int(AId)!
+            
+            let tabbarVC = self.window?.rootViewController as! UITabBarController
+            let navVC = tabbarVC.selectedViewController as! UINavigationController
+            tabbarVC.tabBar.isHidden = true
+            navVC.pushViewController(NewsDetailVC, animated: false)
+        }
+        else
+        {
+            self.perform(#selector(openArticleSharedLink(AId:)), with: AId, afterDelay: 1)
+        }
+    }
+    
+    func application(_ application: UIApplication,
+                     continue userActivity: NSUserActivity,
+                     restorationHandler: @escaping ([UIUserActivityRestoring]?) -> Void) -> Bool
+    {
+       //  Get URL components from the incoming user activity.
+        guard userActivity.activityType == NSUserActivityTypeBrowsingWeb,
+            let incomingURL = userActivity.webpageURL,
+            let components = NSURLComponents(url: incomingURL, resolvingAgainstBaseURL: true) else {
+            return false
+        }
+        
+        // Check for specific URL components that you need.
+        guard let path = components.path else {
+//        let params = components.queryItems else {
+            return false
+        }
+        print("path = \(path)")
+        
+//        //https://richmondsentinel.ca/article-detail/13567/man-dies-after-falling-down-stairs
+        let arPaths = path.components(separatedBy: "/")
+        if(arPaths.count > 2)
+        {
+            if(arPaths[1] == "article-detail")
+            {
+                self.openArticleSharedLink(AId: arPaths[2])
+                return true
+            }
+            else
+            {
+                return false
+            }
+        }
+        else
+        {
+            return false
+        }
+        
+//        if let albumName = params.first(where: { $0.name == "albumname" } )?.value,
+//            let photoIndex = params.first(where: { $0.name == "index" })?.value {
+//
+//            print("album = \(albumName)")
+//            print("photoIndex = \(photoIndex)")
+//            return true
+//
+//        } else {
+//            print("Either album name or photo index missing")
+//            return false
+//        }
+    }
+    
     //MARK:- LifeCycle Methods
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
         // Override point for customization after application launch.
-
+        
         if(UIDevice.current.userInterfaceIdiom == .pad)
         {
             CurrentDevice = "ipad"
+        }
+  
+        print("timezone \(TimeZone.current.identifier) and oher is ======= \(NSTimeZone.system) and current date is \(self.currentDate)")
+               
+        if #available(iOS 11.0, *)
+        {
+            let window = UIApplication.shared.windows[0]
+            let orient = UIApplication.shared.statusBarOrientation
+            
+            if (self.CurrentDevice == "ipad")
+            {
+                self.topPadding = window.safeAreaInsets.top
+                self.bottomPadding = window.safeAreaInsets.bottom
+            }
+            else
+            {
+                switch orient
+                {
+                    case .portrait:
+                        self.topPadding = window.safeAreaInsets.top
+                        self.bottomPadding = window.safeAreaInsets.bottom
+                        break
+                        // Do something
+                    case .portraitUpsideDown:
+                        self.topPadding = window.safeAreaInsets.bottom
+                        self.bottomPadding = window.safeAreaInsets.top
+                        break
+                    case .landscapeLeft:
+                        self.topPadding = window.safeAreaInsets.left
+                        self.bottomPadding = window.safeAreaInsets.right
+                        if(self.topPadding == 0 && self.bottomPadding == 0)
+                        {
+                            self.topPadding = 20
+                        }
+                        break
+                    case .landscapeRight:
+                        self.topPadding = window.safeAreaInsets.right
+                        self.bottomPadding = window.safeAreaInsets.left
+                        if(self.topPadding == 0 && self.bottomPadding == 0)
+                        {
+                            self.topPadding = 20
+                        }
+                        break
+                    default:
+                        // Do something else
+                        self.topPadding = window.safeAreaInsets.top
+                        self.bottomPadding = window.safeAreaInsets.bottom
+                        break
+                }
+            }
         }
         
         Fabric.with([Crashlytics.self])
@@ -100,6 +276,9 @@ class AppDelegate: UIResponder, UIApplicationDelegate, UITabBarControllerDelegat
         
         self.BookmarkSortOptions = CommonUtility.shared.setUpSortOption()
         self.SearchSortOptions = CommonUtility.shared.setUpSortOption()
+        //self.ArLastSearchedBusiness = CommonUtility.shared.getLatestSearch()
+        self.isTutorialShown = CommonUtility.shared.getIsTutorialShown()
+        self.IsDoNotShowCheckPermissionPopUp = CommonUtility.shared.getIsDoNotShowCheckPermissionPopUp()
         
         self.allowAllNotificationsSetting = CommonUtility.shared.getAllowAllNotificationSettings()
 //        if(self.allowAllNotificationsSetting == "")
@@ -140,8 +319,25 @@ class AppDelegate: UIResponder, UIApplicationDelegate, UITabBarControllerDelegat
             self.CallgetAllCategoryList()
             self.isSoundAlertOn = CommonUtility.shared.getIsSoundAlertOn()
         }
-        
+                
         NotificationCenter.default.addObserver(self, selector: #selector(AppDelegate.rotated), name: UIDevice.orientationDidChangeNotification, object: nil)
+        
+        NotificationCenter.default.addObserver(self, selector: #selector(AppDelegate.timeChanged), name: UIApplication.significantTimeChangeNotification, object: nil)
+        
+        NotificationCenter.default.addObserver(self, selector: #selector(AppDelegate.timeChanged), name: .NSCalendarDayChanged, object: nil)
+        
+//        let calendar = Calendar.current
+//
+//        let now = Calendar.current.date(byAdding: .day, value: 1, to: Date())
+//        let date = calendar.date(
+//              bySettingHour: 17,
+//              minute: 27,
+//              second: 0,
+//              of: Date())!
+//
+//          let timer = Timer(fireAt: date, interval: 0, target: self, selector: #selector(AppDelegate.timeChanged), userInfo: nil, repeats: true)
+//
+//        RunLoop.main.add(timer, forMode: RunLoop.Mode.common)
         
 //        let notificationOption = launchOptions?[.remoteNotification]
 //
@@ -158,6 +354,68 @@ class AppDelegate: UIResponder, UIApplicationDelegate, UITabBarControllerDelegat
 //        }
         
         return true
+    }
+    
+    @objc func timeChanged()
+    {
+        print("^^^^^^^^^ Triggered and comp end date is \(self.CompEndDate) and next comp date is \(self.NextCompDate)")
+        if(UIDevice.current.userInterfaceIdiom == .phone)
+        {
+            //let today = Date() // Date(timeInterval: -86400, since: Date())
+            //let tomorrow = Date() // Date(timeInterval: 86400, since: Date())
+            self.resetDataForNextDay()
+        }
+    }
+
+    func resetDataForNextDay()
+    {
+        //let diff = Date().interval(ofComponent: .day, fromDate: self.currentDate)
+        let isSame = (self.currentDate.toString(dateFormat: "yyyy-MM-dd") == Date().toString(dateFormat: "yyyy-MM-dd"))
+        print("Different between is \(isSame) date is \(Date()) and current date value is \(self.currentDate)")
+        print("Different between string date is \(Date().toString(dateFormat: "yyyy-MM-dd")) and current date is \(self.currentDate.toString(dateFormat: "yyyy-MM-dd"))")
+        if(!isSame && self.isUserAuthorizedforMotion == true && self.UserIsVerified == "1" && self.FetchHealthAuthStatus() != "")
+        {
+            let dateFormatter = DateFormatter()
+            dateFormatter.dateFormat = "yyyy-MM-dd HH:mm:ss"
+            var isCompChanges = false
+             //"next_competition_date": 2021-09-10 00:00:00,
+            if(self.CompEndDate.count > 0)
+            {
+                let Enddt = dateFormatter.date(from: self.CompEndDate)
+                if(self.currentDate.toString(dateFormat: "yyyy-MM-dd") == Enddt!.toString(dateFormat: "yyyy-MM-dd"))
+                {
+                    print("Scored set as 0 from end date match")
+                    CommonUtility.shared.setStepsCount(str: "0")
+                    isCompChanges = true
+                }
+            }
+            if(self.NextCompDate.count > 0)
+            {
+                let nextdt = dateFormatter.date(from: self.NextCompDate)
+                if(Date().toString(dateFormat: "yyyy-MM-dd") == nextdt!.toString(dateFormat: "yyyy-MM-dd"))
+                {
+                    print("Scored set as 0 from next date match")
+                    CommonUtility.shared.setStepsCount(str: "0")
+                    isCompChanges = true
+                }
+            }
+         
+            self.currentDate = Date()
+            self.LastUserStepsOnServer = CommonUtility.shared.getStepsCount()
+            
+            pedometer.stopUpdates()
+                //            self.todayCount = "0"
+                //            self.todayAllCount = "0"
+                //            NotificationCenter.default.post(name: NSNotification.Name(rawValue: NotificationNamesConstant.keyStepsCountUpdated), object: self, userInfo: nil)
+            if(isCompChanges)
+            {
+                self.getLatestCompDates()
+            }
+            else
+            {
+                self.setTotalSteps()
+            }
+        }
     }
     
     @objc func rotated()
@@ -187,14 +445,17 @@ class AppDelegate: UIResponder, UIApplicationDelegate, UITabBarControllerDelegat
                 }
             }
         }
-//        else if #available(iOS 13.0, *), CurrentDevice == "ipad"
-//        {
-//            if let vw = UIApplication.shared.keyWindow?.viewWithTag(18345)
-//            {
-//                vw.setNeedsLayout()
-//                vw.layoutIfNeeded()
-//            }
-//        }
+        else if #available(iOS 13.0, *), CurrentDevice == "ipad"
+        {
+            if let vw = UIApplication.shared.keyWindow?.viewWithTag(18345)
+            {
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.0)
+                {
+                    let frm = UIApplication.shared.keyWindow?.safeAreaLayoutGuide.layoutFrame
+                    vw.frame = CGRect(x: 0,y: 0,width: (frm?.size.width)!,height: (frm?.origin.y)!)
+                }
+            }
+        }
     }
     
     @objc func RedirectToNewsDetails(_ userInfo : NSDictionary)
@@ -257,6 +518,24 @@ class AppDelegate: UIResponder, UIApplicationDelegate, UITabBarControllerDelegat
         }
     }
     
+    @objc func RedirectToEvents(_ userInfo : NSDictionary)
+    {
+        if((self.window?.rootViewController as? UITabBarController) != nil)
+        {
+            let childVC = StoryBoardConstant.SCONTENT_STORYBOARD.instantiateViewController(withIdentifier: "EListVC") as! EListVC
+            childVC.isFromPush = true
+            let tabbarVC = self.window?.rootViewController as! UITabBarController
+            let navVC = tabbarVC.selectedViewController as! UINavigationController
+            tabbarVC.tabBar.isHidden = true
+            navVC.pushViewController(childVC, animated: false)
+//            self.loadTabView()
+        }
+        else
+        {
+            self.perform(#selector(RedirectToEvents(_ :)), with: userInfo, afterDelay: 1)
+        }
+    }
+    
     func applicationWillResignActive(_ application: UIApplication) {
         // Sent when the application is about to move from active to inactive state. This can occur for certain types of temporary interruptions (such as an incoming phone call or SMS message) or when the user quits the application and it begins the transition to the background state.
         // Use this method to pause ongoing tasks, disable timers, and invalidate graphics rendering callbacks. Games should use this method to pause the game.
@@ -269,6 +548,63 @@ class AppDelegate: UIResponder, UIApplicationDelegate, UITabBarControllerDelegat
 
     func applicationWillEnterForeground(_ application: UIApplication) {
         // Called as part of the transition from the background to the active state; here you can undo many of the changes made on entering the background.
+        print("this is called after permission changed")
+//        var isUpdateStopped = false
+//        var isCompChanges = false
+        if(UIDevice.current.userInterfaceIdiom == .phone)
+        {
+            if(self.isUserAuthorizedforMotion == true && self.UserIsVerified == "1" && self.FetchHealthAuthStatus() != "")
+            {
+                
+                //let diff = Date().interval(ofComponent: .day, fromDate: self.currentDate)
+//                let isSame = (self.currentDate.toString(dateFormat: "yyyy-MM-dd") == Date().toString(dateFormat: "yyyy-MM-dd"))
+//                print("Different between is \(isSame) date is \(Date()) and current date value is \(self.currentDate)")
+//                print("Different between string date is \(Date().toString(dateFormat: "yyyy-MM-dd")) and current date is \(self.currentDate.toString(dateFormat: "yyyy-MM-dd"))")
+//                if(!isSame)
+//                {
+//                    let dateFormatter = DateFormatter()
+//                    dateFormatter.dateFormat = "yyyy-MM-dd HH:mm:ss"
+//
+//                    if(self.CompEndDate.count > 0)
+//                    {
+//                        let Enddt = dateFormatter.date(from: self.CompEndDate)
+//                        if(self.currentDate.toString(dateFormat: "yyyy-MM-dd") == Enddt!.toString(dateFormat: "yyyy-MM-dd"))
+//                        {
+//                            print("Scored set as 0 from end date match - relaunch")
+//                            CommonUtility.shared.setStepsCount(str: "0")
+//                            isCompChanges = true
+//                        }
+//                    }
+//                    if(self.NextCompDate.count > 0)
+//                    {
+//                        let nextdt = dateFormatter.date(from: self.NextCompDate)
+//                        if(Date().toString(dateFormat: "yyyy-MM-dd") == nextdt!.toString(dateFormat: "yyyy-MM-dd"))
+//                        {
+//                            print("Scored set as 0 from next date match - relaunch")
+//                            CommonUtility.shared.setStepsCount(str: "0")
+//                            isCompChanges = true
+//                        }
+//                    }
+//                    self.currentDate = Date()
+//                    self.LastUserStepsOnServer = CommonUtility.shared.getStepsCount()
+//                    pedometer.stopUpdates()
+//                    isUpdateStopped = true
+//                }
+                
+//                if(isCompChanges)
+//                {
+//                    self.getLatestCompDates(isFromRalaunch : true, isUpdateStopped : isUpdateStopped)
+//                }
+//                else
+//                {
+                    self.setTotalSteps(isFromRelaunch: true, isUpdateStopped : false)
+//                }
+                
+                //CommonUtility.shared.showErrorAlertOnWindow(message: "enter foreground")
+              
+                NotificationCenter.default.post(name: NSNotification.Name(rawValue: NotificationNamesConstant.keyChartDataUpdated), object: self, userInfo: nil)
+            }
+        }
     }
 
     func applicationDidBecomeActive(_ application: UIApplication) {
@@ -411,11 +747,11 @@ class AppDelegate: UIResponder, UIApplicationDelegate, UITabBarControllerDelegat
             
             if (response.error == nil)
             {
+                print("response here is \(response)")
                 if(response.result[MainResponseCodeConstant.keyResponseCode].intValue == MainResponseCodeConstant.keyResponseCodeOne)
                 {
                     self.UserId = response.result[GetUserResponseKey.keyUserId].stringValue
                     CommonUtility.shared.setUserId(str: self.UserId)
-                    
 //                 if(response.result[GetUserResponseKey.keyAllowAllNotificationSettings].exists())
 //                    {
 //                        self.allowAllNotificationsSetting = response.result[GetUserResponseKey.keyAllowAllNotificationSettings].stringValue
@@ -502,6 +838,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate, UITabBarControllerDelegat
                 {
                     if(response.result[MainResponseCodeConstant.keyResponseCode].intValue == MainResponseCodeConstant.keyResponseCodeOne)
                     {
+                        NotificationCenter.default.post(name: NSNotification.Name(rawValue: NotificationNamesConstant.keyLocationUpdated), object: nil, userInfo: nil)
                     }
                     else
                     {
@@ -527,13 +864,16 @@ class AppDelegate: UIResponder, UIApplicationDelegate, UITabBarControllerDelegat
         }
     }
     
-    
+
     //MARK:- Categories Fetch
     func CallgetAllCategoryList()
     {
        // let param : [String : Any] = [SetUserRequestKey.keyUserId : self.UserId]
+       // let param : [String : Any] = [SetUserRequestKey.keyTodayDate : Date().toString(dateFormat: "yyyy-MM-dd")]
         NetworkUtilities.shared.makePOSTRequest(with: API.baseURL + API.category_list_api, parameters: nil) { (response) in
-            
+            //[UpdateStepsParam.keyTotalSteps : "1"]
+            //CommonUtility.shared.getStepsCount()
+
             if (response.error == nil)
             {
                 if(response.result[MainResponseCodeConstant.keyResponseCode].intValue == MainResponseCodeConstant.keyResponseCodeOne)
@@ -588,7 +928,28 @@ class AppDelegate: UIResponder, UIApplicationDelegate, UITabBarControllerDelegat
                     
                         NotificationCenter.default.post(name: NSNotification.Name(rawValue: NotificationNamesConstant.keyContactInformationFetchedNotification), object: nil, userInfo: nil)
                         
+                        self.UserEmail = response.result[GetUserResponseKey.keyUserEmail].stringValue
+                        self.UserName = response.result[GetUserResponseKey.keyUserName].stringValue
+                        self.UserMob = response.result[GetUserResponseKey.keyUserMob].stringValue
+                        self.UserPic = response.result[GetUserResponseKey.keyUserPic].stringValue
+                        self.UserIsVerified = response.result[GetUserResponseKey.keyIsUserVerified].stringValue
+                        self.UserJoinedDate = response.result[GetUserResponseKey.keyUserJoinedDate].stringValue
+                        print("user joined date is \(self.UserJoinedDate)")
+                        self.CompStartDate = response.result[GetUserResponseKey.keyCompStartDate].stringValue
+                        self.CompEndDate = response.result[GetUserResponseKey.keyCompEndDate].stringValue
+                        self.LastCompDate = response.result[GetUserResponseKey.keyLastCompDate].stringValue
+                        self.NextCompDate = response.result[GetUserResponseKey.keyNextCompDate].stringValue
+                        //response.result[MainResponseListingConstant.keyTotalSteps].stringValue
+//                        self.todayCount = response.result[GetUserResponseKey.keyTodaySteps].stringValue
+//                        self.todayAllCount = self.todayCount
+                        self.LastUserStepsOnServer = response.result[MainResponseListingConstant.keyTotalSteps].stringValue
                         self.loadTabView()
+                        
+                        if(UIDevice.current.userInterfaceIdiom == .phone)
+                        {
+                            self.checkAuthorizationStatus()
+                            self.checkHealthKitAuthorizationStatus()
+                        }
                     }
                 }
                 else if(response.result[MainResponseCodeConstant.keyResponseCode].intValue == MainResponseCodeConstant.keyResponseCodeEleven)
@@ -598,7 +959,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate, UITabBarControllerDelegat
                         {
                           if(response.result[MainResponseCodeConstant.keyResponseCode].intValue == MainResponseCodeConstant.keyResponseCodeOne)
                             {
-                            if(response.result[GetUserResponseKey.keyAuthenticationToken].exists())
+                                if(response.result[GetUserResponseKey.keyAuthenticationToken].exists())
                                 {
                                     self.AuthenticationToken = response.result[GetUserResponseKey.keyAuthenticationToken].stringValue
                                     CommonUtility.shared.setAPIToken(str: self.AuthenticationToken)
@@ -643,6 +1004,325 @@ class AppDelegate: UIResponder, UIApplicationDelegate, UITabBarControllerDelegat
         }
     }
     
+    private func checkAuthorizationStatus() {
+      
+        switch CMMotionActivityManager.authorizationStatus() {
+        case CMAuthorizationStatus.denied:
+//            activityManager.stopActivityUpdates()
+//            pedometer.stopUpdates()
+//            pedometer.stopEventUpdates()
+            print("pedo denied")
+            if(self.UserIsVerified == "1")
+            {
+                 CommonUtility.shared.showErrorAlertOnWindow(message: "Please allow Motion & Fitness permission for this app from Settings to keep counting your steps.")
+            }
+        case CMAuthorizationStatus.authorized:
+            print("pedo authorized")
+
+           self.isUserAuthorizedforMotion = true
+            if(self.UserIsVerified == "1" && self.FetchHealthAuthStatus() != "")
+           {
+               self.setTotalSteps()
+           }
+                                    
+        case .notDetermined:
+            print("pedo not determined yet")
+            
+            self.pedometer.queryPedometerData(from: Date(), to: Date()) {
+                       [weak self] pedometerData, error in
+                       if let error = error {
+                           //self?.on(error: error)
+                           print("error here is --->  \(error.localizedDescription)")
+                            if(self!.UserIsVerified == "1")
+                            {
+                                CommonUtility.shared.showErrorAlertOnWindow(message: "Please allow Motion & Fitness permission for this app from Settings to keep counting your steps.")
+                            }
+                       } else if pedometerData != nil {
+                            print("succes for ---> steps fetch")
+                            self!.isUserAuthorizedforMotion = true
+                        if(self!.UserIsVerified == "1" && self?.FetchHealthAuthStatus() != "")
+                            {
+                                self?.setTotalSteps()
+                            }
+                       }
+                   }
+            default:break
+        }
+    }
+    
+    func checkHealthKitAuthorizationStatus() {
+       switch self.healthStore.authorizationStatus(for: HKObjectType.quantityType(forIdentifier: HKQuantityTypeIdentifier.stepCount)!)
+       {
+            case HKAuthorizationStatus.sharingDenied:
+               print("health denied")
+                                  
+                   self.healthStore.requestAuthorization(toShare: nil, read: self.healthKitTypes) { (bool, error) in
+                       if (bool) {}
+                   }
+           
+            case HKAuthorizationStatus.sharingAuthorized:
+                self.isUserAuthorizedforMotion = true
+            case HKAuthorizationStatus.notDetermined:
+                print("health not determined yet")
+                   // Check for Authorization
+                self.healthStore.requestAuthorization(toShare: nil, read: self.healthKitTypes) { (bool, error) in
+                    if (bool) {
+                        if(self.UserIsVerified == "1" )
+                        {
+                            self.setTotalSteps()
+                        }
+                       // Authorization Successful
+                        //DispatchQueue.main.async {
+                           if(self.healthStore.authorizationStatus(for: HKObjectType.quantityType(forIdentifier: HKQuantityTypeIdentifier.stepCount)!) == HKAuthorizationStatus.sharingAuthorized)
+                           {
+                               self.isUserAuthorizedforHealthKit = true
+                           }
+                           else
+                           {
+                                print("ask user to accept")
+                           }
+                        //}
+                    } // end if
+                } // end of checking authorization
+                                                       
+            default:break
+        }
+    }
+   
+    func FetchHealthAuthStatus()-> String
+    {
+        switch self.healthStore.authorizationStatus(for: HKObjectType.quantityType(forIdentifier: HKQuantityTypeIdentifier.stepCount)!)
+        {
+            case HKAuthorizationStatus.sharingAuthorized:
+               self.isUserAuthorizedforHealthKit = true
+               return "Authorized"
+            case HKAuthorizationStatus.sharingDenied:
+               return "Denied"
+            default:
+               return ""
+        }
+    }
+
+    func FetchMotionAuthStatus()-> String
+    {
+        switch CMMotionActivityManager.authorizationStatus()
+        {
+            case CMAuthorizationStatus.authorized:
+                self.isUserAuthorizedforMotion = true
+                return "Authorized"
+            case CMAuthorizationStatus.denied:
+                return "Denied"
+            default:
+                return ""
+        }
+    }
+    
+//    last 7 days count is 1949.0 and e date is 08-Mar-2021 and enddate is 07-Apr-2021 and total is 1949
+//    last 7 days count is 868.0 and e date is 07-Apr-2021 and enddate is 07-May-2021 and total is 2817
+//    last 7 days count is 255.0 and e date is 07-May-2021 and enddate is 06-Jun-2021 and total is 3072
+//    last 7 days count is 755.0 and e date is 06-Jun-2021 and enddate is 06-Jul-2021 and total is 3827
+    
+//    last 7 days count is 1949.0 and e date is 08-Mar-2021 and enddate is 07-Apr-2021 and total is 1949
+//    last 7 days count is 868.0 and e date is 07-Apr-2021 and enddate is 07-May-2021 and total is 2817
+//    last 7 days count is 255.0 and e date is 07-May-2021 and enddate is 06-Jun-2021 and total is 3072
+//    last 7 days count is 801.0 and e date is 06-Jun-2021 and enddate is 06-Jul-2021 and total is 3873
+        
+    func setTotalSteps(isFromRelaunch : Bool = false, isUpdateStopped : Bool = false)
+    {
+        var total = 0
+        let endDate = Date()
+        //let endDate = Calendar.current.date(byAdding: DateComponents(day: 0), to: now)!
+        let dateFormatter = DateFormatter()
+        dateFormatter.dateFormat = "yyyy-MM-dd HH:mm:ss"
+        var fetchStepsFrom = self.CompStartDate
+        if(self.CompStartDate.count == 0)
+        {
+            fetchStepsFrom = self.LastCompDate
+            if(self.LastCompDate.count == 0)
+            {
+                if(self.UserJoinedDate.count == 0)
+                {
+                    self.UserJoinedDate = Date().toString(dateFormat: "yyyy-MM-dd HH:mm:ss")
+                }
+                fetchStepsFrom = self.UserJoinedDate
+            }
+        }
+        print("fetchStepsFrom date is \(fetchStepsFrom)")
+        let startOfSevenDaysAgo = Calendar.current.startOfDay(for: dateFormatter.date(from: fetchStepsFrom)!) //self.UserJoinedDate
+        let startOfEndDay = Calendar.current.startOfDay(for: endDate)
+        let predicate = HKQuery.predicateForSamples(withStart: startOfSevenDaysAgo, end: startOfEndDay, options: .strictStartDate)
+        
+        print("end date is \(startOfEndDay.toString(dateFormat: "dd-MMM-yyyy"))")
+        
+        // SET TODAY STEP
+        var cal = NSCalendar.current
+        var comps = cal.dateComponents([.year , .month , .day , .hour , .minute , .second], from: Date())
+        //var comps = cal.components( fromDate: NSDate())
+        comps.hour = 0
+        comps.minute = 0
+        comps.second = 0
+        let timeZone = NSTimeZone.system
+        cal.timeZone = timeZone
+        let midnightOfToday = cal.date(from: comps)
+
+        if(UIDevice.current.userInterfaceIdiom == .phone)
+        {
+            self.pedometer.queryPedometerData(from: midnightOfToday!, to: Date()) {
+                [weak self] pedometerData, error in
+                if let error = error {
+                    //self?.on(error: error)
+                    self!.setCounts(total: total,isFromRelaunch : isFromRelaunch, isUpdateStopped : isUpdateStopped)
+                    print(error.localizedDescription)
+                } else if let pedometerData = pedometerData {
+                    DispatchQueue.main.async {
+                        if(isFromRelaunch == false || isUpdateStopped == true)
+                        {
+                            self!.todayCount = String(describing: pedometerData.numberOfSteps)
+                        }
+                        self!.todayAllCount = String(describing: pedometerData.numberOfSteps)
+                        print("today steps set as \(self!.todayCount)")
+                        total = Int(self!.todayAllCount)!
+                                            
+                        let query = HKStatisticsQuery(quantityType: self!.stepsQuantityType, quantitySamplePredicate: predicate, options: .cumulativeSum)
+                        { _, result, _ in
+                              
+                            guard let result = result, let sum = result.sumQuantity() else {
+                                print("entered loop but returned from here")
+                                self!.setCounts(total: total,isFromRelaunch : isFromRelaunch, isUpdateStopped : isUpdateStopped)
+                                return
+                            }
+                            
+                            let stepValue = sum.doubleValue(for: HKUnit.count())
+                            total = total + Int(stepValue)
+                            print("last 7 days count is \(stepValue) and e date is \(result.startDate.toString(dateFormat: "dd-MMM-yyyy")) and enddate is \(result.endDate.toString(dateFormat: "dd-MMM-yyyy")) and total is \(total)")
+                            self!.setCounts(total: total, isFromRelaunch : isFromRelaunch, isUpdateStopped : isUpdateStopped)
+                        }
+                        
+                        HKHealthStore().execute(query)
+                        
+                    }
+                }
+            }
+        
+        }
+//       let query = HKStatisticsCollectionQuery.init(quantityType: stepsQuantityType,
+//                                                     quantitySamplePredicate: nil,
+//                                                     options: .cumulativeSum,
+//                                                     anchorDate: startOfSevenDaysAgo,
+//                                                     intervalComponents: DateComponents(day: 30))
+            
+//        query.initialResultsHandler = { query, results, error in
+//            guard let statsCollection = results else {
+//                // Perform proper error handling here...
+//                return
+//            }
+//            print("end date for query is \(endDate.toString(dateFormat: "dd-MMM-yyyy"))")
+//            statsCollection.enumerateStatistics(from: startOfSevenDaysAgo, to: endDate) { statistics, stop in
+//
+//                if let quantity = statistics.sumQuantity() {
+//                    let stepValue = quantity.doubleValue(for: HKUnit.count())
+//                    total = total + Int(stepValue)
+//                    print("last 7 days count is \(stepValue) and e date is \(statistics.startDate.toString(dateFormat: "dd-MMM-yyyy")) and enddate is \(statistics.endDate.toString(dateFormat: "dd-MMM-yyyy")) and total is \(total)")
+//                }
+//            }
+//
+//               ///// SET UP CODE WAS HERE //////////
+//        }
+//
+//        HKHealthStore().execute(query)
+    }
+    
+    func setCounts(total : Int, isFromRelaunch : Bool, isUpdateStopped : Bool = false)
+    {
+        if(isFromRelaunch)
+        {
+            let lastscore = CommonUtility.shared.getStepsCount()
+            if(total > 0 && (total > Int(lastscore)!))
+            {
+                print("steps sets from permission on and total is \(total) and last on server is \(lastscore)------------")
+                CommonUtility.shared.setStepsCount(str: "\(total)")
+                self.startCount =  "\(Int(self.startCount)! + (total - Int(lastscore)!))"
+                NotificationCenter.default.post(name: NSNotification.Name(rawValue: NotificationNamesConstant.keyStepsCountUpdated), object: self, userInfo: nil)
+                self.updateScoreOnServer()
+                NotificationCenter.default.post(name: NSNotification.Name(rawValue: NotificationNamesConstant.keyStepsCountUpdated), object: self, userInfo: nil)
+            }
+            
+            if(isUpdateStopped)
+            {
+                self.StepsSetUp()
+            }
+        }
+        else
+        {
+            if(total > 0 && (total > Int(self.LastUserStepsOnServer)!))
+            {
+                print("steps sets from healthkit and total is \(total) and last on server is \(self.LastUserStepsOnServer)------------")
+                CommonUtility.shared.setStepsCount(str: "\(total)")
+                
+            }
+            else
+            {
+                print("steps sets from last score and total is \(total) and last on server is \(self.LastUserStepsOnServer)------------")
+                CommonUtility.shared.setStepsCount(str:self.LastUserStepsOnServer)
+            }
+            
+            self.updateScoreOnServer()
+            self.StepsSetUp()
+        }
+    }
+    
+    
+    func StepsSetUp()
+    {
+        if(UIDevice.current.userInterfaceIdiom == .phone)
+        {
+//            let dateFormatter = DateFormatter()
+//            dateFormatter.dateFormat = "yyyy-MM-dd HH:mm:ss"
+//            let today = Calendar.current.date(byAdding: DateComponents(day: -1), to: Date())!.toString(dateFormat: "yyyy-MM-dd")
+//            let startDate = today + " 12:00:00"
+//            let endDate = today + " 18:00:00"
+//            self.pedometer.queryPedometerData(from: dateFormatter.date(from: startDate)!, to: dateFormatter.date(from: endDate)!) {
+//                       [weak self] pedometerData, error in
+//                       if let error = error {
+//                           //self?.on(error: error)
+//                           print(error.localizedDescription)
+//                       } else if let pedometerData = pedometerData {
+//                            //let hour = Date().toString(dateFormat: "HH")
+//                            print("===== Total from pedo is \(String(describing: pedometerData.numberOfSteps)) and hour is \(Int("06")!)")
+//                       }
+//                   }
+            
+            self.startCount = CommonUtility.shared.getStepsCount()
+            
+            if CMPedometer.isStepCountingAvailable()
+            {
+                //updateStepsCountLabelUsing(startDate: Date())
+                NotificationCenter.default.post(name: NSNotification.Name(rawValue: NotificationNamesConstant.keyStepsCountUpdated), object: self, userInfo: nil)
+                self.startCountingSteps()
+            }
+        }
+    }
+    
+    private func startCountingSteps() {
+        //
+        pedometer.startUpdates(from: Date()) {
+            [weak self] pedometerData, error in
+            guard let pedometerData = pedometerData, error == nil else { return }
+
+            DispatchQueue.main.async {
+                self!.countFetchingSetupDone = true
+                let LatestCount = (Int(self!.startCount)! + pedometerData.numberOfSteps.intValue)
+                self?.todayAllCount = "\((Int(self!.todayCount)! + pedometerData.numberOfSteps.intValue))"
+                // print ("distance is \(String (describing: pedometerData.distance?.floatValue))") // distance
+               // CommonUtility.shared.showErrorAlertOnWindow(message: "distance is \(String (describing: pedometerData.distance?.floatValue))")
+                //self?.stepsCountLabel.text = ""
+                CommonUtility.shared.setStepsCount(str: "\(LatestCount)")
+                NotificationCenter.default.post(name: NSNotification.Name(rawValue: NotificationNamesConstant.keyStepsCountUpdated), object: self, userInfo: nil)
+                self!.updateScoreOnServer()
+            }
+        }
+    }
+    
     func checkSubCategoryExistAndAdd(catobj : ClsCategory)
     {
         if(catobj.IsDisplayInMore == "1")
@@ -661,15 +1341,27 @@ class AppDelegate: UIResponder, UIApplicationDelegate, UITabBarControllerDelegat
     
     func loadTabView()
     {
-        let tabvc = StoryBoardConstant.MAIN_STORYBOARD.instantiateViewController(withIdentifier: "TabBarVC") as! TabbarVC
-       // self.isLocationChanged = false
-        self.window?.rootViewController = tabvc
-        self.window?.makeKeyAndVisible()
-        if let vw = UIApplication.shared.keyWindow?.viewWithTag(18345)
+        if(self.isTutorialShown == "YES")
         {
-           vw.removeFromSuperview()
+            let tabvc = StoryBoardConstant.MAIN_STORYBOARD.instantiateViewController(withIdentifier: "TabBarVC") as! TabbarVC
+           // self.isLocationChanged = false
+            self.window?.rootViewController = tabvc
+            self.window?.makeKeyAndVisible()
+            if let vw = UIApplication.shared.keyWindow?.viewWithTag(18345)
+            {
+               //vw.removeFromSuperview()
+            }
+            else
+            {
+                CommonUtility.shared.setStatusBarAppearance()
+            }
         }
-        CommonUtility.shared.setStatusBarAppearance()
+        else
+        {
+            let tabvc = StoryBoardConstant.MAIN_STORYBOARD.instantiateViewController(withIdentifier: "CarouselViewController") as! CarouselViewController
+            self.window?.rootViewController = tabvc
+            self.window?.makeKeyAndVisible()
+        }
     }
     
     // MARK:- Location methods
@@ -906,8 +1598,110 @@ class AppDelegate: UIResponder, UIApplicationDelegate, UITabBarControllerDelegat
                 self.updateNotificationSettingsOnServer(status_val)
             })
         }
+    }
+    
+    func updateScoreOnServer()
+    {
+        if(self.UserId != "")
+        {
+            
+            let diff = Date().interval(ofComponent: .day, fromDate: self.currentDate)
+                  //print("Different between is \(diff)")
+            if(diff > 0)
+            {
+              ////////////////////////////TEMPORARY COMMENT NEED TO RESET   self.currentDate = Date()
+//                pedometer.stopUpdates()
+//                self.setTotalSteps()
+                
+//                self.todayCount = "0"
+//                self.todayAllCount = "0"
+//                NotificationCenter.default.post(name: NSNotification.Name(rawValue: NotificationNamesConstant.keyStepsCountUpdated), object: self, userInfo: nil)
+                
+            }
+            print("uploaded total steps is -------------- \(CommonUtility.shared.getStepsCount())")
+            print("time zone is \(TimeZone.current.identifier)")
+            NetworkUtilities.shared.makePOSTRequest(with: API.baseURL + API.update_steps_api, parameters: [UpdateStepsParam.keyTotalSteps : CommonUtility.shared.getStepsCount(), UpdateStepsParam.keyTodaySteps : self.todayAllCount, UpdateStepsParam.keyTodayDate : Date().toString(dateFormat: "yyyy-MM-dd hh:mm a"), UpdateStepsParam.keyTimeZone : TimeZone.current.identifier ])
+            {
+                (response) in
+            
+                if (response.error == nil)
+                {
+                    if(response.result[MainResponseCodeConstant.keyResponseCode].intValue == MainResponseCodeConstant.keyResponseCodeOne)
+                    {
+                        print("score Updated \(CommonUtility.shared.getStepsCount())")
+                        //CommonUtility.shared.showErrorAlertOnWindow(message: "Count : \(self.todayAllCount) and total is \(CommonUtility.shared.getStepsCount())")
+                        //DispatchQueue.main.async(execute: {
+                            // CommonUtility.shared.showErrorAlertOnWindow(message: "count : \(Date().toString(dateFormat: "yyyy-MM-dd hh:mm a"))")
+                        //})
+                    }
+                    else
+                    {
+                      //  CommonUtility.shared.showErrorAlertOnWindow(message: response.result[MainResponseCodeConstant.keyResponseText].stringValue)
+                    }
+                }
+                else
+                {
+//                       if(response.error!.localizedDescription == ErrorMsg.keyTurnOnAppCellularData)
+//                       {
+//                           CommonUtility.shared.showAppCellularDataAlertOnWindow(message: response.error!.localizedDescription)
+//                       }
+//                       else
+//                       {
+//                           CommonUtility.shared.showErrorAlertOnWindow(message: response.error!.localizedDescription)
+//                       }
+                }
+            }
+        }
         
     }
+    
+    func getLatestCompDates(isFromRalaunch : Bool = false, isUpdateStopped : Bool = false)
+    {
+        NetworkUtilities.shared.makePOSTRequest(with: API.baseURL + API.get_competition_dates_api, parameters: nil) { (response) in
+            
+            if (response.error == nil)
+            {
+//                if(response.result[MainResponseCodeConstant.keyResponseCode].intValue == MainResponseCodeConstant.keyResponseCodeOne)
+//                {
+                    self.CompStartDate = response.result[GetUserResponseKey.keyCompStartDate].stringValue
+                    self.CompEndDate = response.result[GetUserResponseKey.keyCompEndDate].stringValue
+                    self.LastCompDate = response.result[GetUserResponseKey.keyLastCompDate].stringValue
+                    self.NextCompDate = response.result[GetUserResponseKey.keyNextCompDate].stringValue
+                    if(self.isFromAppLaunch)
+                    {
+                        self.setTotalSteps(isFromRelaunch: true, isUpdateStopped : isUpdateStopped)
+                    }
+                    else
+                    {
+                        self.setTotalSteps()
+                    }
+//                }
+//                else
+//                {
+//                    if(self.isFromAppLaunch)
+//                    {
+//                        self.setTotalSteps(isFromRelaunch: true, isUpdateStopped : isUpdateStopped)
+//                    }
+//                    else
+//                    {
+//                        self.setTotalSteps()
+//                    }
+//                }
+            }
+            else
+            {
+                if(self.isFromAppLaunch)
+                {
+                    self.setTotalSteps(isFromRelaunch: true, isUpdateStopped : isUpdateStopped)
+                }
+                else
+                {
+                    self.setTotalSteps()
+                }
+            }
+        }
+    }
+    
 
     func application(_ application: UIApplication, didRegisterForRemoteNotificationsWithDeviceToken deviceToken: Data) {
         let deviceTokenString = deviceToken.reduce("", {$0 + String(format: "%02X", $1)})
@@ -943,6 +1737,10 @@ class AppDelegate: UIResponder, UIApplicationDelegate, UITabBarControllerDelegat
             else if(userInfo[PushNotificationKeysConstant.keyType] as! String == PushNotificationKeysConstant.keyTypeCoupon)
             {
                 self.RedirectToCouponDetails(userInfo as NSDictionary)
+            }
+            else if(userInfo[PushNotificationKeysConstant.keyType] as! String == PushNotificationKeysConstant.keyTypeEvent)
+            {
+                self.RedirectToEvents(userInfo as NSDictionary)
             }
         }
         print("sent dictionary information is \(userInfo)")

@@ -9,18 +9,14 @@
 import Foundation
 import SwiftyJSON
 
-class ClsCategory : NSObject
+class ClsUser : NSObject
 {
-    var CategoryId : Int!
-    var CategoryName : String!
-    var ParentId : Int!
-    var Childs : [ClsCategory] = []
-    var Level : String!
-    var IsActualCategory : String!
-    var IsDisplayInMenu : String!
-    var IsDisplayInMore : String!
-    var IsNotificationOn : String!
-    var IconImage : String!
+    var UserId : Int!
+    var UserName : String!
+    var UserEmail : String!
+    var UserProfilePic : String!
+    var UserRank : String!
+    var TotalSteps : String!
     
     
     override init() {
@@ -31,15 +27,11 @@ class ClsCategory : NSObject
         if json.isEmpty{
             return
         }
-        self.CategoryId = json[CategoryKeys.CategoryId].intValue
-        self.CategoryName = json[CategoryKeys.CategoryName].stringValue
-        self.ParentId = json[CategoryKeys.ParentId].intValue
-        self.Level = json[CategoryKeys.Level].stringValue
-        self.IsActualCategory = json[CategoryKeys.IsActualCategory].stringValue
-        self.IsDisplayInMenu = json[CategoryKeys.IsDisplayInMenu].stringValue
-        self.IsDisplayInMore = json[CategoryKeys.IsDisplayInMore].stringValue
-        self.IsNotificationOn = json[CategoryKeys.IsNotificationOn].stringValue
-        self.IconImage = json[CategoryKeys.IconImage].stringValue
-        self.Childs = json[CategoryKeys.Childs].arrayValue.compactMap(ClsCategory.init)
+        self.UserId = json[UserKeys.UserId].intValue
+        self.UserName = json[UserKeys.UserName].stringValue
+        self.UserEmail = json[UserKeys.UserEmail].stringValue
+        self.UserProfilePic = json[UserKeys.UserProfilePic].stringValue
+        self.UserRank = json[UserKeys.UserRank].stringValue
+        self.TotalSteps = json[UserKeys.TotalSteps].stringValue
     }
 }

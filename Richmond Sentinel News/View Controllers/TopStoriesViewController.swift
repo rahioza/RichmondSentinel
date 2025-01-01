@@ -51,8 +51,7 @@ class TopStoriesViewController: UIViewController,AACarouselDelegate, UITableView
         self.tblNews.register(UINib.init(nibName: "SquareAdvtTblCell", bundle: nil), forCellReuseIdentifier: "SquareAdvtTblCell")
         self.tblNews.register(UINib.init(nibName: "BannerAdvtTblCell", bundle: nil), forCellReuseIdentifier: "BannerAdvtTblCell")
         self.tblNews.register(UINib.init(nibName: "SquarePadAdvtTblCell", bundle: nil), forCellReuseIdentifier: "SquarePadAdvtTblCell")
-        
-        
+                
         self.carouselView.delegate = self
         
         let bound = UIScreen.main.bounds
@@ -96,8 +95,8 @@ class TopStoriesViewController: UIViewController,AACarouselDelegate, UITableView
         self.tblNews.tableHeaderView = self.tblHeaderView
     }
     
-    override func viewDidLayoutSubviews() {
-        
+    override func viewDidLayoutSubviews()
+    {
        //
         let bound = UIScreen.main.bounds
         var wd = bound.size.width
@@ -421,7 +420,7 @@ class TopStoriesViewController: UIViewController,AACarouselDelegate, UITableView
     
     @objc func ChangeAds(timer: Timer!) {
        // let info = timer.userInfo as Any
-        print("method called")
+       // print("method called")
         
         if(self.BannerAdvsArray.count > 0)
         {

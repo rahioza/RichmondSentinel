@@ -14,6 +14,7 @@ class OurTeamClCell: UICollectionViewCell {
     @IBOutlet weak var lblDesignation: UILabel!
     @IBOutlet weak var lblName: UILabel!
     @IBOutlet weak var imgMember: UIImageView!
+    
     override func awakeFromNib() {
         super.awakeFromNib()
        // contentView.translatesAutoresizingMaskIntoConstraints = false

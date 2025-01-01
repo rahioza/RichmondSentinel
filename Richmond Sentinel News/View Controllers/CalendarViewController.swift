@@ -42,14 +42,16 @@ class CalendarViewController: UIViewController, FSCalendarDataSource, FSCalendar
             self.btnDone_width.constant = 40
         }
         
+      
         //let height: CGFloat = UIDevice.current.model.hasPrefix("iPad") ? 400 : 300
        //FSCalendar(frame: CGRect(x: 0, y: self.vw_navigation.frame.origin.y + self.vw_navigation.frame.size.height, width: self.view.bounds.width, height: height))
         self.cl_view.dataSource = self
         self.cl_view.delegate = self
+        //self.cl_view.setScope(.week, animated: false)
         self.cl_view.backgroundColor = UIColor.white
         //self.view.addSubview(calendar)
         self.calendar = self.cl_view
-        
+        //self.calendar.setScope(.week, animated: true)
         self.calendar.allowsMultipleSelection = true
         self.calendar.today = nil
         

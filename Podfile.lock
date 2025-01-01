@@ -1,16 +1,24 @@
 PODS:
   - AACarousel (1.1.1)
   - Alamofire (4.9.0)
+  - Charts (3.6.0):
+    - Charts/Core (= 3.6.0)
+  - Charts/Core (3.6.0)
   - Crashlytics (3.14.0):
     - Fabric (~> 1.10.2)
+  - CropViewController (2.5.2)
   - CRRefresh (1.1.3)
+  - CVCalendar (1.7.0)
   - Fabric (1.10.2)
   - FSCalendar (2.8.0)
   - IQKeyboardManagerSwift (6.5.1)
+  - JTAppleCalendar (8.0.3)
   - KeychainAccess (3.2.0)
   - Kingfisher (5.8.1):
     - Kingfisher/Core (= 5.8.1)
   - Kingfisher/Core (5.8.1)
+  - MBCircularProgressBar (0.3.5)
+  - MonthYearPicker (4.0.2)
   - ReachabilitySwift (4.3.1)
   - SDWebImage (5.2.2):
     - SDWebImage/Core (= 5.2.2)
@@ -25,13 +33,19 @@ PODS:
 DEPENDENCIES:
   - AACarousel
   - Alamofire
+  - Charts
   - Crashlytics
+  - CropViewController
   - CRRefresh
+  - CVCalendar (~> 1.7.0)
   - Fabric
   - FSCalendar
   - IQKeyboardManagerSwift
+  - JTAppleCalendar
   - KeychainAccess
   - Kingfisher
+  - MBCircularProgressBar
+  - MonthYearPicker (~> 4.0.2)
   - ReachabilitySwift
   - SDWebImage
   - SVProgressHUD
@@ -45,13 +59,19 @@ SPEC REPOS:
   trunk:
     - AACarousel
     - Alamofire
+    - Charts
     - Crashlytics
+    - CropViewController
     - CRRefresh
+    - CVCalendar
     - Fabric
     - FSCalendar
     - IQKeyboardManagerSwift
+    - JTAppleCalendar
     - KeychainAccess
     - Kingfisher
+    - MBCircularProgressBar
+    - MonthYearPicker
     - ReachabilitySwift
     - SDWebImage
     - SVProgressHUD
@@ -64,13 +84,19 @@ SPEC REPOS:
 SPEC CHECKSUMS:
   AACarousel: e0dbd2d3153c56c36df8aa282553f20fc88e132b
   Alamofire: afc3e7c6db61476cb45cdd23fed06bad03bbc321
+  Charts: b1e3a1f5a1c9ba5394438ca3b91bd8c9076310af
   Crashlytics: 540b7e5f5da5a042647227a5e3ac51d85eed06df
+  CropViewController: 1aac40093c5739e60d992b04724a55d12a689a4c
   CRRefresh: 1415d4ae06837fa7bb064c44f2e102f3ef517044
+  CVCalendar: 1174c1b43c1a258970e14c1e8b19ef4106c5900b
   Fabric: 706c8b8098fff96c33c0db69cbf81f9c551d0d74
   FSCalendar: 3a5ed3636e2ba1b83ebebfcf0c2603105a6f5efe
   IQKeyboardManagerSwift: 9ac7524fad9f9fe9a3b98c927e7772471ca546d2
+  JTAppleCalendar: 932cadea40b1051beab10f67843451d48ba16c99
   KeychainAccess: 3b1bf8a77eb4c6ea1ce9404c292e48f948954c6b
   Kingfisher: de969e451c81ca6c07a454bc36fea84b8b08c3c7
+  MBCircularProgressBar: 0b795b722a5eb5b0923822f90474e2576a1a7855
+  MonthYearPicker: 91f77106e6806d8c93c69e943ab0795fd420657f
   ReachabilitySwift: 4032e2f59586e11e3b0ebe15b167abdd587a388b
   SDWebImage: 5fcdb02cc35e05fc35791ec514b191d27189f872
   SVProgressHUD: 1428aafac632c1f86f62aa4243ec12008d7a51d6
@@ -80,6 +106,6 @@ SPEC CHECKSUMS:
   UIScrollView-InfiniteScroll: 3ef456bcbe759c19f510a383cff96e6647c98c98
   youtube-ios-player-helper-swift: 51a3c5325317c8271d0c7985c1bbe5a252ffb2fd
 
-PODFILE CHECKSUM: 603566cd34abf517f4ac06990ce8b7791603e97f
+PODFILE CHECKSUM: fea258d1611b4282b08104c4e2805a152b7a0c30
 
-COCOAPODS: 1.8.1
+COCOAPODS: 1.9.3

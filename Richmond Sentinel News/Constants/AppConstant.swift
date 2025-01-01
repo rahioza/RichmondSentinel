@@ -27,7 +27,12 @@ struct AdvertisementType
 struct API
 {
     //static let baseURL = "http://richmondsentinel.intelligrp.com/api/"
-    static let baseURL = "https://richmondsentinel.ca/api/"
+    /////////// This is original static let baseURL = "https://richmondsentinel.ca/api/"
+    //static let baseURL = "http://intelligrp.com/richmond_sentinel/public/api/"
+    
+    //static let baseURL = "https://richmondsentinel.ca/api/"
+    //This is latest URL .................
+    static let baseURL = "http://rs.intelligrp.com/api/"
     //static let baseURL = "https://canadasentinel.ca/richmondsentinel/public/api/"
     //static let baseURL = "http://192.168.1.43/api/"
     static let category_list_api = "category-list"
@@ -50,6 +55,22 @@ struct API
     static let get_videos_list_api = "get-videos"
     static let get_video_details_api = "video-by-id"
     static let update_sound_alert_api = "update-notification-alert"
+    static let get_directory_list_api = "business-list"
+    static let get_directory_search_list_api = "search-list"
+    static let get_business_details_api = "business-by-id"
+    static let get_event_list = "event-list"
+    static let get_event_list_by_date = "event-list-by-date"
+    static let get_event_details = "event-by-id"
+    static let search_all_data_api = "search-all-data"
+    static let register_step_api = "register-stepup"
+    static let resend_code_api = "resend-verification-code"
+    static let verify_code_api = "verify-code"
+    static let update_steps_api = "update-steps"
+    static let users_steps_listing_api = "steps-leaderboard"
+    static let steps_Statictics_api = "steps-statistics"
+    static let update_profile_api = "update-avatar"
+    static let update_user_data_api = "update-user-data"
+    static let get_competition_dates_api = "get-competition-dates"
 }
 
 struct ErrorMsg
@@ -83,6 +104,49 @@ struct StaticContentResponseKeys
     static let keyGoogleMapUrl = "google_map_url"
 }
 
+struct RegisterParam
+{
+    static let keyName = "name"
+    static let keyEmailId = "email"
+    static let keyMobile = "phoneNo"
+    static let keyIsAvatarDeleted = "isAvatarDeleted"
+    static let keyIsExist = "is_exist"
+}
+
+struct UpdateStepsParam
+{
+    static let keyTotalSteps = "totalSteps"
+    static let keyTodaySteps = "todaySteps"
+    static let keyTodayDate = "stepDatetime"
+    static let keyTimeZone = "timezone"
+}
+
+struct GetStatisticsParam {
+    static let keyDuration = "duration"
+    static let keyStartDate = "start_date"
+    static let keyEndDate = "end_date"
+}
+
+struct ResendCodeParam
+{
+    static let keyEmailId = "email"
+}
+
+struct ChangeEmailMobileParam
+{
+    static let keyName = "name"
+    static let keyValue = "value"
+    static let keyTypeEmail = "email"
+    static let keyTypeMobile = "phoneNo"
+    static let keyIsExist = "is_exist"
+}
+
+struct VerifyCodeParam
+{
+    static let keyEmailId = "email"
+    static let keyVerificationCode = "verificationCode"
+}
+
 struct CategoryKeys
 {
     static let CategoryId = "id"
@@ -95,6 +159,16 @@ struct CategoryKeys
     static let IsNotificationOn = "isNotificationOn"
     static let IconImage = "iconImage"
     static let Childs = "childList"
+}
+
+struct UserKeys
+{
+    static let UserId = "id"
+    static let UserName = "name"
+    static let UserEmail = "email"
+    static let UserProfilePic = "avatar"
+    static let UserRank = "rank"
+    static let TotalSteps = "totalSteps"
 }
 
 
@@ -152,6 +226,61 @@ struct ArticleSlider
     static let Credit = "credit"
 }
 
+struct DirectoryListingKeys
+{
+    static let Id = "id"
+    static let Name = "name"
+    static let Childs = "childs"
+}
+
+struct BusinessKeys
+{
+    static let Id = "id"
+    static let Name = "name"
+    static let Phone = "phone"
+    static let Address = "address"
+    static let Email = "email"
+    static let Logo = "logo"
+    static let Website = "website"
+    static let About = "about"
+    static let Categories = "categories"
+    static let DateAndTime = "opening_hours"
+    static let ArPhotos = "images"
+    static let IsFeatured = "is_featured"
+    static let StoreLatitude = "latitude"
+    static let StroeLongitude = "longitude"
+}
+
+struct EventKeys
+{
+    static let Id = "id"
+    static let Name = "name"
+    static let Description = "description"
+    static let Date = "eventDate"
+    static let Time = "event_time"
+    static let EventDateTime = "event_date"
+    static let VenueAddress = "venueAddress"
+    static let BannerImage = "banner_image"
+    static let BookingLink = "booking_link"
+    static let Price = "price"
+    static let BusinessId = "businessId"
+    static let LinkText = "link_text"
+    static let Cost = "cost"
+    static let VenuePhone = "venuePhone"
+    static let Venue = "venue"
+    static let OrganizerName = "organizer_name"
+    static let OrganizerPhone = "organizer_phone"
+    static let OrganizerEmail = "organizer_email"
+    static let OrganizerWebsite = "organizer_website"
+    static let EDate = "date"
+    static let EData = "data"
+    static let ShareLink = "share_link"
+    static let CategoryName = "category_name"
+    static let BusinessCategory = "business_category"
+    static let BusinessName = "business_name"
+    static let BusinessURL = "business_url"
+}
+
 struct CouponKeys
 {
     static let CouponId = "id"
@@ -202,6 +331,10 @@ struct UserDefaultKey {
     static let keyLocationDetectionSettings = "LocationDetectionSettings"
     static let keyIsSoundAlertOn = "IsSoundAlertOn"
     static let keyAPIToken = "APIToken"
+    static let keyLatestSearch = "LatestSearch"
+    static let keyUserStepsCount = "RSUserStepsCount"
+    static let keyIsTutorialShown = "RSIsTutorialShown"
+    static let keyIsDoNotShowCheckPermissionPopUp = "RSIsDoNotShowCheckPermissionPopUp"
 }
 
 struct SetUserRequestKey {
@@ -209,13 +342,25 @@ struct SetUserRequestKey {
     static let keyDeviceUniqueId = "deviceId"
     static let keyUserId = "user_id"
     static let keyiPadOriPhone = "deviceType"
+    static let keyTodayDate = "stepDate"
 }
 
 struct GetUserResponseKey {
     static let keyUserId = "user_id"
+    static let keyUserName = "name"
+    static let keyUserEmail = "email"
+    static let keyUserMob = "phoneNo"
+    static let keyUserPic = "avatar"
+    static let keyIsUserVerified = "isVerified"
     static let keyAllowAllNotificationSettings = "allow_all_notifications"
     static let keyLocationDetection = "location_detection"
     static let keyAuthenticationToken  = "authentication_token"
+    static let keyUserJoinedDate = "updatedAt"
+    static let keyTodaySteps = "totalSteps"
+    static let keyCompStartDate = "competition_start_date"
+    static let keyCompEndDate = "competition_end_date"
+    static let keyLastCompDate = "last_competition_date"
+    static let keyNextCompDate = "next_competition_date"
 }
 
 struct SetUserTokenKey
@@ -272,6 +417,22 @@ struct GetNewsDetailsKey
     static let keyNewsId = "article_id"
 }
 
+struct GetBusinessDetailsKey
+{
+    static let keyBusinessId = "businessId"
+}
+
+struct GetEventListKey
+{
+    static let keyEventDate = "event_date"
+    static let keyStartDate = "start_date"
+}
+
+struct GetEventDetailsKey
+{
+    static let keyEventId = "eventId"
+}
+
 struct GetCategoryWiseNewsKey
 {
     static let keyCategoryId = "category_id"
@@ -308,6 +469,7 @@ struct SearchResultListKey
     static let keySortColumn = "sort_column"
     static let keyIsVideoIncluded = "is_video"
     static let keyAdvertisemntIds = "ad_ids"
+    static let keyType = "type"
 }
 
 struct GetVideosKey
@@ -344,6 +506,7 @@ struct DateAndTimingKey
 {
     static let keyDay = "day"
     static let keyTiming = "timing"
+    static let keyTimeSlot = "time_slot"
 }
 
 //MARK:- Main Response Code
@@ -382,9 +545,24 @@ struct MainResponseListingConstant{
     static let keyMoreCategoryListing = "more_category"
     static let keyAdvertisementIDs = "advertisement_ids"
     static let keyLatestVideosListing = "latest_video"
-    static let keyLatestArticlesListing = "top_articles"
+    static let keyLatestArticlesListing = "top_stories"
     static let keyAdvertisementListing = "advertisement_data"
     static let keyVideoDetails = "video_detail"
+    static let keyFeaturedDirectoryListing = "featured"
+    static let keyCategoryDirectoryListing = "category"
+    static let keyAlphabeticalDirectoryListing = "alphabetical_category"
+    static let keyBusinessDetails = "business_detail"
+    static let keyRelatedStories = "related_stories"
+    static let keyBusinessSearchResult = "search_result"
+    static let keyEventsListing = "events"
+    static let keyCouponsListing = "coupons"
+    static let keyEventDetails = "event_detail"
+    static let keySearchData = "data"
+    static let keyAllUsersListing = "all_users"
+    static let keyUserRank = "user_rank"
+    static let keyTotalSteps = "totalSteps"
+    static let keyStatisticData = "data"
+    static let keyUserMaxSteps = "max_steps"
 }
 
 struct NotificationNamesConstant
@@ -399,6 +577,9 @@ struct NotificationNamesConstant
     static let keySoundAlertSettingsChangedNotification = "SoundAlertSettingsChanged"
     static let keyNotificationSettingsChangedNotification = "NotificationSettingsChanged"
     static let keyInternetStatusChanged = "InternetStatusChanged"
+    static let keyLocationUpdated = "LocationUpdated"
+    static let keyStepsCountUpdated = "StepsCountUpdated"
+    static let keyChartDataUpdated = "ChartDataUpdated"
 }
 
 struct TypeConstants
@@ -407,6 +588,14 @@ struct TypeConstants
     static let keyArticleTypeVideo = "video_article"
     static let keyVideoType = "video"
     static let keyImageType = "image"
+}
+
+struct SearchType
+{
+    static let keyNews = "news"
+    static let keyEvent = "event"
+    static let keyDirectory = "directory"
+    static let keyCoupon = "coupon"
 }
 
 struct SortOptionsKey
@@ -422,6 +611,7 @@ struct PushNotificationKeysConstant
     static let keyTypeArticle = "article"
     static let keyTypeVideo = "video"
     static let keyTypeCoupon = "coupon"
+    static let keyTypeEvent = "event"
 }
 
 struct LoadImagesBaseUrls

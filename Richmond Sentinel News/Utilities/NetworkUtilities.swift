@@ -57,6 +57,13 @@ class NetworkUtilities : NSObject
                 print("+++++++++++++++++++++++++++++++++++++++++++++++++++++++++")
                 
                 NotificationCenter.default.post(name: NSNotification.Name(rawValue: NotificationNamesConstant.keyInternetStatusChanged), object: nil, userInfo: nil)
+                if(AppDelegate.sharedDelegate().UserId == "")
+                {
+                }
+                else if(AppDelegate.sharedDelegate().UserIsVerified == "1")
+                {
+                    AppDelegate.sharedDelegate().updateScoreOnServer()
+                }
             } else {
                 print("+++++++++++++++++++++++++++++++++++++++++++++++++++++++++")
                 print("Internet Disconnected")
@@ -91,7 +98,8 @@ class NetworkUtilities : NSObject
     }
     
     
-    func makePOSTwithMultipartFormDataRequest(with urlString: String, fromWhere: String, parameters: Parameters?,imageParameters: Parameters?, _ completion: @escaping (APIResponse) -> Void) {
+    func makePOSTwithMultipartFormDataRequest(with urlString: String, fromWhere: String, parameters: Parameters?,imageParameters: Parameters?,VideoParameters: Parameters?, DocumentParameters: Parameters?, ImgData : Data?, VideoData : URL?, _ completion: @escaping (APIResponse) -> Void)
+    {
         if !self.isConnectedToInternet {
             
             if(!isCellularDataPermissionOn)
@@ -119,134 +127,151 @@ class NetworkUtilities : NSObject
             return
         }
         
-        let headers: HTTPHeaders? = [
-            "Content-type": "multipart/form-data"]
-            //"Authorization": Utility.getDeviceToken()]
-        //        let fullURL = self.makeAPIPath(with: urlString)
-        //        print("Calling POST: \(fullURL)")
+        var headers: HTTPHeaders? = nil
+        
+        if(AppDelegate.sharedDelegate().isDeviceTokenSet)
+        {
+            headers = [
+            "Content-type": "multipart/form-data",
+            "Authorization": AppDelegate.sharedDelegate().AuthenticationToken]
+        }
+        else
+        {
+            headers = [
+                "Content-type": "multipart/form-data"]
+        }
+
         Alamofire.upload(multipartFormData: { (multipartFormData:MultipartFormData) in
-//            if fromWhere == "ProfileSettingPage"
-//            {
-//                for (key, value) in imageParameters!
-//                {
-//                    multipartFormData.append(value as! Data,withName: key,fileName: String.init(format:"%@.jpeg",key),
-//                            mimeType: "image/jpeg")
-//                }
-//            }
-//            else if fromWhere == "StoryAdd"
-//            {
-//                if parameters![keyStoryType] as! String == FEEDTYPE_IMAGE
-//                {
-//                    for (key, value) in imageParameters!
-//                    {
-//                        multipartFormData.append(value as! Data,withName: key,fileName: String.init(format:"%@.jpeg",key),
-//                                                 mimeType: "image/jpeg")
-//                    }
-//                }
-//                else
-//                {
-//                    for (key, value) in imageParameters!
-//                    {
-//                        multipartFormData.append(value as! Data,withName: key,fileName: String.init(format:"%@.mp4",key),
-//                                                 mimeType: "video/mp4")
-//                    }
-//                }
-//            }
-//            else if fromWhere == "Upload"
-//            {
-//                if parameters![keyFeedType] as! String == FEEDTYPE_IMAGE
-//                {
-//                    for (key, value) in imageParameters!
-//                    {
-//                        multipartFormData.append(value as! Data,withName: key,fileName: String.init(format:"%@.jpeg",key),
-//                                                 mimeType: "image/jpeg")
-//                    }
-//                }
-//                else
-//                {
-//                    for (key, value) in imageParameters!
-//                    {
-//                        multipartFormData.append(value as! Data,withName: key,fileName: String.init(format:"%@.mp4",key),
-//                                                 mimeType: "video/mp4")
-//                    }
-//                }
-//            }
-            for (key, value) in parameters!
-            {
-                multipartFormData.append((value as AnyObject).data(using: String.Encoding.utf8.rawValue)!, withName: key)
-            }
-            
-        }, usingThreshold: 1, to: urlString, method: .post, headers: headers) { (encodingResult:SessionManager.MultipartFormDataEncodingResult) in
-            
-            switch encodingResult {
-            case .success(let upload, _, _):
-                upload.responseJSON { response in
-                    if let json = response.result.value as? [String: Any] {
-                        print("JSON: \(json)") // serialized json response
-                        
-                        let jsonobj = JSON(json)
-                        if(response.response?.statusCode == 200)
+
+                    if(parameters != nil)
+                    {
+                        for (key, value) in parameters!
                         {
-                            if let data = jsonobj.dictionary!["Responsebody"] {
-                                handleCorrectResponse(with: JSON(data))
-                            } else {
-                                handleCorrectResponse(with: jsonobj)
-                            }
+                            multipartFormData.append((value as AnyObject).data(using: String.Encoding.utf8.rawValue)!, withName: key)
+                            //.data(using: String.Encoding.utf8.rawValue)!
                         }
-                        else
-                        {
-                            if let error = json["error"] as? String {
-                                return completion(self.wrongResponse(with: error))
-                            }
-                            else
-                            {
-                                return completion(self.wrongResponse(with: json["ExceptionMessage"] as? String))
-                            }
-                        }
-                        
-                    }else if let data = response.data {
-                        let dataString = String(data: data, encoding: .utf8)
-                        print("Data: \(String(describing: dataString))") // original server data as UTF8 string
-                        do {
-                            let json = try JSON.init(data:data)
-                            
-                            if(response.response?.statusCode == 200)
-                            {
-                                handleCorrectResponse(with: json)
-                            }
-                            else if((json.dictionary!["error"]) != nil)
-                            {
-                                return completion(self.wrongResponse(with: json.dictionary!["error"]?.string))
-                            }
-                            else
-                            {
-                                return completion(self.wrongResponse(with: nil))
-                            }
-                            
-                        } catch {
-                            print("Error while converting to json: \(error.localizedDescription)")
-                            completion(self.wrongResponse(with: error.localizedDescription))
-                        }
-                    } else {
-                        completion(self.wrongResponse(with: nil))
+                    }
+            
+                    if(ImgData != nil)
+                    {
+                        multipartFormData.append(ImgData!, withName: "file",fileName: "Img_\(UUID().uuidString).jpg", mimeType: "image/jpg")
                     }
                     
-                    print(response.request as Any)  // original URL request
-                    print(response.response as Any) // URL response
-                    print(response.result.value as Any)   // result of response serialization
+                    if(VideoData != nil)
+                    {
+                          multipartFormData.append(VideoData!, withName: "file",fileName: "Vid_\(UUID().uuidString).mov", mimeType: "video/mov")
+                    }
+
+                    var kIndx = 0
+                    if(imageParameters!.count > 0)
+                    {
+                        for (key, value) in imageParameters!
+                        {
+                            multipartFormData.append(value as! Data,withName: "file\(kIndx)",fileName: String.init(format:"%@",key),
+                                                 mimeType: "image/jpg")
+                            kIndx = kIndx + 1
+                        }
+                    }
                     
-                    print("check now")
+                    if(VideoParameters!.count > 0)
+                    {
+                        for (key, value) in VideoParameters!
+                        {
+                            multipartFormData.append(value as! URL,withName: "file\(kIndx)",fileName: String.init(format:"%@",key),
+                                                 mimeType: "video/mov")
+                            kIndx = kIndx + 1
+                        }
+                    }
+                    
+                   if(DocumentParameters!.count > 0)
+                   {
+                       for (key, value) in DocumentParameters!
+                       {
+                           let url = value as! URL
+                          // let pathExtension = url.pathExtension
+
+                        multipartFormData.append(url,withName: "file\(kIndx)",fileName: String.init(format:"%@iT@sk$%@",key,url.lastPathComponent),mimeType:"application/pdf")
+                        //self.mimeTypeForPath(path: url.absoluteString))
+                        //mimeType:"application/pdf")
+                            
+                        
+        //                multipartFormData.append(url,withName: "file\(kIndx)",fileName: String.init(format:"%@.pdf",key),
+        //                                                     mimeType: "application/pdf")
+                        
+                           kIndx = kIndx + 1
+                       }
+                   }
+                    
+                }, usingThreshold: 1, to: urlString, method: .post, headers: headers) { (encodingResult:SessionManager.MultipartFormDataEncodingResult) in
+                    
+                    switch encodingResult {
+                    case .success(let upload, _, _):
+                        upload.responseJSON { response in
+                            if let json = response.result.value as? [String: Any] {
+                                print("JSON: \(json)") // serialized json response
+                                
+                                let jsonobj = JSON(json)
+                                if(response.response?.statusCode == 200)
+                                {
+                                    if let data = jsonobj.dictionary!["Responsebody"] {
+                                        handleCorrectResponse(with: JSON(data))
+                                    } else {
+                                        handleCorrectResponse(with: jsonobj)
+                                    }
+                                }
+                                else
+                                {
+                                    if let error = json["error"] as? String {
+                                        return completion(self.wrongResponse(with: error))
+                                    }
+                                    else
+                                    {
+                                        return completion(self.wrongResponse(with: json["ExceptionMessage"] as? String))
+                                    }
+                                }
+                            }else if let data = response.data {
+                                let dataString = String(data: data, encoding: .utf8)
+                                print("Data: \(String(describing: dataString))") // original server data as UTF8 string
+                                do {
+                                    let json = try JSON.init(data:data)
+                                    
+                                    if(response.response?.statusCode == 200)
+                                    {
+                                        handleCorrectResponse(with: json)
+                                    }
+                                    else if((json.dictionary!["error"]) != nil)
+                                    {
+                                        return completion(self.wrongResponse(with: json.dictionary!["error"]?.string))
+                                    }
+                                    else
+                                    {
+                                        return completion(self.wrongResponse(with: nil))
+                                    }
+                                    
+                                } catch {
+                                    print("Error while converting to json: \(error.localizedDescription)")
+                                    completion(self.wrongResponse(with: error.localizedDescription))
+                                }
+                            } else {
+                                completion(self.wrongResponse(with: nil))
+                            }
+                            
+                            print(response.request as Any)  // original URL request
+                            print(response.response as Any) // URL response
+                            print(response.result.value as Any)   // result of response serialization
+                            
+                            print("check now")
+                        }
+                        break
+                        
+                    case .failure(let error):
+                        print(error)
+                        print("Error while converting to json: \(error.localizedDescription)")
+                        completion(self.wrongResponse(with: error.localizedDescription))
+                        break
+                    }
                 }
-                break
-                
-            case .failure(let error):
-                print(error)
-                print("Error while converting to json: \(error.localizedDescription)")
-                completion(self.wrongResponse(with: error.localizedDescription))
-                break
             }
-        }
-    }
     
     func makePOSTwithDataRequest(with urlString: String, parameters: Parameters?, _ completion: @escaping (APIResponse) -> Void) {
         if !self.isConnectedToInternet {

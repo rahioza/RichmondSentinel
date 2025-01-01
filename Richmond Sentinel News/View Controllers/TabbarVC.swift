@@ -11,8 +11,15 @@ import UIKit
 class TabbarVC: UITabBarController, UITabBarControllerDelegate {
 
     
+//    override func viewDidLoad() {
+//        self.setUpTabbarVC()
+//        self.tabBarController?.delegate = self
+//    }
+    
     override func viewDidLoad() {
+        super.viewDidLoad()
         self.setUpTabbarVC()
+        self.delegate = self // or just "delegate = self"
         self.tabBarController?.delegate = self
     }
     
@@ -36,12 +43,12 @@ class TabbarVC: UITabBarController, UITabBarControllerDelegate {
         NavVideosVC.navigationBar.isHidden = true
         
         
-        let PlaceAnAdVC  = StoryBoardConstant.SCONTENT_STORYBOARD.instantiateViewController(withIdentifier: "BookAnAdViewController")
-        let NavPlaceAnAdVC  = UINavigationController(rootViewController: PlaceAnAdVC)
-        NavPlaceAnAdVC.tabBarItem = UITabBarItem(title: "Place An Ad", image: UIImage(named: "TabAdvertisement"), selectedImage: UIImage(named: "TabAdvertisementSelected")?.withRenderingMode(.alwaysOriginal))
-        NavPlaceAnAdVC.navigationBar.isHidden = true
+        let PlaceAnAdVC  = StoryBoardConstant.SCONTENT_STORYBOARD.instantiateViewController(withIdentifier: "DirectoryListingViewController")
+        let NavDirectoryListing  = UINavigationController(rootViewController: PlaceAnAdVC)
+        NavDirectoryListing.tabBarItem = UITabBarItem(title: "Store Directory", image: UIImage(named: "TabDirectory"), selectedImage: UIImage(named: "TabDirectorySelected")?.withRenderingMode(.alwaysOriginal))
+        NavDirectoryListing.navigationBar.isHidden = true
         
-        //richmondsentinel
+        
 //        let soundVal = UserDefaults.standard.string(forKey: "isSoundOn") ?? "true"
 //
 //
@@ -61,18 +68,60 @@ class TabbarVC: UITabBarController, UITabBarControllerDelegate {
         let NavSettingsVC  = UINavigationController(rootViewController: settingVC)
         NavSettingsVC.tabBarItem = UITabBarItem(title: "More", image: UIImage(named: "TabMore"), selectedImage: UIImage(named: "TabMoreSelected")?.withRenderingMode(.alwaysOriginal))
         NavSettingsVC.navigationBar.isHidden = true
-        self.viewControllers = [NavNewsVC,NavVideosVC,NavPlaceAnAdVC,NavSettingsVC]
-        //NavCouponsVC,
+        
+                           
+        self.viewControllers = [NavNewsVC,NavVideosVC,NavDirectoryListing,NavSettingsVC]
+//        ,NavCouponsVC
     }
     
     
    
-    func tabBarController(_ tabBarController: UITabBarController, shouldSelect viewController: UIViewController) -> Bool
-    {
-        print("in tab current is \(tabBarController.selectedIndex)")
-        return true
-    }
-    
+//    func tabBarController(_ tabBarController: UITabBarController, shouldSelect viewController: UIViewController) -> Bool
+//    {
+//        print("in tab current is \(tabBarController.selectedIndex)")
+//
+//        if let navController = viewController as? UINavigationController, navController.topViewController is DashboardVC {
+//              CommonUtility.shared.lockOrientation(.portrait, andRotateTo: .portrait)
+//        } else {
+//            CommonUtility.shared.lockOrientation(.allButUpsideDown)
+//        }
+//
+//        return true
+//    }
+//
+//
+//
+//    func tabBarControllerSupportedInterfaceOrientations(_ tabBarController: UITabBarController) -> UIInterfaceOrientationMask {
+//
+//        if let navController = tabBarController.selectedViewController as? UINavigationController, navController.topViewController is DashboardVC
+//        {
+//            return .portrait
+//        }
+//        else
+//        {
+//            return .allButUpsideDown
+//        }
+//        if tabBarController.selectedViewController is MyViewControllerNotInANavigationControllerThatShouldRotate {
+//            return .allButUpsideDown
+//        } else if let navController = tabBarController.selectedViewController as? UINavigationController, navController.topViewController is MyViewControllerInANavControllerThatShouldRotate {
+//            return .allButUpsideDown
+//        } else {
+//            //Lock view that should not be able to rotate
+//            return .portrait
+//        }
+//    }
+
+//    func tabBarController(_ tabBarController: UITabBarController, shouldSelect viewController: UIViewController) -> Bool {
+//        if viewController is MyViewControllerNotInANavigationControllerThatShouldRotate {
+//            OrientationLock.lock(to: .allButUpsideDown)
+//        } else if let navController = viewController as? UINavigationController, navController.topViewController is MyViewControllerInANavigationControllerThatShouldRotate {
+//            OrientationLock.lock(to: .allButUpsideDown)
+//        } else {
+//            //Lock orientation and rotate to desired orientation
+//            OrientationLock.lock(to: .portrait, andRotateTo: .portrait)
+//        }
+//        return true
+//    }
     
 }
 

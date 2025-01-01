@@ -239,7 +239,7 @@ class VideosViewController: UIViewController, UITableViewDelegate, UITableViewDa
     
     @objc func ChangeAds(timer: Timer!) {
         // let info = timer.userInfo as Any
-        print("method called")
+        //print("method called")
     
         if(self.SquareAdvsArray.count > 0)
         {

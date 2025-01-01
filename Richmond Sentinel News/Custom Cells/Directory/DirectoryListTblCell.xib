@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="16096" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina4_0" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="16087"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner"/>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <tableViewCell contentMode="scaleToFill" selectionStyle="default" indentationWidth="10" reuseIdentifier="DirectoryListTblCell" id="KGk-i7-Jjw" customClass="DirectoryListTblCell" customModule="Richmond_Sentinel_News" customModuleProvider="target">
+            <rect key="frame" x="0.0" y="0.0" width="320" height="110"/>
+            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+            <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" tableViewCell="KGk-i7-Jjw" id="H2p-sc-9uM">
+                <rect key="frame" x="0.0" y="0.0" width="320" height="110"/>
+                <autoresizingMask key="autoresizingMask"/>
+                <subviews>
+                    <imageView clipsSubviews="YES" clearsContextBeforeDrawing="NO" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="img_Banner_Advt.jpg" translatesAutoresizingMaskIntoConstraints="NO" id="Yx7-Ij-Z6Y">
+                        <rect key="frame" x="10" y="0.0" width="112" height="80.5"/>
+                        <constraints>
+                            <constraint firstAttribute="height" secondItem="Yx7-Ij-Z6Y" secondAttribute="width" multiplier="35:48" priority="999" id="Ubf-EU-vby"/>
+                        </constraints>
+                        <userDefinedRuntimeAttributes>
+                            <userDefinedRuntimeAttribute type="number" keyPath="layer.borderWidth">
+                                <integer key="value" value="1"/>
+                            </userDefinedRuntimeAttribute>
+                            <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                                <integer key="value" value="7"/>
+                            </userDefinedRuntimeAttribute>
+                        </userDefinedRuntimeAttributes>
+                    </imageView>
+                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Title dfg dkgjdfkg fdg jfkdg jfdkgjfdklgkl jdfklg jfdklgdfkl gjdfljkgkldfgjdf" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Y9J-dE-4Sn">
+                        <rect key="frame" x="132" y="-1" width="178" height="18.5"/>
+                        <fontDescription key="fontDescription" name="Helvetica-Bold" family="Helvetica" pointSize="16"/>
+                        <color key="textColor" red="0.20000000000000001" green="0.20000000000000001" blue="0.20000000000000001" alpha="1" colorSpace="calibratedRGB"/>
+                        <nil key="highlightedColor"/>
+                        <variation key="heightClass=regular-widthClass=regular">
+                            <fontDescription key="fontDescription" name="Helvetica-Bold" family="Helvetica" pointSize="21"/>
+                        </variation>
+                    </label>
+                    <label hidden="YES" opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="McZ-d9-9CK">
+                        <rect key="frame" x="0.0" y="108.5" width="320" height="1"/>
+                        <color key="backgroundColor" white="0.66666666666666663" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                        <constraints>
+                            <constraint firstAttribute="height" constant="1" id="7iR-aZ-co9"/>
+                        </constraints>
+                        <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                        <nil key="textColor"/>
+                        <nil key="highlightedColor"/>
+                    </label>
+                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="eSZ-gn-y4a">
+                        <rect key="frame" x="167" y="60.5" width="20" height="20"/>
+                        <constraints>
+                            <constraint firstAttribute="width" constant="20" id="2oV-KU-7QZ"/>
+                            <constraint firstAttribute="height" constant="20" id="VxQ-JO-ITw"/>
+                        </constraints>
+                        <state key="normal" backgroundImage="Direction"/>
+                    </button>
+                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="0Ug-KH-UhE">
+                        <rect key="frame" x="132" y="60.5" width="20" height="20"/>
+                        <constraints>
+                            <constraint firstAttribute="height" constant="20" id="wKw-q1-O2n"/>
+                            <constraint firstAttribute="width" constant="20" id="zht-S4-vWK"/>
+                        </constraints>
+                        <state key="normal" backgroundImage="Call"/>
+                        <state key="selected" backgroundImage="ReadArticle"/>
+                    </button>
+                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Iw6-NV-CGT">
+                        <rect key="frame" x="202" y="60.5" width="20" height="20"/>
+                        <constraints>
+                            <constraint firstAttribute="width" constant="20" id="bWI-Nw-bCG"/>
+                            <constraint firstAttribute="height" constant="20" id="rLO-d7-fcQ"/>
+                        </constraints>
+                        <state key="normal" backgroundImage="Website"/>
+                    </button>
+                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" text="Business Address Here Business Address Here" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="2" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="DcE-7r-jpK">
+                        <rect key="frame" x="132" y="21.5" width="178" height="30"/>
+                        <fontDescription key="fontDescription" name="Helvetica" family="Helvetica" pointSize="13"/>
+                        <color key="textColor" red="0.40000000000000002" green="0.40000000000000002" blue="0.40000000000000002" alpha="1" colorSpace="calibratedRGB"/>
+                        <nil key="highlightedColor"/>
+                        <variation key="heightClass=regular-widthClass=regular">
+                            <fontDescription key="fontDescription" name="Helvetica" family="Helvetica" pointSize="18"/>
+                        </variation>
+                    </label>
+                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" text="" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="oqt-GH-Bfg">
+                        <rect key="frame" x="310" y="70.5" width="0.0" height="0.0"/>
+                        <fontDescription key="fontDescription" name="Helvetica" family="Helvetica" pointSize="13"/>
+                        <color key="textColor" red="0.40000000000000002" green="0.40000000000000002" blue="0.40000000000000002" alpha="1" colorSpace="calibratedRGB"/>
+                        <nil key="highlightedColor"/>
+                        <variation key="heightClass=regular-widthClass=regular">
+                            <fontDescription key="fontDescription" name="Helvetica" family="Helvetica" pointSize="18"/>
+                        </variation>
+                    </label>
+                </subviews>
+                <constraints>
+                    <constraint firstItem="Yx7-Ij-Z6Y" firstAttribute="leading" secondItem="H2p-sc-9uM" secondAttribute="leading" constant="10" id="3jo-m7-FGH"/>
+                    <constraint firstItem="0Ug-KH-UhE" firstAttribute="bottom" secondItem="Yx7-Ij-Z6Y" secondAttribute="bottom" id="6vA-ES-8TE"/>
+                    <constraint firstItem="DcE-7r-jpK" firstAttribute="leading" secondItem="Y9J-dE-4Sn" secondAttribute="leading" id="9fL-en-5z5"/>
+                    <constraint firstItem="0Ug-KH-UhE" firstAttribute="top" relation="greaterThanOrEqual" secondItem="DcE-7r-jpK" secondAttribute="bottom" constant="4" id="C2f-gM-gdE"/>
+                    <constraint firstAttribute="trailing" secondItem="McZ-d9-9CK" secondAttribute="trailing" id="ChL-Lj-gzE"/>
+                    <constraint firstAttribute="bottom" secondItem="Yx7-Ij-Z6Y" secondAttribute="bottom" constant="29.5" id="EY7-4M-oHm"/>
+                    <constraint firstItem="Iw6-NV-CGT" firstAttribute="bottom" secondItem="Yx7-Ij-Z6Y" secondAttribute="bottom" id="Iom-0R-JuG"/>
+                    <constraint firstItem="0Ug-KH-UhE" firstAttribute="leading" secondItem="Y9J-dE-4Sn" secondAttribute="leading" id="JOg-zf-fnd"/>
+                    <constraint firstItem="Iw6-NV-CGT" firstAttribute="leading" secondItem="eSZ-gn-y4a" secondAttribute="trailing" constant="15" id="JXd-T6-5ob"/>
+                    <constraint firstItem="DcE-7r-jpK" firstAttribute="trailing" secondItem="Y9J-dE-4Sn" secondAttribute="trailing" id="LdC-wk-ug1"/>
+                    <constraint firstItem="Yx7-Ij-Z6Y" firstAttribute="width" secondItem="H2p-sc-9uM" secondAttribute="width" multiplier="3.5:10" id="Qv7-Yu-k6V"/>
+                    <constraint firstItem="McZ-d9-9CK" firstAttribute="leading" secondItem="H2p-sc-9uM" secondAttribute="leading" id="StE-Qx-l8c"/>
+                    <constraint firstItem="Iw6-NV-CGT" firstAttribute="top" secondItem="0Ug-KH-UhE" secondAttribute="top" id="TZm-vH-p4R"/>
+                    <constraint firstItem="DcE-7r-jpK" firstAttribute="top" secondItem="Y9J-dE-4Sn" secondAttribute="bottom" constant="4" id="WFA-Pi-jX8"/>
+                    <constraint firstItem="Yx7-Ij-Z6Y" firstAttribute="top" secondItem="H2p-sc-9uM" secondAttribute="top" id="aEm-jI-Ekc"/>
+                    <constraint firstItem="eSZ-gn-y4a" firstAttribute="top" secondItem="0Ug-KH-UhE" secondAttribute="top" id="bWi-fJ-vWW"/>
+                    <constraint firstAttribute="bottom" secondItem="McZ-d9-9CK" secondAttribute="bottom" constant="0.5" id="dFa-6g-kIU"/>
+                    <constraint firstItem="oqt-GH-Bfg" firstAttribute="centerY" secondItem="0Ug-KH-UhE" secondAttribute="centerY" id="dQP-bc-IB2"/>
+                    <constraint firstItem="eSZ-gn-y4a" firstAttribute="bottom" secondItem="Yx7-Ij-Z6Y" secondAttribute="bottom" id="g5Q-jQ-dU6"/>
+                    <constraint firstAttribute="trailing" secondItem="Y9J-dE-4Sn" secondAttribute="trailing" constant="10" id="hkX-aA-n9H"/>
+                    <constraint firstItem="oqt-GH-Bfg" firstAttribute="leading" relation="greaterThanOrEqual" secondItem="Iw6-NV-CGT" secondAttribute="trailing" constant="10" id="pdq-md-CG4"/>
+                    <constraint firstItem="Y9J-dE-4Sn" firstAttribute="top" secondItem="Yx7-Ij-Z6Y" secondAttribute="top" constant="-1" id="rQZ-0x-m38"/>
+                    <constraint firstItem="eSZ-gn-y4a" firstAttribute="leading" secondItem="0Ug-KH-UhE" secondAttribute="trailing" constant="15" id="s07-KQ-sSt"/>
+                    <constraint firstItem="Y9J-dE-4Sn" firstAttribute="leading" secondItem="Yx7-Ij-Z6Y" secondAttribute="trailing" constant="10" id="usN-Fd-WpY"/>
+                    <constraint firstAttribute="trailing" secondItem="oqt-GH-Bfg" secondAttribute="trailing" constant="10" id="zUl-sx-0Fn"/>
+                </constraints>
+            </tableViewCellContentView>
+            <viewLayoutGuide key="safeArea" id="njF-e1-oar"/>
+            <connections>
+                <outlet property="btn_Call" destination="0Ug-KH-UhE" id="0qX-j9-cKo"/>
+                <outlet property="btn_Direction" destination="eSZ-gn-y4a" id="Ccf-0R-YbQ"/>
+                <outlet property="btn_Website" destination="Iw6-NV-CGT" id="P0V-Vh-p2g"/>
+                <outlet property="cns_ImageTop" destination="aEm-jI-Ekc" id="KXd-Vy-Cyo"/>
+                <outlet property="cns_btnCallWidth" destination="zht-S4-vWK" id="a3e-uJ-rNE"/>
+                <outlet property="cns_btnDirectionLeft" destination="s07-KQ-sSt" id="NN3-ou-D77"/>
+                <outlet property="imgNews" destination="Yx7-Ij-Z6Y" id="iTw-y7-bQo"/>
+                <outlet property="lblBusinessAddress" destination="DcE-7r-jpK" id="NTx-D1-RjM"/>
+                <outlet property="lblBusinessTitle" destination="Y9J-dE-4Sn" id="fog-YH-OO8"/>
+                <outlet property="lblDistance" destination="oqt-GH-Bfg" id="zm5-lV-lku"/>
+                <outlet property="vw_seperator" destination="McZ-d9-9CK" id="FN1-OM-rJj"/>
+            </connections>
+            <point key="canvasLocation" x="131.25" y="66.549295774647888"/>
+        </tableViewCell>
+    </objects>
+    <resources>
+        <image name="Call" width="40" height="40"/>
+        <image name="Direction" width="40" height="40"/>
+        <image name="ReadArticle" width="40" height="40"/>
+        <image name="Website" width="50" height="50"/>
+        <image name="img_Banner_Advt.jpg" width="1118" height="242"/>
+    </resources>
+</document>

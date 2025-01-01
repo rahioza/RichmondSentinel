@@ -35,5 +35,4 @@ class CustomFont
         return UIFont(name: "Helvetica-Light", size: size)!
     }
     
-    
 }

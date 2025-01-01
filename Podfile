@@ -28,6 +28,12 @@ target 'Richmond Sentinel News' do
   pod 'Fabric'
   pod 'Crashlytics'
   pod 'ReachabilitySwift'
+  pod 'CVCalendar', '~> 1.7.0'
+  pod 'JTAppleCalendar'
+  pod "MonthYearPicker", '~> 4.0.2'
+  pod 'CropViewController'
+  pod 'Charts'
+  pod 'MBCircularProgressBar'
 
   target 'Richmond Sentinel NewsTests' do
     inherit! :search_paths

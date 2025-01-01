@@ -3,24 +3,32 @@
 	archiveVersion = 1;
 	classes = {
 	};
-	objectVersion = 54;
+	objectVersion = 51;
 	objects = {
 
 /* Begin PBXBuildFile section */
+		4305078926244180000D2519 /* EditProfileVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4305078826244180000D2519 /* EditProfileVC.swift */; };
 		43058A3821F7444B001C37C6 /* AppConstant.swift in Sources */ = {isa = PBXBuildFile; fileRef = 43A14DA821EF4EED007D7BC3 /* AppConstant.swift */; };
 		430AC8C922326E2700DFFF67 /* img_Square_Advt.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 430AC8C722326E2600DFFF67 /* img_Square_Advt.jpg */; };
 		430AC8CA22326E2700DFFF67 /* img_Banner_Advt.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 430AC8C822326E2700DFFF67 /* img_Banner_Advt.jpg */; };
+		430D162E2574DFD200DEFD31 /* EventListTblCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 430D162C2574DFD100DEFD31 /* EventListTblCell.swift */; };
+		430D162F2574DFD200DEFD31 /* EventListTblCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 430D162D2574DFD200DEFD31 /* EventListTblCell.xib */; };
+		430D16312574F08400DEFD31 /* clsEvent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 430D16302574F08400DEFD31 /* clsEvent.swift */; };
 		4310357522E6E341000BB731 /* SquarePadAdvtTblCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4310357322E6E340000BB731 /* SquarePadAdvtTblCell.swift */; };
 		4310357622E6E341000BB731 /* SquarePadAdvtTblCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 4310357422E6E341000BB731 /* SquarePadAdvtTblCell.xib */; };
 		43136C6E226989ED00CCA6F1 /* VideoDetailsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 43136C6D226989ED00CCA6F1 /* VideoDetailsViewController.swift */; };
 		4314BD0A234DAA3700F5766B /* NetworkManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4314BD09234DAA3700F5766B /* NetworkManager.swift */; };
 		431A845721F9D1B100FF1D35 /* TopStoriesViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 431A845621F9D1B100FF1D35 /* TopStoriesViewController.swift */; };
 		431A845921F9D20200FF1D35 /* CategoryNewsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 431A845821F9D20200FF1D35 /* CategoryNewsViewController.swift */; };
+		431D5F3125EE3332005097B6 /* LeaderBoardTblCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 431D5F2F25EE3332005097B6 /* LeaderBoardTblCell.xib */; };
+		431D5F3225EE3332005097B6 /* LeaderBoardTblCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 431D5F3025EE3332005097B6 /* LeaderBoardTblCell.swift */; };
 		43221C2D22E58D90007F4117 /* splash_2688x1242.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 43221C2C22E58D8F007F4117 /* splash_2688x1242.jpg */; };
 		43221C3022E590F4007F4117 /* splash_ipad_2048x2732.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 43221C2E22E590E6007F4117 /* splash_ipad_2048x2732.jpg */; };
 		43221C3122E590F4007F4117 /* splash_ipad_2732x2048.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 43221C2F22E590F3007F4117 /* splash_ipad_2732x2048.jpg */; };
 		43249BB322BA1CE100338A69 /* ClsArticleSlider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 43249BB222BA1CE000338A69 /* ClsArticleSlider.swift */; };
+		432AF2A125F60A500083FB3D /* ClsUserSteps.swift in Sources */ = {isa = PBXBuildFile; fileRef = 432AF2A025F60A4F0083FB3D /* ClsUserSteps.swift */; };
 		4332A69A223A6E1C00612707 /* ClsDayAndTime.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4332A699223A6E1C00612707 /* ClsDayAndTime.swift */; };
+		43335F8D259DCB250092C3AF /* T2VC.swift in Sources */ = {isa = PBXBuildFile; fileRef = 43335F8C259DCB250092C3AF /* T2VC.swift */; };
 		4337857A22268236009FE6F0 /* IndicatorTblCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4337857822268235009FE6F0 /* IndicatorTblCell.swift */; };
 		4337857B22268236009FE6F0 /* IndicatorTblCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 4337857922268235009FE6F0 /* IndicatorTblCell.xib */; };
 		4337857D2226A2D8009FE6F0 /* CustomInfiniteIndicator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4337857C2226A2D8009FE6F0 /* CustomInfiniteIndicator.swift */; };
@@ -40,6 +48,8 @@
 		434DB757220BF1F4001556E9 /* CouponDetailsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 434DB756220BF1F4001556E9 /* CouponDetailsViewController.swift */; };
 		434DB75A220C3406001556E9 /* HoursListTblCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 434DB758220C3406001556E9 /* HoursListTblCell.swift */; };
 		434DB75B220C3406001556E9 /* HoursListTblCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 434DB759220C3406001556E9 /* HoursListTblCell.xib */; };
+		434F8B1D25B1B4A100A2DE17 /* EListVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = 434F8B1C25B1B4A100A2DE17 /* EListVC.swift */; };
+		434FA487256FCDCF004A664F /* EventsListViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 434FA486256FCDCF004A664F /* EventsListViewController.swift */; };
 		435177232254C0630055413C /* Place_An_Adv.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 435177222254C0620055413C /* Place_An_Adv.jpg */; };
 		43541812220AAC70004AE191 /* ExtendedFunctionalities.swift in Sources */ = {isa = PBXBuildFile; fileRef = 43541811220AAC70004AE191 /* ExtendedFunctionalities.swift */; };
 		43541815220AAFDF004AE191 /* MoreListClCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 43541813220AAFDF004AE191 /* MoreListClCell.swift */; };
@@ -50,6 +60,9 @@
 		435599DE2209714500A98261 /* NewsDetailsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 435599DD2209714500A98261 /* NewsDetailsViewController.swift */; };
 		4357ED6421F97DF500B3FA6E /* Coupon.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 4357ED6221F97DF500B3FA6E /* Coupon.storyboard */; };
 		4357ED6621F983E600B3FA6E /* TabbarVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4357ED6521F983E600B3FA6E /* TabbarVC.swift */; };
+		435822C72636E10E00EBFE5D /* Tutorial1.png in Resources */ = {isa = PBXBuildFile; fileRef = 435822C42636E10E00EBFE5D /* Tutorial1.png */; };
+		435822C82636E10E00EBFE5D /* Tutorial2.png in Resources */ = {isa = PBXBuildFile; fileRef = 435822C52636E10E00EBFE5D /* Tutorial2.png */; };
+		435822C92636E10E00EBFE5D /* Tutorial3.png in Resources */ = {isa = PBXBuildFile; fileRef = 435822C62636E10E00EBFE5D /* Tutorial3.png */; };
 		4358A1B521F5ED9D00831F45 /* MyriadProBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 4358A1B221F5EC6A00831F45 /* MyriadProBold.ttf */; };
 		4358A1B621F5ED9D00831F45 /* MyriadProLight.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 4358A1B421F5EC6A00831F45 /* MyriadProLight.ttf */; };
 		4358A1B721F5ED9D00831F45 /* MyriadProRegular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 4358A1B321F5EC6A00831F45 /* MyriadProRegular.ttf */; };
@@ -66,6 +79,7 @@
 		435D3EE1221FF100009BC79C /* SortOptionTblCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 435D3EE0221FF100009BC79C /* SortOptionTblCell.swift */; };
 		435D3EE3221FF114009BC79C /* SortOptionTblCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 435D3EE2221FF114009BC79C /* SortOptionTblCell.xib */; };
 		435D3EE5221FF85B009BC79C /* CheckMark.png in Resources */ = {isa = PBXBuildFile; fileRef = 435D3EE4221FF85A009BC79C /* CheckMark.png */; };
+		435E0020258A14000007CFB3 /* EventDetailsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 435E001F258A14000007CFB3 /* EventDetailsViewController.swift */; };
 		435ED25A2213E63700A47CF0 /* CustomClasses.swift in Sources */ = {isa = PBXBuildFile; fileRef = 435ED2592213E63700A47CF0 /* CustomClasses.swift */; };
 		435ED25C2213F65F00A47CF0 /* NetworkUtilities.swift in Sources */ = {isa = PBXBuildFile; fileRef = 435ED25B2213F65F00A47CF0 /* NetworkUtilities.swift */; };
 		435ED260221417DA00A47CF0 /* ClsNews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 435ED25F221417DA00A47CF0 /* ClsNews.swift */; };
@@ -73,6 +87,7 @@
 		435F22742244C1D20056581A /* VideoNewsTblCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 435F22722244C1D20056581A /* VideoNewsTblCell.swift */; };
 		435F22752244C1D20056581A /* VideoNewsTblCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 435F22732244C1D20056581A /* VideoNewsTblCell.xib */; };
 		4363B24F222FCE4500CFD903 /* TeamMember.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4363B24E222FCE4500CFD903 /* TeamMember.swift */; };
+		436667D02600C3F600B26BE4 /* HealthKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 436667CF2600C3F600B26BE4 /* HealthKit.framework */; };
 		436A72C32212C8720042CAF3 /* splash_1242x2688.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 436A72C22212C8720042CAF3 /* splash_1242x2688.jpg */; };
 		436A72C72212CC770042CAF3 /* SplashViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 436A72C62212CC770042CAF3 /* SplashViewController.swift */; };
 		436F4CEB223655960005184D /* CalendarViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 436F4CEA223655960005184D /* CalendarViewController.swift */; };
@@ -80,29 +95,59 @@
 		436F795E21FADA2500DA9D42 /* HomeNewsTblCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 436F795C21FADA2500DA9D42 /* HomeNewsTblCell.swift */; };
 		436F795F21FADA2500DA9D42 /* HomeNewsTblCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 436F795D21FADA2500DA9D42 /* HomeNewsTblCell.xib */; };
 		43737FCA221A70E7008C06C5 /* MoreViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 43737FC9221A70E7008C06C5 /* MoreViewController.swift */; };
+		4375F85E2599CF1B00EE78CF /* TempListViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4375F85D2599CF1B00EE78CF /* TempListViewController.swift */; };
 		4385491F254BFBA300C57246 /* VideosViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4385491E254BFBA300C57246 /* VideosViewController.swift */; };
 		438C17E12211360B00A406E7 /* MoreStaticSettingsTblCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 438C17E02211360B00A406E7 /* MoreStaticSettingsTblCell.swift */; };
 		438C17E32211362500A406E7 /* MoreStaticSettingsTblCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 438C17E22211362400A406E7 /* MoreStaticSettingsTblCell.xib */; };
 		438C17E6221154DA00A406E7 /* OurTeamClCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 438C17E4221154DA00A406E7 /* OurTeamClCell.swift */; };
 		438C17E7221154DA00A406E7 /* OurTeamClCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 438C17E5221154DA00A406E7 /* OurTeamClCell.xib */; };
 		438C17E922116FCE00A406E7 /* ClsTeamMember.swift in Sources */ = {isa = PBXBuildFile; fileRef = 438C17E822116FCE00A406E7 /* ClsTeamMember.swift */; };
+		438FFF6A2594AE1900FB7DE2 /* DateHeader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 438FFF692594AE1900FB7DE2 /* DateHeader.swift */; };
+		4394CFA82541C27500AA92B3 /* DirectoryListingViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4394CFA72541C27500AA92B3 /* DirectoryListingViewController.swift */; };
+		4398F445263697F700131919 /* CarouselPageViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4398F443263697F600131919 /* CarouselPageViewController.swift */; };
+		4398F446263697F700131919 /* CarouselViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4398F444263697F700131919 /* CarouselViewController.swift */; };
+		4398F44E26369EFD00131919 /* CarouselItem.xib in Resources */ = {isa = PBXBuildFile; fileRef = 4398F44C26369EFD00131919 /* CarouselItem.xib */; };
+		4398F44F26369EFD00131919 /* CarouselItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4398F44D26369EFD00131919 /* CarouselItem.swift */; };
+		439C0802262064700075FA98 /* DashboardVC_old.swift in Sources */ = {isa = PBXBuildFile; fileRef = 43D8A17B25E90258005205BE /* DashboardVC_old.swift */; };
 		43A14D6C21EF2C40007D7BC3 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 43A14D6B21EF2C40007D7BC3 /* AppDelegate.swift */; };
 		43A14D7121EF2C40007D7BC3 /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 43A14D6F21EF2C40007D7BC3 /* Main.storyboard */; };
 		43A14D7321EF2C41007D7BC3 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 43A14D7221EF2C41007D7BC3 /* Assets.xcassets */; };
 		43A14D7621EF2C41007D7BC3 /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 43A14D7421EF2C41007D7BC3 /* LaunchScreen.storyboard */; };
 		43A14D8121EF2C41007D7BC3 /* Richmond_SentinelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 43A14D8021EF2C41007D7BC3 /* Richmond_SentinelTests.swift */; };
 		43A14D8C21EF2C41007D7BC3 /* Richmond_SentinelUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 43A14D8B21EF2C41007D7BC3 /* Richmond_SentinelUITests.swift */; };
+		43A19E8A265E533700B9FD39 /* bg_image.png in Resources */ = {isa = PBXBuildFile; fileRef = 43A19E89265E533700B9FD39 /* bg_image.png */; };
 		43A4B0492208557700EAEC22 /* CouponCategoryWiseListViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 43A4B0482208557700EAEC22 /* CouponCategoryWiseListViewController.swift */; };
 		43A4B04C220857A400EAEC22 /* Coupon.swift in Sources */ = {isa = PBXBuildFile; fileRef = 43A4B04B220857A400EAEC22 /* Coupon.swift */; };
 		43A4B04F22085C7000EAEC22 /* CouponListTblCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 43A4B04D22085C7000EAEC22 /* CouponListTblCell.swift */; };
 		43A4B05022085C7000EAEC22 /* CouponListTblCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 43A4B04E22085C7000EAEC22 /* CouponListTblCell.xib */; };
+		43A5DEAD26579A5900836955 /* DashboardVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = 43A5DEAC26579A5800836955 /* DashboardVC.swift */; };
+		43AA5F80255A8AC8001A5328 /* clsDirectoryListing.swift in Sources */ = {isa = PBXBuildFile; fileRef = 43AA5F7F255A8AC8001A5328 /* clsDirectoryListing.swift */; };
+		43AA5F82255A8D28001A5328 /* clsBusiness.swift in Sources */ = {isa = PBXBuildFile; fileRef = 43AA5F81255A8D28001A5328 /* clsBusiness.swift */; };
+		43AAC099258C95AC00C4CF98 /* EventListClCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 43AAC097258C95AB00C4CF98 /* EventListClCell.xib */; };
+		43AAC09A258C95AC00C4CF98 /* EventListClCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 43AAC098258C95AC00C4CF98 /* EventListClCell.swift */; };
+		43AFAF332577B360001879D3 /* DateCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 43AFAF322577B360001879D3 /* DateCell.swift */; };
+		43B0DC762565144C00B03062 /* StoreDetailsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 43B0DC752565144C00B03062 /* StoreDetailsViewController.swift */; };
+		43B458BA259C63DA0031DFA4 /* clsDateEvent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 43B458B9259C63DA0031DFA4 /* clsDateEvent.swift */; };
 		43C97B3D2220057200754EA4 /* FilterOptionTblCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 43C97B3B2220057200754EA4 /* FilterOptionTblCell.swift */; };
 		43C97B3E2220057200754EA4 /* FilterOptionTblCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 43C97B3C2220057200754EA4 /* FilterOptionTblCell.xib */; };
 		43C97B4122200B0300754EA4 /* icon_Checked.png in Resources */ = {isa = PBXBuildFile; fileRef = 43C97B3F22200B0300754EA4 /* icon_Checked.png */; };
 		43C97B4222200B0300754EA4 /* icon_UnChecked.png in Resources */ = {isa = PBXBuildFile; fileRef = 43C97B4022200B0300754EA4 /* icon_UnChecked.png */; };
+		43D8A17925E8F490005205BE /* SignUpVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = 43D8A17825E8F48F005205BE /* SignUpVC.swift */; };
+		43D8A17D25E90259005205BE /* SignUpSuccessVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = 43D8A17A25E90258005205BE /* SignUpSuccessVC.swift */; };
+		43D8A17F25E90259005205BE /* EnterVCodeVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = 43D8A17C25E90259005205BE /* EnterVCodeVC.swift */; };
 		43E11BED220B08980092449F /* MoreTblCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 43E11BEB220B08970092449F /* MoreTblCell.xib */; };
 		43E11BEE220B08980092449F /* MoreTblCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 43E11BEC220B08980092449F /* MoreTblCell.swift */; };
+		43E5EFC32553FE8700FB49B6 /* SearchStoreViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 43E5EFC22553FE8300FB49B6 /* SearchStoreViewController.swift */; };
+		43E5EFC92554246A00FB49B6 /* DirectoryListTblCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 43E5EFC52554246900FB49B6 /* DirectoryListTblCell.swift */; };
+		43E5EFCA2554246A00FB49B6 /* DirectoryListTblCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 43E5EFC62554246A00FB49B6 /* DirectoryListTblCell.xib */; };
+		43E5EFCB2554246A00FB49B6 /* DirectoryTblHeaderViewCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 43E5EFC72554246A00FB49B6 /* DirectoryTblHeaderViewCell.xib */; };
+		43E5EFCC2554246A00FB49B6 /* DirectoryTblHeaderViewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 43E5EFC82554246A00FB49B6 /* DirectoryTblHeaderViewCell.swift */; };
+		43E5EFCF2554252F00FB49B6 /* SearchStoreListTblCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 43E5EFCD2554252E00FB49B6 /* SearchStoreListTblCell.xib */; };
+		43E5EFD02554252F00FB49B6 /* SearchStoreListTblCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 43E5EFCE2554252E00FB49B6 /* SearchStoreListTblCell.swift */; };
 		43F003082238FB800051B4A4 /* ClsCoupon.swift in Sources */ = {isa = PBXBuildFile; fileRef = 43F003072238FB800051B4A4 /* ClsCoupon.swift */; };
+		43F1CCF126CE903F006CE008 /* Tutorial.png in Resources */ = {isa = PBXBuildFile; fileRef = 43F1CCF026CE903E006CE008 /* Tutorial.png */; };
+		43F3526725AD9BA1004DAD03 /* CouponListClCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 43F3526525AD9BA0004DAD03 /* CouponListClCell.xib */; };
+		43F3526825AD9BA1004DAD03 /* CouponListClCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 43F3526625AD9BA0004DAD03 /* CouponListClCell.swift */; };
 		68DBA849F50350129394B183 /* Pods_Richmond_Sentinel_News.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A13D2F97786CECECB2BA456C /* Pods_Richmond_Sentinel_News.framework */; };
 		7961CFE18A8B2AE40F3FF1EC /* Pods_Richmond_Sentinel_NewsUITests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 5F26F8154EB145D093EEE039 /* Pods_Richmond_Sentinel_NewsUITests.framework */; };
 		F22EDC0B71A5C063D8880DEF /* Pods_Richmond_Sentinel_NewsTests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = B07E6196E6CA35E68435D869 /* Pods_Richmond_Sentinel_NewsTests.framework */; };
@@ -129,19 +174,27 @@
 		06693B3BE6AF40FD62F80231 /* Pods-Richmond Sentinel NewsTests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Richmond Sentinel NewsTests.release.xcconfig"; path = "Pods/Target Support Files/Pods-Richmond Sentinel NewsTests/Pods-Richmond Sentinel NewsTests.release.xcconfig"; sourceTree = "<group>"; };
 		1A4115527E5FBB73356DF18B /* Pods-Richmond Sentinel NewsUITests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Richmond Sentinel NewsUITests.debug.xcconfig"; path = "Pods/Target Support Files/Pods-Richmond Sentinel NewsUITests/Pods-Richmond Sentinel NewsUITests.debug.xcconfig"; sourceTree = "<group>"; };
 		24206E7A934D64FAE16EE2AD /* Pods-Richmond Sentinel.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Richmond Sentinel.debug.xcconfig"; path = "Pods/Target Support Files/Pods-Richmond Sentinel/Pods-Richmond Sentinel.debug.xcconfig"; sourceTree = "<group>"; };
+		4305078826244180000D2519 /* EditProfileVC.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditProfileVC.swift; sourceTree = "<group>"; };
 		430AC8C722326E2600DFFF67 /* img_Square_Advt.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = img_Square_Advt.jpg; sourceTree = "<group>"; };
 		430AC8C822326E2700DFFF67 /* img_Banner_Advt.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = img_Banner_Advt.jpg; sourceTree = "<group>"; };
+		430D162C2574DFD100DEFD31 /* EventListTblCell.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = EventListTblCell.swift; path = "Richmond Sentinel News/Custom Cells/Directory/EventListTblCell.swift"; sourceTree = SOURCE_ROOT; };
+		430D162D2574DFD200DEFD31 /* EventListTblCell.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; name = EventListTblCell.xib; path = "Richmond Sentinel News/Custom Cells/Directory/EventListTblCell.xib"; sourceTree = SOURCE_ROOT; };
+		430D16302574F08400DEFD31 /* clsEvent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = clsEvent.swift; sourceTree = "<group>"; };
 		4310357322E6E340000BB731 /* SquarePadAdvtTblCell.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = SquarePadAdvtTblCell.swift; sourceTree = "<group>"; };
 		4310357422E6E341000BB731 /* SquarePadAdvtTblCell.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = SquarePadAdvtTblCell.xib; sourceTree = "<group>"; };
 		43136C6D226989ED00CCA6F1 /* VideoDetailsViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VideoDetailsViewController.swift; sourceTree = "<group>"; };
 		4314BD09234DAA3700F5766B /* NetworkManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetworkManager.swift; sourceTree = "<group>"; };
 		431A845621F9D1B100FF1D35 /* TopStoriesViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TopStoriesViewController.swift; sourceTree = "<group>"; };
 		431A845821F9D20200FF1D35 /* CategoryNewsViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CategoryNewsViewController.swift; sourceTree = "<group>"; };
+		431D5F2F25EE3332005097B6 /* LeaderBoardTblCell.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; name = LeaderBoardTblCell.xib; path = "Richmond Sentinel News/Custom Cells/Directory/LeaderBoardTblCell.xib"; sourceTree = SOURCE_ROOT; };
+		431D5F3025EE3332005097B6 /* LeaderBoardTblCell.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = LeaderBoardTblCell.swift; path = "Richmond Sentinel News/Custom Cells/Directory/LeaderBoardTblCell.swift"; sourceTree = SOURCE_ROOT; };
 		43221C2C22E58D8F007F4117 /* splash_2688x1242.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = splash_2688x1242.jpg; sourceTree = "<group>"; };
 		43221C2E22E590E6007F4117 /* splash_ipad_2048x2732.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = splash_ipad_2048x2732.jpg; sourceTree = "<group>"; };
 		43221C2F22E590F3007F4117 /* splash_ipad_2732x2048.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = splash_ipad_2732x2048.jpg; sourceTree = "<group>"; };
 		43249BB222BA1CE000338A69 /* ClsArticleSlider.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ClsArticleSlider.swift; sourceTree = "<group>"; };
+		432AF2A025F60A4F0083FB3D /* ClsUserSteps.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ClsUserSteps.swift; sourceTree = "<group>"; };
 		4332A699223A6E1C00612707 /* ClsDayAndTime.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClsDayAndTime.swift; sourceTree = "<group>"; };
+		43335F8C259DCB250092C3AF /* T2VC.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = T2VC.swift; sourceTree = "<group>"; };
 		4337857822268235009FE6F0 /* IndicatorTblCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IndicatorTblCell.swift; sourceTree = "<group>"; };
 		4337857922268235009FE6F0 /* IndicatorTblCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = IndicatorTblCell.xib; sourceTree = "<group>"; };
 		4337857C2226A2D8009FE6F0 /* CustomInfiniteIndicator.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = CustomInfiniteIndicator.swift; sourceTree = "<group>"; };
@@ -161,6 +214,8 @@
 		434DB756220BF1F4001556E9 /* CouponDetailsViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CouponDetailsViewController.swift; sourceTree = "<group>"; };
 		434DB758220C3406001556E9 /* HoursListTblCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HoursListTblCell.swift; sourceTree = "<group>"; };
 		434DB759220C3406001556E9 /* HoursListTblCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = HoursListTblCell.xib; sourceTree = "<group>"; };
+		434F8B1C25B1B4A100A2DE17 /* EListVC.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = EListVC.swift; sourceTree = "<group>"; };
+		434FA486256FCDCF004A664F /* EventsListViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EventsListViewController.swift; sourceTree = "<group>"; };
 		435177222254C0620055413C /* Place_An_Adv.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = Place_An_Adv.jpg; sourceTree = "<group>"; };
 		43541811220AAC70004AE191 /* ExtendedFunctionalities.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExtendedFunctionalities.swift; sourceTree = "<group>"; };
 		43541813220AAFDF004AE191 /* MoreListClCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MoreListClCell.swift; sourceTree = "<group>"; };
@@ -171,6 +226,9 @@
 		435599DD2209714500A98261 /* NewsDetailsViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NewsDetailsViewController.swift; sourceTree = "<group>"; };
 		4357ED6321F97DF500B3FA6E /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/Coupon.storyboard; sourceTree = "<group>"; };
 		4357ED6521F983E600B3FA6E /* TabbarVC.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TabbarVC.swift; sourceTree = "<group>"; };
+		435822C42636E10E00EBFE5D /* Tutorial1.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = Tutorial1.png; path = ../../../../../../Downloads/Tutorial1.png; sourceTree = "<group>"; };
+		435822C52636E10E00EBFE5D /* Tutorial2.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = Tutorial2.png; path = ../../../../../../Downloads/Tutorial2.png; sourceTree = "<group>"; };
+		435822C62636E10E00EBFE5D /* Tutorial3.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = Tutorial3.png; path = ../../../../../../Downloads/Tutorial3.png; sourceTree = "<group>"; };
 		4358A1B221F5EC6A00831F45 /* MyriadProBold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = MyriadProBold.ttf; sourceTree = "<group>"; };
 		4358A1B321F5EC6A00831F45 /* MyriadProRegular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = MyriadProRegular.ttf; sourceTree = "<group>"; };
 		4358A1B421F5EC6A00831F45 /* MyriadProLight.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = MyriadProLight.ttf; sourceTree = "<group>"; };
@@ -187,6 +245,7 @@
 		435D3EE0221FF100009BC79C /* SortOptionTblCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SortOptionTblCell.swift; sourceTree = "<group>"; };
 		435D3EE2221FF114009BC79C /* SortOptionTblCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = SortOptionTblCell.xib; sourceTree = "<group>"; };
 		435D3EE4221FF85A009BC79C /* CheckMark.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = CheckMark.png; sourceTree = "<group>"; };
+		435E001F258A14000007CFB3 /* EventDetailsViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = EventDetailsViewController.swift; sourceTree = "<group>"; };
 		435ED2592213E63700A47CF0 /* CustomClasses.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CustomClasses.swift; sourceTree = "<group>"; };
 		435ED25B2213F65F00A47CF0 /* NetworkUtilities.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = NetworkUtilities.swift; sourceTree = "<group>"; };
 		435ED25F221417DA00A47CF0 /* ClsNews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClsNews.swift; sourceTree = "<group>"; };
@@ -194,6 +253,7 @@
 		435F22722244C1D20056581A /* VideoNewsTblCell.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = VideoNewsTblCell.swift; sourceTree = "<group>"; };
 		435F22732244C1D20056581A /* VideoNewsTblCell.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = VideoNewsTblCell.xib; sourceTree = "<group>"; };
 		4363B24E222FCE4500CFD903 /* TeamMember.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = TeamMember.swift; sourceTree = "<group>"; };
+		436667CF2600C3F600B26BE4 /* HealthKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = HealthKit.framework; path = System/Library/Frameworks/HealthKit.framework; sourceTree = SDKROOT; };
 		43693ACB2248EE1400094F52 /* Richmond Sentinel.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = "Richmond Sentinel.entitlements"; sourceTree = "<group>"; };
 		436A72C22212C8720042CAF3 /* splash_1242x2688.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = splash_1242x2688.jpg; sourceTree = "<group>"; };
 		436A72C62212CC770042CAF3 /* SplashViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SplashViewController.swift; sourceTree = "<group>"; };
@@ -202,12 +262,19 @@
 		436F795C21FADA2500DA9D42 /* HomeNewsTblCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeNewsTblCell.swift; sourceTree = "<group>"; };
 		436F795D21FADA2500DA9D42 /* HomeNewsTblCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = HomeNewsTblCell.xib; sourceTree = "<group>"; };
 		43737FC9221A70E7008C06C5 /* MoreViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MoreViewController.swift; sourceTree = "<group>"; };
+		4375F85D2599CF1B00EE78CF /* TempListViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = TempListViewController.swift; sourceTree = "<group>"; };
 		4385491E254BFBA300C57246 /* VideosViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = VideosViewController.swift; sourceTree = "<group>"; };
 		438C17E02211360B00A406E7 /* MoreStaticSettingsTblCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MoreStaticSettingsTblCell.swift; sourceTree = "<group>"; };
 		438C17E22211362400A406E7 /* MoreStaticSettingsTblCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = MoreStaticSettingsTblCell.xib; sourceTree = "<group>"; };
 		438C17E4221154DA00A406E7 /* OurTeamClCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OurTeamClCell.swift; sourceTree = "<group>"; };
 		438C17E5221154DA00A406E7 /* OurTeamClCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = OurTeamClCell.xib; sourceTree = "<group>"; };
 		438C17E822116FCE00A406E7 /* ClsTeamMember.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClsTeamMember.swift; sourceTree = "<group>"; };
+		438FFF692594AE1900FB7DE2 /* DateHeader.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = DateHeader.swift; sourceTree = "<group>"; };
+		4394CFA72541C27500AA92B3 /* DirectoryListingViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DirectoryListingViewController.swift; sourceTree = "<group>"; };
+		4398F443263697F600131919 /* CarouselPageViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = CarouselPageViewController.swift; sourceTree = "<group>"; };
+		4398F444263697F700131919 /* CarouselViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = CarouselViewController.swift; sourceTree = "<group>"; };
+		4398F44C26369EFD00131919 /* CarouselItem.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = CarouselItem.xib; sourceTree = "<group>"; };
+		4398F44D26369EFD00131919 /* CarouselItem.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = CarouselItem.swift; sourceTree = "<group>"; };
 		43A14D6821EF2C40007D7BC3 /* Richmond Sentinel News.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Richmond Sentinel News.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		43A14D6B21EF2C40007D7BC3 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		43A14D7021EF2C40007D7BC3 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/Main.storyboard; sourceTree = "<group>"; };
@@ -222,17 +289,40 @@
 		43A14D8D21EF2C41007D7BC3 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		43A14DA221EF3089007D7BC3 /* Richmond Sentinel News-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "Richmond Sentinel News-Bridging-Header.h"; sourceTree = "<group>"; };
 		43A14DA821EF4EED007D7BC3 /* AppConstant.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppConstant.swift; sourceTree = "<group>"; };
+		43A19E89265E533700B9FD39 /* bg_image.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = bg_image.png; sourceTree = "<group>"; };
 		43A4B0482208557700EAEC22 /* CouponCategoryWiseListViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CouponCategoryWiseListViewController.swift; sourceTree = "<group>"; };
 		43A4B04B220857A400EAEC22 /* Coupon.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Coupon.swift; sourceTree = "<group>"; };
 		43A4B04D22085C7000EAEC22 /* CouponListTblCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CouponListTblCell.swift; sourceTree = "<group>"; };
 		43A4B04E22085C7000EAEC22 /* CouponListTblCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = CouponListTblCell.xib; sourceTree = "<group>"; };
+		43A5DEAC26579A5800836955 /* DashboardVC.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardVC.swift; sourceTree = "<group>"; };
+		43AA5F7F255A8AC8001A5328 /* clsDirectoryListing.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = clsDirectoryListing.swift; sourceTree = "<group>"; };
+		43AA5F81255A8D28001A5328 /* clsBusiness.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = clsBusiness.swift; sourceTree = "<group>"; };
+		43AAC097258C95AB00C4CF98 /* EventListClCell.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; name = EventListClCell.xib; path = "Richmond Sentinel News/Custom Cells/Directory/EventListClCell.xib"; sourceTree = SOURCE_ROOT; };
+		43AAC098258C95AC00C4CF98 /* EventListClCell.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = EventListClCell.swift; path = "Richmond Sentinel News/Custom Cells/Directory/EventListClCell.swift"; sourceTree = SOURCE_ROOT; };
+		43AFAF322577B360001879D3 /* DateCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DateCell.swift; sourceTree = "<group>"; };
+		43B0DC752565144C00B03062 /* StoreDetailsViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoreDetailsViewController.swift; sourceTree = "<group>"; };
+		43B458B9259C63DA0031DFA4 /* clsDateEvent.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = clsDateEvent.swift; sourceTree = "<group>"; };
 		43C97B3B2220057200754EA4 /* FilterOptionTblCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FilterOptionTblCell.swift; sourceTree = "<group>"; };
 		43C97B3C2220057200754EA4 /* FilterOptionTblCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = FilterOptionTblCell.xib; sourceTree = "<group>"; };
 		43C97B3F22200B0300754EA4 /* icon_Checked.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = icon_Checked.png; sourceTree = "<group>"; };
 		43C97B4022200B0300754EA4 /* icon_UnChecked.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = icon_UnChecked.png; sourceTree = "<group>"; };
+		43D8A17825E8F48F005205BE /* SignUpVC.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = SignUpVC.swift; sourceTree = "<group>"; };
+		43D8A17A25E90258005205BE /* SignUpSuccessVC.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = SignUpSuccessVC.swift; sourceTree = "<group>"; };
+		43D8A17B25E90258005205BE /* DashboardVC_old.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = DashboardVC_old.swift; sourceTree = "<group>"; };
+		43D8A17C25E90259005205BE /* EnterVCodeVC.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = EnterVCodeVC.swift; sourceTree = "<group>"; };
 		43E11BEB220B08970092449F /* MoreTblCell.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = MoreTblCell.xib; sourceTree = "<group>"; };
 		43E11BEC220B08980092449F /* MoreTblCell.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = MoreTblCell.swift; sourceTree = "<group>"; };
+		43E5EFC22553FE8300FB49B6 /* SearchStoreViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = SearchStoreViewController.swift; sourceTree = "<group>"; };
+		43E5EFC52554246900FB49B6 /* DirectoryListTblCell.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = DirectoryListTblCell.swift; path = "Richmond Sentinel News/Custom Cells/Directory/DirectoryListTblCell.swift"; sourceTree = SOURCE_ROOT; };
+		43E5EFC62554246A00FB49B6 /* DirectoryListTblCell.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; name = DirectoryListTblCell.xib; path = "Richmond Sentinel News/Custom Cells/Directory/DirectoryListTblCell.xib"; sourceTree = SOURCE_ROOT; };
+		43E5EFC72554246A00FB49B6 /* DirectoryTblHeaderViewCell.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; name = DirectoryTblHeaderViewCell.xib; path = "Richmond Sentinel News/Custom Cells/Directory/DirectoryTblHeaderViewCell.xib"; sourceTree = SOURCE_ROOT; };
+		43E5EFC82554246A00FB49B6 /* DirectoryTblHeaderViewCell.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = DirectoryTblHeaderViewCell.swift; path = "Richmond Sentinel News/Custom Cells/Directory/DirectoryTblHeaderViewCell.swift"; sourceTree = SOURCE_ROOT; };
+		43E5EFCD2554252E00FB49B6 /* SearchStoreListTblCell.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; name = SearchStoreListTblCell.xib; path = "Richmond Sentinel News/Custom Cells/Directory/SearchStoreListTblCell.xib"; sourceTree = SOURCE_ROOT; };
+		43E5EFCE2554252E00FB49B6 /* SearchStoreListTblCell.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = SearchStoreListTblCell.swift; path = "Richmond Sentinel News/Custom Cells/Directory/SearchStoreListTblCell.swift"; sourceTree = SOURCE_ROOT; };
 		43F003072238FB800051B4A4 /* ClsCoupon.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClsCoupon.swift; sourceTree = "<group>"; };
+		43F1CCF026CE903E006CE008 /* Tutorial.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = Tutorial.png; sourceTree = "<group>"; };
+		43F3526525AD9BA0004DAD03 /* CouponListClCell.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = CouponListClCell.xib; sourceTree = "<group>"; };
+		43F3526625AD9BA0004DAD03 /* CouponListClCell.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = CouponListClCell.swift; sourceTree = "<group>"; };
 		51BC402DA10A0A425B396549 /* Pods-Richmond Sentinel NewsUITests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Richmond Sentinel NewsUITests.release.xcconfig"; path = "Pods/Target Support Files/Pods-Richmond Sentinel NewsUITests/Pods-Richmond Sentinel NewsUITests.release.xcconfig"; sourceTree = "<group>"; };
 		5F26F8154EB145D093EEE039 /* Pods_Richmond_Sentinel_NewsUITests.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_Richmond_Sentinel_NewsUITests.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		8714DB6A390195E048EFE089 /* Pods-Richmond SentinelTests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Richmond SentinelTests.debug.xcconfig"; path = "Pods/Target Support Files/Pods-Richmond SentinelTests/Pods-Richmond SentinelTests.debug.xcconfig"; sourceTree = "<group>"; };
@@ -253,6 +343,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				68DBA849F50350129394B183 /* Pods_Richmond_Sentinel_News.framework in Frameworks */,
+				436667D02600C3F600B26BE4 /* HealthKit.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -286,6 +377,8 @@
 		434870D121F6DC53005D9E52 /* Model Classes */ = {
 			isa = PBXGroup;
 			children = (
+				4398F44B26369EAC00131919 /* CaursolItem */,
+				43AA5F7E255A8927001A5328 /* Directory */,
 				43249BB222BA1CE000338A69 /* ClsArticleSlider.swift */,
 				4363B24E222FCE4500CFD903 /* TeamMember.swift */,
 				43A4B04A2208574D00EAEC22 /* Coupon */,
@@ -302,7 +395,10 @@
 		434870D621F6EBCD005D9E52 /* View Controllers */ = {
 			isa = PBXGroup;
 			children = (
+				4398F443263697F600131919 /* CarouselPageViewController.swift */,
+				4398F444263697F700131919 /* CarouselViewController.swift */,
 				4385491E254BFBA300C57246 /* VideosViewController.swift */,
+				4394CFA62541C21C00AA92B3 /* Directory */,
 				435C851B220D4D9100CA561F /* Static Content Pages */,
 				43541817220AD8C5004AE191 /* Search */,
 				43A4B046220850F400EAEC22 /* Coupon */,
@@ -376,6 +472,11 @@
 		4358A1A721F5EC4A00831F45 /* Images */ = {
 			isa = PBXGroup;
 			children = (
+				43A19E89265E533700B9FD39 /* bg_image.png */,
+				43F1CCF026CE903E006CE008 /* Tutorial.png */,
+				435822C42636E10E00EBFE5D /* Tutorial1.png */,
+				435822C52636E10E00EBFE5D /* Tutorial2.png */,
+				435822C62636E10E00EBFE5D /* Tutorial3.png */,
 				43221C2E22E590E6007F4117 /* splash_ipad_2048x2732.jpg */,
 				43221C2F22E590F3007F4117 /* splash_ipad_2732x2048.jpg */,
 				43221C2C22E58D8F007F4117 /* splash_2688x1242.jpg */,
@@ -404,6 +505,36 @@
 				435C8529220D506C00CA561F /* OurTeamContentViewController.swift */,
 			);
 			path = "Static Content Pages";
+			sourceTree = "<group>";
+		};
+		4394CFA62541C21C00AA92B3 /* Directory */ = {
+			isa = PBXGroup;
+			children = (
+				43A5DEAC26579A5800836955 /* DashboardVC.swift */,
+				43D8A17B25E90258005205BE /* DashboardVC_old.swift */,
+				43D8A17C25E90259005205BE /* EnterVCodeVC.swift */,
+				43D8A17A25E90258005205BE /* SignUpSuccessVC.swift */,
+				43D8A17825E8F48F005205BE /* SignUpVC.swift */,
+				434F8B1C25B1B4A100A2DE17 /* EListVC.swift */,
+				4375F85D2599CF1B00EE78CF /* TempListViewController.swift */,
+				435E001F258A14000007CFB3 /* EventDetailsViewController.swift */,
+				43E5EFC22553FE8300FB49B6 /* SearchStoreViewController.swift */,
+				4394CFA72541C27500AA92B3 /* DirectoryListingViewController.swift */,
+				43B0DC752565144C00B03062 /* StoreDetailsViewController.swift */,
+				434FA486256FCDCF004A664F /* EventsListViewController.swift */,
+				43335F8C259DCB250092C3AF /* T2VC.swift */,
+				4305078826244180000D2519 /* EditProfileVC.swift */,
+			);
+			path = Directory;
+			sourceTree = "<group>";
+		};
+		4398F44B26369EAC00131919 /* CaursolItem */ = {
+			isa = PBXGroup;
+			children = (
+				4398F44D26369EFD00131919 /* CarouselItem.swift */,
+				4398F44C26369EFD00131919 /* CarouselItem.xib */,
+			);
+			path = CaursolItem;
 			sourceTree = "<group>";
 		};
 		43A14D5F21EF2C40007D7BC3 = {
@@ -479,6 +610,8 @@
 		43A4B047220850FD00EAEC22 /* Coupon */ = {
 			isa = PBXGroup;
 			children = (
+				43F3526625AD9BA0004DAD03 /* CouponListClCell.swift */,
+				43F3526525AD9BA0004DAD03 /* CouponListClCell.xib */,
 				43A4B04D22085C7000EAEC22 /* CouponListTblCell.swift */,
 				43A4B04E22085C7000EAEC22 /* CouponListTblCell.xib */,
 			);
@@ -495,9 +628,43 @@
 			path = Coupon;
 			sourceTree = "<group>";
 		};
+		43AA5F7E255A8927001A5328 /* Directory */ = {
+			isa = PBXGroup;
+			children = (
+				432AF2A025F60A4F0083FB3D /* ClsUserSteps.swift */,
+				43B458B9259C63DA0031DFA4 /* clsDateEvent.swift */,
+				43AA5F7F255A8AC8001A5328 /* clsDirectoryListing.swift */,
+				43AA5F81255A8D28001A5328 /* clsBusiness.swift */,
+				430D16302574F08400DEFD31 /* clsEvent.swift */,
+			);
+			path = Directory;
+			sourceTree = "<group>";
+		};
+		43E5EFC42554233A00FB49B6 /* Directory */ = {
+			isa = PBXGroup;
+			children = (
+				431D5F3025EE3332005097B6 /* LeaderBoardTblCell.swift */,
+				431D5F2F25EE3332005097B6 /* LeaderBoardTblCell.xib */,
+				43AAC098258C95AC00C4CF98 /* EventListClCell.swift */,
+				43AAC097258C95AB00C4CF98 /* EventListClCell.xib */,
+				430D162C2574DFD100DEFD31 /* EventListTblCell.swift */,
+				430D162D2574DFD200DEFD31 /* EventListTblCell.xib */,
+				43E5EFCE2554252E00FB49B6 /* SearchStoreListTblCell.swift */,
+				43E5EFCD2554252E00FB49B6 /* SearchStoreListTblCell.xib */,
+				43E5EFC52554246900FB49B6 /* DirectoryListTblCell.swift */,
+				43E5EFC62554246A00FB49B6 /* DirectoryListTblCell.xib */,
+				43E5EFC82554246A00FB49B6 /* DirectoryTblHeaderViewCell.swift */,
+				43E5EFC72554246A00FB49B6 /* DirectoryTblHeaderViewCell.xib */,
+			);
+			name = Directory;
+			path = "New Group";
+			sourceTree = "<group>";
+		};
 		43F5ACC221F2EDC20069A06E /* Custom Cells */ = {
 			isa = PBXGroup;
 			children = (
+				438FFF692594AE1900FB7DE2 /* DateHeader.swift */,
+				43E5EFC42554233A00FB49B6 /* Directory */,
 				4310357322E6E340000BB731 /* SquarePadAdvtTblCell.swift */,
 				4310357422E6E341000BB731 /* SquarePadAdvtTblCell.xib */,
 				435F22722244C1D20056581A /* VideoNewsTblCell.swift */,
@@ -527,6 +694,7 @@
 				434BFF9E22310E0B00AF4FFE /* BannerAdvtTblCell.xib */,
 				434BFFA322313DC200AF4FFE /* SquareAdvtTblCell.swift */,
 				434BFFA422313DC200AF4FFE /* SquareAdvtTblCell.xib */,
+				43AFAF322577B360001879D3 /* DateCell.swift */,
 			);
 			path = "Custom Cells";
 			sourceTree = "<group>";
@@ -553,6 +721,7 @@
 		C8E761D63D943E7E3F6DF74F /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
+				436667CF2600C3F600B26BE4 /* HealthKit.framework */,
 				A13D2F97786CECECB2BA456C /* Pods_Richmond_Sentinel_News.framework */,
 				B07E6196E6CA35E68435D869 /* Pods_Richmond_Sentinel_NewsTests.framework */,
 				5F26F8154EB145D093EEE039 /* Pods_Richmond_Sentinel_NewsUITests.framework */,
@@ -683,16 +852,23 @@
 				4358A1BB21F5F10400831F45 /* NewsListTblCell.xib in Resources */,
 				4358A1B521F5ED9D00831F45 /* MyriadProBold.ttf in Resources */,
 				43E11BED220B08980092449F /* MoreTblCell.xib in Resources */,
+				431D5F3125EE3332005097B6 /* LeaderBoardTblCell.xib in Resources */,
 				4337857B22268236009FE6F0 /* IndicatorTblCell.xib in Resources */,
+				435822C92636E10E00EBFE5D /* Tutorial3.png in Resources */,
 				438C17E32211362500A406E7 /* MoreStaticSettingsTblCell.xib in Resources */,
 				4358A1B621F5ED9D00831F45 /* MyriadProLight.ttf in Resources */,
+				43E5EFCB2554246A00FB49B6 /* DirectoryTblHeaderViewCell.xib in Resources */,
+				43F1CCF126CE903F006CE008 /* Tutorial.png in Resources */,
 				4358A1B721F5ED9D00831F45 /* MyriadProRegular.ttf in Resources */,
+				43A19E8A265E533700B9FD39 /* bg_image.png in Resources */,
 				435D3EE5221FF85B009BC79C /* CheckMark.png in Resources */,
 				43221C3022E590F4007F4117 /* splash_ipad_2048x2732.jpg in Resources */,
 				43C97B3E2220057200754EA4 /* FilterOptionTblCell.xib in Resources */,
 				43541816220AAFDF004AE191 /* MoreListClCell.xib in Resources */,
+				43F3526725AD9BA1004DAD03 /* CouponListClCell.xib in Resources */,
 				435C8520220D4DED00CA561F /* StaticContent.storyboard in Resources */,
 				436F795F21FADA2500DA9D42 /* HomeNewsTblCell.xib in Resources */,
+				43AAC099258C95AC00C4CF98 /* EventListClCell.xib in Resources */,
 				434BFFA022310E0B00AF4FFE /* BannerAdvtTblCell.xib in Resources */,
 				43A14D7621EF2C41007D7BC3 /* LaunchScreen.storyboard in Resources */,
 				434870D521F6EB34005D9E52 /* icon_settings.png in Resources */,
@@ -700,15 +876,21 @@
 				436A72C32212C8720042CAF3 /* splash_1242x2688.jpg in Resources */,
 				434DB75B220C3406001556E9 /* HoursListTblCell.xib in Resources */,
 				43A14D7321EF2C41007D7BC3 /* Assets.xcassets in Resources */,
+				435822C82636E10E00EBFE5D /* Tutorial2.png in Resources */,
 				430AC8CA22326E2700DFFF67 /* img_Banner_Advt.jpg in Resources */,
+				43E5EFCA2554246A00FB49B6 /* DirectoryListTblCell.xib in Resources */,
 				4357ED6421F97DF500B3FA6E /* Coupon.storyboard in Resources */,
 				435177232254C0630055413C /* Place_An_Adv.jpg in Resources */,
 				435F22752244C1D20056581A /* VideoNewsTblCell.xib in Resources */,
 				4310357622E6E341000BB731 /* SquarePadAdvtTblCell.xib in Resources */,
+				4398F44E26369EFD00131919 /* CarouselItem.xib in Resources */,
 				43C97B4222200B0300754EA4 /* icon_UnChecked.png in Resources */,
 				43A4B05022085C7000EAEC22 /* CouponListTblCell.xib in Resources */,
+				430D162F2574DFD200DEFD31 /* EventListTblCell.xib in Resources */,
 				438C17E7221154DA00A406E7 /* OurTeamClCell.xib in Resources */,
 				43C97B4122200B0300754EA4 /* icon_Checked.png in Resources */,
+				43E5EFCF2554252F00FB49B6 /* SearchStoreListTblCell.xib in Resources */,
+				435822C72636E10E00EBFE5D /* Tutorial1.png in Resources */,
 				43221C3122E590F4007F4117 /* splash_ipad_2732x2048.jpg in Resources */,
 				435D3EE3221FF114009BC79C /* SortOptionTblCell.xib in Resources */,
 				433F904F224200AC00E6AEC7 /* btn_radio_selected.png in Resources */,
@@ -844,61 +1026,92 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				435E0020258A14000007CFB3 /* EventDetailsViewController.swift in Sources */,
 				43F003082238FB800051B4A4 /* ClsCoupon.swift in Sources */,
 				4337857D2226A2D8009FE6F0 /* CustomInfiniteIndicator.swift in Sources */,
 				43737FCA221A70E7008C06C5 /* MoreViewController.swift in Sources */,
+				43335F8D259DCB250092C3AF /* T2VC.swift in Sources */,
+				4305078926244180000D2519 /* EditProfileVC.swift in Sources */,
 				4337857A22268236009FE6F0 /* IndicatorTblCell.swift in Sources */,
 				438C17E922116FCE00A406E7 /* ClsTeamMember.swift in Sources */,
 				435C851D220D4DCD00CA561F /* StaticDataViewController.swift in Sources */,
+				43E5EFC32553FE8700FB49B6 /* SearchStoreViewController.swift in Sources */,
 				434DB75A220C3406001556E9 /* HoursListTblCell.swift in Sources */,
+				43E5EFC92554246A00FB49B6 /* DirectoryListTblCell.swift in Sources */,
 				438C17E12211360B00A406E7 /* MoreStaticSettingsTblCell.swift in Sources */,
+				4398F446263697F700131919 /* CarouselViewController.swift in Sources */,
 				435C8524220D4F5A00CA561F /* ContactUsViewController.swift in Sources */,
 				43A4B04F22085C7000EAEC22 /* CouponListTblCell.swift in Sources */,
 				43058A3821F7444B001C37C6 /* AppConstant.swift in Sources */,
 				434BDBDC2201689E002B3A01 /* CouponsViewController.swift in Sources */,
 				4385491F254BFBA300C57246 /* VideosViewController.swift in Sources */,
+				43A5DEAD26579A5900836955 /* DashboardVC.swift in Sources */,
+				43AA5F80255A8AC8001A5328 /* clsDirectoryListing.swift in Sources */,
 				43541812220AAC70004AE191 /* ExtendedFunctionalities.swift in Sources */,
 				435ED25C2213F65F00A47CF0 /* NetworkUtilities.swift in Sources */,
 				4314BD0A234DAA3700F5766B /* NetworkManager.swift in Sources */,
+				432AF2A125F60A500083FB3D /* ClsUserSteps.swift in Sources */,
 				43136C6E226989ED00CCA6F1 /* VideoDetailsViewController.swift in Sources */,
 				4354181D220AF172004AE191 /* BookmarkedListViewController.swift in Sources */,
 				4345314B2200391F00A98EEF /* NewsViewController.swift in Sources */,
 				431A845721F9D1B100FF1D35 /* TopStoriesViewController.swift in Sources */,
 				436F795E21FADA2500DA9D42 /* HomeNewsTblCell.swift in Sources */,
 				43A14D6C21EF2C40007D7BC3 /* AppDelegate.swift in Sources */,
+				43E5EFD02554252F00FB49B6 /* SearchStoreListTblCell.swift in Sources */,
+				43F3526825AD9BA1004DAD03 /* CouponListClCell.swift in Sources */,
 				4310357522E6E341000BB731 /* SquarePadAdvtTblCell.swift in Sources */,
 				435C852A220D506C00CA561F /* OurTeamContentViewController.swift in Sources */,
+				4398F44F26369EFD00131919 /* CarouselItem.swift in Sources */,
 				435D3EDF221FEE0B009BC79C /* ClsSortOptions.swift in Sources */,
 				436F4CED223658580005184D /* ClsAuthor.swift in Sources */,
 				435ED26222142D9B00A47CF0 /* CommonUtility.swift in Sources */,
 				435D3EE1221FF100009BC79C /* SortOptionTblCell.swift in Sources */,
 				434870E021F6FB2B005D9E52 /* ClsCategory.swift in Sources */,
+				439C0802262064700075FA98 /* DashboardVC_old.swift in Sources */,
 				43249BB322BA1CE100338A69 /* ClsArticleSlider.swift in Sources */,
+				4398F445263697F700131919 /* CarouselPageViewController.swift in Sources */,
 				435C8528220D504C00CA561F /* AboutUsContentViewController.swift in Sources */,
+				434F8B1D25B1B4A100A2DE17 /* EListVC.swift in Sources */,
 				43541815220AAFDF004AE191 /* MoreListClCell.swift in Sources */,
 				435ED25A2213E63700A47CF0 /* CustomClasses.swift in Sources */,
+				4375F85E2599CF1B00EE78CF /* TempListViewController.swift in Sources */,
 				43A4B0492208557700EAEC22 /* CouponCategoryWiseListViewController.swift in Sources */,
 				4363B24F222FCE4500CFD903 /* TeamMember.swift in Sources */,
 				43541819220AD906004AE191 /* SearchViewController.swift in Sources */,
 				435ED260221417DA00A47CF0 /* ClsNews.swift in Sources */,
+				43D8A17925E8F490005205BE /* SignUpVC.swift in Sources */,
 				438C17E6221154DA00A406E7 /* OurTeamClCell.swift in Sources */,
+				434FA487256FCDCF004A664F /* EventsListViewController.swift in Sources */,
+				43B0DC762565144C00B03062 /* StoreDetailsViewController.swift in Sources */,
 				434386DE221ECC19002DAE53 /* SearchFilterViewController.swift in Sources */,
+				4394CFA82541C27500AA92B3 /* DirectoryListingViewController.swift in Sources */,
 				435F22742244C1D20056581A /* VideoNewsTblCell.swift in Sources */,
 				434870D321F6DC85005D9E52 /* News.swift in Sources */,
 				436A72C72212CC770042CAF3 /* SplashViewController.swift in Sources */,
 				436F4CEB223655960005184D /* CalendarViewController.swift in Sources */,
+				43D8A17D25E90259005205BE /* SignUpSuccessVC.swift in Sources */,
 				434BFF9F22310E0B00AF4FFE /* BannerAdvtTblCell.swift in Sources */,
+				43AFAF332577B360001879D3 /* DateCell.swift in Sources */,
+				43AAC09A258C95AC00C4CF98 /* EventListClCell.swift in Sources */,
+				43E5EFCC2554246A00FB49B6 /* DirectoryTblHeaderViewCell.swift in Sources */,
 				43A4B04C220857A400EAEC22 /* Coupon.swift in Sources */,
 				434BFFA522313DC200AF4FFE /* SquareAdvtTblCell.swift in Sources */,
 				431A845921F9D20200FF1D35 /* CategoryNewsViewController.swift in Sources */,
 				43E11BEE220B08980092449F /* MoreTblCell.swift in Sources */,
 				4357ED6621F983E600B3FA6E /* TabbarVC.swift in Sources */,
+				430D162E2574DFD200DEFD31 /* EventListTblCell.swift in Sources */,
+				431D5F3225EE3332005097B6 /* LeaderBoardTblCell.swift in Sources */,
+				43AA5F82255A8D28001A5328 /* clsBusiness.swift in Sources */,
+				43D8A17F25E90259005205BE /* EnterVCodeVC.swift in Sources */,
 				4332A69A223A6E1C00612707 /* ClsDayAndTime.swift in Sources */,
 				435C8526220D4FAA00CA561F /* AboutUsViewController.swift in Sources */,
 				43C97B3D2220057200754EA4 /* FilterOptionTblCell.swift in Sources */,
 				435C8522220D4F3000CA561F /* BookAnAdViewController.swift in Sources */,
 				434BDBDE2201A7CB002B3A01 /* EmptyViewController.swift in Sources */,
+				438FFF6A2594AE1900FB7DE2 /* DateHeader.swift in Sources */,
 				43553E0A220418DD00866820 /* SubCategoryNewsViewController.swift in Sources */,
+				43B458BA259C63DA0031DFA4 /* clsDateEvent.swift in Sources */,
+				430D16312574F08400DEFD31 /* clsEvent.swift in Sources */,
 				434DB757220BF1F4001556E9 /* CouponDetailsViewController.swift in Sources */,
 				4358A1BA21F5F10400831F45 /* NewsListTblCell.swift in Sources */,
 				435599DE2209714500A98261 /* NewsDetailsViewController.swift in Sources */,
@@ -1099,12 +1312,12 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_ENTITLEMENTS = "Richmond Sentinel News/Richmond Sentinel.entitlements";
-				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				DEVELOPMENT_TEAM = 638BW42L7E;
 				HEADER_SEARCH_PATHS = "\"$(inherited)\"";
 				INFOPLIST_FILE = "Richmond Sentinel News/Info.plist";
-				IPHONEOS_DEPLOYMENT_TARGET = 13.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 11.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -1128,12 +1341,12 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_ENTITLEMENTS = "Richmond Sentinel News/Richmond Sentinel.entitlements";
-				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				DEVELOPMENT_TEAM = 638BW42L7E;
 				HEADER_SEARCH_PATHS = "\"$(inherited)\"";
 				INFOPLIST_FILE = "Richmond Sentinel News/Info.plist";
-				IPHONEOS_DEPLOYMENT_TARGET = 13.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 11.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",

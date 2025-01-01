@@ -2,6 +2,8 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
+	<key></key>
+	<string></string>
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleExecutable</key>
@@ -16,6 +18,17 @@
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
 	<string>1.0.1</string>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleTypeRole</key>
+			<string>None</string>
+			<key>CFBundleURLName</key>
+			<string></string>
+			<key>CFBundleURLSchemes</key>
+			<array/>
+		</dict>
+	</array>
 	<key>CFBundleVersion</key>
 	<string>1.0</string>
 	<key>Fabric</key>
@@ -39,12 +52,20 @@
 		<key>NSAllowsArbitraryLoads</key>
 		<true/>
 	</dict>
+	<key>NSCameraUsageDescription</key>
+	<string>Will you allow this app to use camera for Image Uploading?</string>
+	<key>NSHealthShareUsageDescription</key>
+	<string>allow to use steps data?</string>
 	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
 	<string>Do you authorize this app to know your location and show local advertisements?</string>
 	<key>NSLocationAlwaysUsageDescription</key>
 	<string>Do you authorize this app to know your location and show local advertisements?</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string>Do you authorize this app to know your location and show local advertisements?</string>
+	<key>NSMotionUsageDescription</key>
+	<string>In order to count steps the app need an access to your pedometer</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Will you allow this app to use Photos for Image uploading?</string>
 	<key>UIAppFonts</key>
 	<array>
 		<string>MyriadProBold.ttf</string>
@@ -63,6 +84,8 @@
 	<array>
 		<string>armv7</string>
 	</array>
+	<key>UIRequiresFullScreen</key>
+	<true/>
 	<key>UIStatusBarStyle</key>
 	<string>UIStatusBarStyleLightContent</string>
 	<key>UISupportedInterfaceOrientations</key>

@@ -24,11 +24,21 @@ class SubCategoryNewsViewController: UIViewController {
         
         for i in 0..<objNewsCategory.Childs.count
         {
-            let childVC = StoryBoardConstant.MAIN_STORYBOARD.instantiateViewController(withIdentifier: "CategoryNewsViewController") as! CategoryNewsViewController
-            //\(self.objNewsCategory.CategoryName!) > 
-            childVC.NewsCategory = "\(self.objNewsCategory.Childs[i].CategoryName!)"
-            childVC.categoryId = self.objNewsCategory.Childs[i].CategoryId!
-            tabPageViewController.tabItems.append((childVC,self.objNewsCategory.Childs[i].CategoryName!.uppercased()))
+            if(self.objNewsCategory.Childs[i].CategoryName == "Events")
+            {
+               let childVC = StoryBoardConstant.SCONTENT_STORYBOARD.instantiateViewController(withIdentifier: "EListVC") as! EListVC
+                //self.tabBarController?.tabBar.isHidden = true
+                //self.navigationController?.pushViewController(EventsVC, animated: false)
+                tabPageViewController.tabItems.append((childVC, self.objNewsCategory.Childs[i].CategoryName!.uppercased()))
+            }
+            else
+            {
+                let childVC = StoryBoardConstant.MAIN_STORYBOARD.instantiateViewController(withIdentifier: "CategoryNewsViewController") as! CategoryNewsViewController
+                //\(self.objNewsCategory.CategoryName!) >
+                childVC.NewsCategory = "\(self.objNewsCategory.Childs[i].CategoryName!)"
+                childVC.categoryId = self.objNewsCategory.Childs[i].CategoryId!
+                tabPageViewController.tabItems.append((childVC,self.objNewsCategory.Childs[i].CategoryName!.uppercased()))
+            }
         }
 
         CommonUtility.shared.setTabPageControllerOptions(tabPageViewController: tabPageViewController)

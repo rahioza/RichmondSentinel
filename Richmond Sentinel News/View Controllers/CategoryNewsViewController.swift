@@ -354,7 +354,7 @@ class CategoryNewsViewController: UIViewController,AACarouselDelegate, UITableVi
     
     @objc func ChangeAds(timer: Timer!) {
         // let info = timer.userInfo as Any
-        print("method called")
+       // print("method called")
         
         if(self.BannerAdvsArray.count > 0)
         {
