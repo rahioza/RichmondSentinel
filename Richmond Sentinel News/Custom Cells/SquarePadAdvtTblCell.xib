@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="14490.70" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina4_7" orientation="portrait">
+        <adaptation id="fullscreen"/>
+    </device>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="14490.49"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner"/>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <tableViewCell contentMode="scaleToFill" selectionStyle="default" indentationWidth="10" reuseIdentifier="SquarePadAdvtTblCell" id="KGk-i7-Jjw" customClass="SquarePadAdvtTblCell" customModule="Richmond_Sentinel_News" customModuleProvider="target">
+            <rect key="frame" x="0.0" y="0.0" width="320" height="340"/>
+            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+            <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" tableViewCell="KGk-i7-Jjw" id="H2p-sc-9uM">
+                <rect key="frame" x="0.0" y="0.0" width="320" height="339.5"/>
+                <autoresizingMask key="autoresizingMask"/>
+                <subviews>
+                    <button opaque="NO" contentMode="scaleAspectFill" contentHorizontalAlignment="fill" contentVerticalAlignment="fill" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="aef-q8-gKp">
+                        <rect key="frame" x="10" y="20" width="83.5" height="34"/>
+                        <constraints>
+                            <constraint firstAttribute="width" secondItem="aef-q8-gKp" secondAttribute="height" multiplier="1:1" id="G2D-SC-9LF"/>
+                            <constraint firstAttribute="height" secondItem="aef-q8-gKp" secondAttribute="width" multiplier="130:320" id="isj-9v-fX8"/>
+                        </constraints>
+                        <variation key="default">
+                            <mask key="constraints">
+                                <exclude reference="G2D-SC-9LF"/>
+                            </mask>
+                        </variation>
+                    </button>
+                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="thL-cE-ucf">
+                        <rect key="frame" x="0.0" y="72" width="320" height="1"/>
+                        <color key="backgroundColor" red="0.86666666670000003" green="0.86666666670000003" blue="0.86666666670000003" alpha="1" colorSpace="calibratedRGB"/>
+                        <constraints>
+                            <constraint firstAttribute="height" constant="1" id="gRb-UA-WOG"/>
+                        </constraints>
+                    </view>
+                </subviews>
+                <constraints>
+                    <constraint firstAttribute="bottom" secondItem="thL-cE-ucf" secondAttribute="bottom" constant="0.5" id="4pm-15-vev"/>
+                    <constraint firstAttribute="trailing" secondItem="aef-q8-gKp" secondAttribute="trailing" constant="10" id="BAH-gS-fiS"/>
+                    <constraint firstItem="thL-cE-ucf" firstAttribute="leading" secondItem="H2p-sc-9uM" secondAttribute="leading" id="JPR-kC-fmn"/>
+                    <constraint firstAttribute="trailing" secondItem="thL-cE-ucf" secondAttribute="trailing" id="NXC-zH-8iH"/>
+                    <constraint firstItem="aef-q8-gKp" firstAttribute="top" secondItem="H2p-sc-9uM" secondAttribute="top" constant="20" id="U1o-tM-PnZ"/>
+                    <constraint firstItem="aef-q8-gKp" firstAttribute="leading" secondItem="H2p-sc-9uM" secondAttribute="leading" constant="10" id="rpK-Vr-7hJ"/>
+                    <constraint firstItem="thL-cE-ucf" firstAttribute="top" secondItem="aef-q8-gKp" secondAttribute="bottom" constant="18" id="xpS-8Z-UY1"/>
+                </constraints>
+            </tableViewCellContentView>
+            <viewLayoutGuide key="safeArea" id="njF-e1-oar"/>
+            <connections>
+                <outlet property="imgAdvt" destination="aef-q8-gKp" id="3Ll-hi-KCY"/>
+                <outlet property="ipad_ratio" destination="isj-9v-fX8" id="pPJ-Lq-3lO"/>
+                <outlet property="iphone_ratio" destination="G2D-SC-9LF" id="cjE-vx-yCF"/>
+            </connections>
+            <point key="canvasLocation" x="52.799999999999997" y="53.973013493253376"/>
+        </tableViewCell>
+    </objects>
+</document>

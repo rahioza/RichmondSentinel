@@ -1,0 +1,6 @@
+framework module Pods_Richmond_Sentinel_News {
+  umbrella header "Pods-Richmond Sentinel News-umbrella.h"
+
+  export *
+  module * { export * }
+}

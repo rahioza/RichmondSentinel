@@ -1,0 +1,16 @@
+{
+  "images" : [
+    {
+      "idiom" : "iphone",
+      "filename" : "splash_1242x2688.jpg"
+    },
+    {
+      "idiom" : "ipad",
+      "filename" : "splash_ipad_2048x2732.jpg"
+    }
+  ],
+  "info" : {
+    "version" : 1,
+    "author" : "xcode"
+  }
+}

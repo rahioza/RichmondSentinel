@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="14490.70" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina4_0" orientation="portrait">
+        <adaptation id="fullscreen"/>
+    </device>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="14490.49"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner"/>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <tableViewCell contentMode="scaleToFill" selectionStyle="default" indentationWidth="10" reuseIdentifier="HoursListTblCell" rowHeight="25" id="KGk-i7-Jjw" customClass="HoursListTblCell" customModule="Richmond_Sentinel_News" customModuleProvider="target">
+            <rect key="frame" x="0.0" y="0.0" width="320" height="25"/>
+            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+            <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" tableViewCell="KGk-i7-Jjw" id="H2p-sc-9uM">
+                <rect key="frame" x="0.0" y="0.0" width="320" height="24.5"/>
+                <autoresizingMask key="autoresizingMask"/>
+                <subviews>
+                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="44f-Bi-OEA">
+                        <rect key="frame" x="10" y="3" width="137" height="19"/>
+                        <fontDescription key="fontDescription" name="Helvetica" family="Helvetica" pointSize="15"/>
+                        <color key="textColor" red="0.20000000000000001" green="0.20000000000000001" blue="0.20000000000000001" alpha="1" colorSpace="calibratedRGB"/>
+                        <nil key="highlightedColor"/>
+                        <variation key="heightClass=regular-widthClass=regular">
+                            <fontDescription key="fontDescription" name="Helvetica" family="Helvetica" pointSize="20"/>
+                        </variation>
+                    </label>
+                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="12:00 am - 12:00 am" textAlignment="right" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="l2m-ut-2F2">
+                        <rect key="frame" x="157" y="3" width="148" height="19"/>
+                        <constraints>
+                            <constraint firstAttribute="width" constant="148" id="39j-GE-nqu"/>
+                        </constraints>
+                        <fontDescription key="fontDescription" name="Helvetica" family="Helvetica" pointSize="15"/>
+                        <color key="textColor" red="0.20000000000000001" green="0.20000000000000001" blue="0.20000000000000001" alpha="1" colorSpace="calibratedRGB"/>
+                        <nil key="highlightedColor"/>
+                        <variation key="heightClass=regular-widthClass=regular">
+                            <fontDescription key="fontDescription" name="Helvetica" family="Helvetica" pointSize="20"/>
+                        </variation>
+                    </label>
+                </subviews>
+                <constraints>
+                    <constraint firstItem="44f-Bi-OEA" firstAttribute="top" secondItem="H2p-sc-9uM" secondAttribute="top" constant="3" id="Df4-im-Ifn"/>
+                    <constraint firstItem="44f-Bi-OEA" firstAttribute="leading" secondItem="H2p-sc-9uM" secondAttribute="leading" constant="10" id="I3o-CK-yub"/>
+                    <constraint firstAttribute="bottom" secondItem="l2m-ut-2F2" secondAttribute="bottom" constant="2.5" id="QfJ-qw-pvy"/>
+                    <constraint firstAttribute="trailing" secondItem="l2m-ut-2F2" secondAttribute="trailing" constant="15" id="a78-xC-XIj"/>
+                    <constraint firstAttribute="bottom" secondItem="44f-Bi-OEA" secondAttribute="bottom" constant="2.5" id="nah-cY-9JW"/>
+                    <constraint firstItem="l2m-ut-2F2" firstAttribute="leading" secondItem="44f-Bi-OEA" secondAttribute="trailing" constant="10" id="oBo-dd-9Xq"/>
+                    <constraint firstItem="l2m-ut-2F2" firstAttribute="top" secondItem="H2p-sc-9uM" secondAttribute="top" constant="3" id="qSY-n3-s1z"/>
+                </constraints>
+            </tableViewCellContentView>
+            <viewLayoutGuide key="safeArea" id="njF-e1-oar"/>
+            <connections>
+                <outlet property="lblDay" destination="44f-Bi-OEA" id="ypE-6S-NOF"/>
+                <outlet property="lblTime" destination="l2m-ut-2F2" id="TZl-Xs-VFc"/>
+                <outlet property="lblTime_width" destination="39j-GE-nqu" id="Wlf-70-J9K"/>
+            </connections>
+            <point key="canvasLocation" x="131.25" y="126.23239436619718"/>
+        </tableViewCell>
+    </objects>
+</document>

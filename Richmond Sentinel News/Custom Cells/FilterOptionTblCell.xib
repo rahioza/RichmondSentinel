@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="14490.70" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina4_7" orientation="portrait">
+        <adaptation id="fullscreen"/>
+    </device>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="14490.49"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner"/>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <tableViewCell contentMode="scaleToFill" selectionStyle="default" indentationWidth="10" reuseIdentifier="FilterOptionTblCell" id="KGk-i7-Jjw" customClass="FilterOptionTblCell" customModule="Richmond_Sentinel_News" customModuleProvider="target">
+            <rect key="frame" x="0.0" y="0.0" width="320" height="44"/>
+            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+            <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" tableViewCell="KGk-i7-Jjw" id="H2p-sc-9uM">
+                <rect key="frame" x="0.0" y="0.0" width="320" height="43.5"/>
+                <autoresizingMask key="autoresizingMask"/>
+                <subviews>
+                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="IkO-MJ-ppf">
+                        <rect key="frame" x="48" y="10" width="24" height="24"/>
+                        <constraints>
+                            <constraint firstAttribute="height" constant="24" id="79t-c7-8L4"/>
+                            <constraint firstAttribute="width" constant="24" id="yof-Je-yju"/>
+                        </constraints>
+                        <state key="normal" title="Button" image="icon_UnChecked.png"/>
+                        <state key="selected" image="icon_Checked.png"/>
+                    </button>
+                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Z4p-1E-455">
+                        <rect key="frame" x="84" y="10" width="224" height="24"/>
+                        <constraints>
+                            <constraint firstAttribute="height" constant="24" id="7jR-tk-fD9"/>
+                        </constraints>
+                        <fontDescription key="fontDescription" name="Helvetica" family="Helvetica" pointSize="16"/>
+                        <color key="textColor" red="0.20000000000000001" green="0.20000000000000001" blue="0.20000000000000001" alpha="1" colorSpace="calibratedRGB"/>
+                        <nil key="highlightedColor"/>
+                        <variation key="heightClass=regular-widthClass=regular">
+                            <fontDescription key="fontDescription" name="Helvetica" family="Helvetica" pointSize="21"/>
+                        </variation>
+                    </label>
+                </subviews>
+                <constraints>
+                    <constraint firstItem="Z4p-1E-455" firstAttribute="leading" secondItem="IkO-MJ-ppf" secondAttribute="trailing" constant="12" id="Drs-fo-lAO"/>
+                    <constraint firstItem="IkO-MJ-ppf" firstAttribute="top" secondItem="H2p-sc-9uM" secondAttribute="top" constant="10" id="FuH-Us-iW9"/>
+                    <constraint firstItem="Z4p-1E-455" firstAttribute="top" secondItem="H2p-sc-9uM" secondAttribute="top" constant="10" id="Odt-Z2-zNR"/>
+                    <constraint firstAttribute="trailing" secondItem="Z4p-1E-455" secondAttribute="trailing" constant="12" id="UWL-Oq-jCj"/>
+                    <constraint firstItem="IkO-MJ-ppf" firstAttribute="leading" secondItem="H2p-sc-9uM" secondAttribute="leading" constant="48" id="X41-Ao-D3c"/>
+                </constraints>
+            </tableViewCellContentView>
+            <viewLayoutGuide key="safeArea" id="njF-e1-oar"/>
+            <connections>
+                <outlet property="btnCheckMark" destination="IkO-MJ-ppf" id="zx6-ku-uvo"/>
+                <outlet property="lblSortOption" destination="Z4p-1E-455" id="pYv-GN-cpv"/>
+                <outlet property="left_margin" destination="X41-Ao-D3c" id="ozU-ga-DUB"/>
+            </connections>
+            <point key="canvasLocation" x="52.799999999999997" y="77.361319340329842"/>
+        </tableViewCell>
+    </objects>
+    <resources>
+        <image name="icon_Checked.png" width="67.5" height="67.5"/>
+        <image name="icon_UnChecked.png" width="67.5" height="67.5"/>
+    </resources>
+</document>
