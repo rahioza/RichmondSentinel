@@ -10,6 +10,7 @@ import UIKit
 import MapKit
 import AACarousel
 import Kingfisher
+import IQKeyboardManagerSwift
 
 class CouponDetailsViewController: UIViewController, UITextFieldDelegate, UITableViewDataSource, UITableViewDelegate, AACarouselDelegate {
 
@@ -55,7 +56,10 @@ class CouponDetailsViewController: UIViewController, UITextFieldDelegate, UITabl
         self.setHeaderTitle()
         self.getCouponDetails()
         self.txtSearchbox.setUpTopSearchBoxAttributes()
-        self.txtSearchbox.addRightButtonOnKeyboardWithText("Cancel", target: self, action: #selector(self.dismissKeyboard), titleText: "")
+        self.txtSearchbox.iq.addRightButton(
+            target: self,
+            configuration: IQBarButtonItemConfiguration(title: "Cancel", action: #selector(self.dismissKeyboard))
+        )
         self.vw_navigation.backgroundColor = UIColor.ColorCodes.navigationbar
         //self.view.backgroundColor = UIColor.ColorCodes.navigationbar
        // self.setUpCouponDetails()
@@ -155,7 +159,9 @@ class CouponDetailsViewController: UIViewController, UITextFieldDelegate, UITabl
         
         if(HeaderTitle.contains(">"))
         {
-            attrText.addAttribute(NSAttributedString.Key.font, value: CustomFont.getHelveticaRegularWithSize(size: fontSize), range: NSRange(location: (HeaderTitle.firstIndex(of: ">")?.utf16Offset(in:">"))! + 1, length: HeaderTitle.count - (HeaderTitle.firstIndex(of: ">")?.utf16Offset(in:">"))! - 1))
+            let idx = HeaderTitle.firstIndex(of: ">")!
+            
+            attrText.addAttribute(NSAttributedString.Key.font, value: CustomFont.getHelveticaRegularWithSize(size: fontSize), range: NSRange(location: HeaderTitle.distance(from: HeaderTitle.startIndex, to: idx) + 1, length: HeaderTitle.count - HeaderTitle.distance(from: HeaderTitle.startIndex, to: idx) - 1))
         }
         
         self.lblHeaderTitle.attributedText = attrText

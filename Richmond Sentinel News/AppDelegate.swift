@@ -11,8 +11,8 @@ import IQKeyboardManagerSwift
 import UserNotifications
 import CoreLocation
 import KeychainAccess
-import Fabric
-import Crashlytics
+//import Fabric
+//import Crashlytics
 
 
  var appDelegate: AppDelegate = UIApplication.shared.delegate as! AppDelegate
@@ -87,9 +87,9 @@ class AppDelegate: UIResponder, UIApplicationDelegate, UITabBarControllerDelegat
             CurrentDevice = "ipad"
         }
         
-        Fabric.with([Crashlytics.self])
+        //Fabric.with([Crashlytics.self])
         IQKeyboardManager.shared.enable = true
-        IQKeyboardManager.shared.shouldShowToolbarPlaceholder = false
+        IQKeyboardManager.shared.toolbarConfiguration.placeholderConfiguration.showPlaceholder = false
         
         locationManager = CLLocationManager()
         locationManager.delegate = self

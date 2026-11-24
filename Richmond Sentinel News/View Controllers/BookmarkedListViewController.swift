@@ -10,6 +10,7 @@ import UIKit
 import TabPageViewController
 import SwiftyJSON
 import CRRefresh
+import IQKeyboardManagerSwift
 
 class BookmarkedListViewController: UIViewController, UITextFieldDelegate, UITableViewDelegate, UITableViewDataSource  {
 
@@ -37,7 +38,10 @@ class BookmarkedListViewController: UIViewController, UITextFieldDelegate, UITab
         super.viewDidLoad()
 
         self.txtSearchbox.setUpTopSearchBoxAttributes()
-        self.txtSearchbox.addRightButtonOnKeyboardWithText("Cancel", target: self, action: #selector(self.dismissKeyboard), titleText: "")
+        self.txtSearchbox.iq.addRightButton(
+            target: self,
+            configuration: IQBarButtonItemConfiguration(title: "Cancel", action: #selector(self.dismissKeyboard))
+        )
         self.vw_navigation.backgroundColor = UIColor.ColorCodes.navigationbar
         //self.view.backgroundColor = UIColor.ColorCodes.navigationbar
        

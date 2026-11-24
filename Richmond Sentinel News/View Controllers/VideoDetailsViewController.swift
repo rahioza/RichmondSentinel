@@ -9,8 +9,9 @@
 import UIKit
 import AVFoundation
 import AVKit
-import youtube_ios_player_helper_swift
+//import youtube_ios_player_helper_swift
 import CRRefresh
+import IQKeyboardManagerSwift
 
 class VideoDetailsViewController: UIViewController, UITextFieldDelegate, UITableViewDelegate, UITableViewDataSource, YTPlayerViewDelegate
 {
@@ -82,7 +83,10 @@ class VideoDetailsViewController: UIViewController, UITextFieldDelegate, UITable
         }
         
         self.txtSearchbox.setUpTopSearchBoxAttributes()
-        self.txtSearchbox.addRightButtonOnKeyboardWithText("Cancel", target: self, action: #selector(self.dismissKeyboard), titleText: "")
+        self.txtSearchbox.iq.addRightButton(
+            target: self,
+            configuration: IQBarButtonItemConfiguration(title: "Cancel", action: #selector(self.dismissKeyboard))
+        )
         self.vw_navigation.backgroundColor = UIColor.ColorCodes.navigationbar
         //self.view.backgroundColor = UIColor.ColorCodes.navigationbar
         

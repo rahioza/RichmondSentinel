@@ -10,8 +10,9 @@ import UIKit
 import SDWebImage
 import AVFoundation
 import AVKit
-import youtube_ios_player_helper_swift
+//import youtube_ios_player_helper_swift
 import CRRefresh
+import IQKeyboardManagerSwift
 
 class VideosViewController: UIViewController, UITableViewDelegate, UITableViewDataSource, UITextFieldDelegate,YTPlayerViewDelegate, UIScrollViewDelegate {
 
@@ -40,7 +41,10 @@ class VideosViewController: UIViewController, UITableViewDelegate, UITableViewDa
         super.viewDidLoad()
         
         self.txtSearchbox.setUpTopSearchBoxAttributes()
-        self.txtSearchbox.addRightButtonOnKeyboardWithText("Cancel", target: self, action: #selector(self.dismissKeyboard), titleText: "")
+        self.txtSearchbox.iq.addRightButton(
+            target: self,
+            configuration: IQBarButtonItemConfiguration(title: "Cancel", action: #selector(self.dismissKeyboard))
+        )
         self.vw_navigation.backgroundColor = UIColor.ColorCodes.navigationbar
         //self.view.backgroundColor = UIColor.ColorCodes.navigationbar
 
@@ -407,13 +411,15 @@ class VideosViewController: UIViewController, UITableViewDelegate, UITableViewDa
             
             let playerVars:[String: Any] = [
                 "controls" : "0",
-                "showinfo" : "0",
+                //"showinfo" : "0",
                 "autoplay": "0",
                 "rel": "0",
                 "modestbranding": "0",
                 "iv_load_policy" : "3",
                 "fs": "0",
-                "playsinline" : "1"
+                "playsinline" : "1",
+                "enablejsapi": "1",
+                "origin": "https://" + (Bundle.main.bundleIdentifier ?? "app").lowercased()
             ]
             _ = cell.YouTubePlayerView.load(videoId: objNews.YouTubeId, playerVars: playerVars)
             cell.YouTubePlayerView.delegate = self as YTPlayerViewDelegate

@@ -12,7 +12,7 @@ import SDWebImage
 import Kingfisher
 import Toast_Swift
 import CRRefresh
-import Crashlytics
+//import Crashlytics
 
 class TopStoriesViewController: UIViewController,AACarouselDelegate, UITableViewDelegate, UITableViewDataSource {
 

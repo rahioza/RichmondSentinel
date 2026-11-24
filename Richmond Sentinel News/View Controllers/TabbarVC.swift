@@ -12,6 +12,11 @@ class TabbarVC: UITabBarController, UITabBarControllerDelegate {
 
     
     override func viewDidLoad() {
+        
+        if #available(iOS 18.0, *), UIDevice.current.userInterfaceIdiom == .pad {
+                    // Forces the classic bottom tab bar on iPad
+                    traitOverrides.horizontalSizeClass = .compact
+                }
         self.setUpTabbarVC()
         self.tabBarController?.delegate = self
     }

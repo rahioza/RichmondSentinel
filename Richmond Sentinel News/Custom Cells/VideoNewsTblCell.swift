@@ -9,7 +9,7 @@
 import UIKit
 import AVFoundation
 import AVKit
-import youtube_ios_player_helper_swift
+//import youtube_ios_player_helper_swift
 
 protocol AddChildVCProtocol: class {
     func addThisViewControllerAsChild(playerViewController :AVPlayerViewController)

@@ -9,6 +9,7 @@
 import UIKit
 import TabPageViewController
 import CRRefresh
+import IQKeyboardManagerSwift
 
 class SearchViewController: UIViewController, UITextFieldDelegate , UITableViewDelegate, UITableViewDataSource, UIGestureRecognizerDelegate {
     
@@ -49,9 +50,12 @@ class SearchViewController: UIViewController, UITextFieldDelegate , UITableViewD
         {
             self.lblSearchResult_width.constant = 123
         }
-        
+       
         self.txtSearchbox.setUpTopSearchBoxAttributes()
-        self.txtSearchbox.addRightButtonOnKeyboardWithText("Cancel", target: self, action: #selector(self.dismissKeyboard), titleText: "")
+        self.txtSearchbox.iq.addRightButton(
+            target: self,
+            configuration: IQBarButtonItemConfiguration(title: "Cancel", action: #selector(self.dismissKeyboard))
+        )
         self.vw_navigation.backgroundColor = UIColor.ColorCodes.navigationbar
         //self.view.backgroundColor = UIColor.ColorCodes.navigationbar
         self.txtSearchbox.text = self.SearchedText

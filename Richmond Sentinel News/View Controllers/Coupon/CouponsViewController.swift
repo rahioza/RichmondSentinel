@@ -8,6 +8,7 @@
 
 import UIKit
 import TabPageViewController
+import IQKeyboardManagerSwift
 
 class CouponsViewController: UIViewController, UITextFieldDelegate {
 
@@ -27,7 +28,10 @@ class CouponsViewController: UIViewController, UITextFieldDelegate {
         self.vw_navigation.backgroundColor = UIColor.ColorCodes.navigationbar
         //self.view.backgroundColor = UIColor.ColorCodes.navigationbar
         self.txtSearchbox.setUpTopSearchBoxAttributes()
-        self.txtSearchbox.addRightButtonOnKeyboardWithText("Cancel", target: self, action: #selector(self.dismissKeyboard), titleText: "")
+        self.txtSearchbox.iq.addRightButton(
+            target: self,
+            configuration: IQBarButtonItemConfiguration(title: "Cancel", action: #selector(self.dismissKeyboard))
+        )
         let tabPageViewController = TabPageViewController.create(tag: 11)
     
         for i in 0..<AppDelegate.sharedDelegate().CouponCategoryArray.count

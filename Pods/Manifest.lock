@@ -1,55 +1,86 @@
 PODS:
   - AACarousel (1.1.1)
-  - Alamofire (4.9.0)
-  - Crashlytics (3.14.0):
-    - Fabric (~> 1.10.2)
+  - Alamofire (5.12.2)
   - CRRefresh (1.1.3)
-  - Fabric (1.10.2)
   - FSCalendar (2.8.0)
-  - IQKeyboardManagerSwift (6.5.1)
-  - KeychainAccess (3.2.0)
-  - Kingfisher (5.8.1):
-    - Kingfisher/Core (= 5.8.1)
-  - Kingfisher/Core (5.8.1)
-  - ReachabilitySwift (4.3.1)
-  - SDWebImage (5.2.2):
-    - SDWebImage/Core (= 5.2.2)
-  - SDWebImage/Core (5.2.2)
+  - IQKeyboardCore (1.0.5)
+  - IQKeyboardManagerSwift (7.2.0):
+    - IQKeyboardManagerSwift/Appearance (= 7.2.0)
+    - IQKeyboardManagerSwift/Core (= 7.2.0)
+    - IQKeyboardManagerSwift/IQKeyboardReturnKeyHandler (= 7.2.0)
+    - IQKeyboardManagerSwift/IQKeyboardToolbarManager (= 7.2.0)
+    - IQKeyboardManagerSwift/IQTextView (= 7.2.0)
+    - IQKeyboardManagerSwift/Resign (= 7.2.0)
+    - IQKeyboardNotification (= 1.0.3)
+    - IQTextInputViewNotification (= 1.0.5)
+  - IQKeyboardManagerSwift/Appearance (7.2.0):
+    - IQKeyboardManagerSwift/Core
+    - IQKeyboardNotification (= 1.0.3)
+    - IQTextInputViewNotification (= 1.0.5)
+  - IQKeyboardManagerSwift/Core (7.2.0):
+    - IQKeyboardNotification (= 1.0.3)
+    - IQTextInputViewNotification (= 1.0.5)
+  - IQKeyboardManagerSwift/IQKeyboardReturnKeyHandler (7.2.0):
+    - IQKeyboardNotification (= 1.0.3)
+    - IQTextInputViewNotification (= 1.0.5)
+  - IQKeyboardManagerSwift/IQKeyboardToolbarManager (7.2.0):
+    - IQKeyboardManagerSwift/Core
+    - IQKeyboardManagerSwift/IQKeyboardToolbarManager/IQKeyboardToolbar (= 7.2.0)
+    - IQKeyboardNotification (= 1.0.3)
+    - IQTextInputViewNotification (= 1.0.5)
+  - IQKeyboardManagerSwift/IQKeyboardToolbarManager/IQKeyboardToolbar (7.2.0):
+    - IQKeyboardManagerSwift/Core
+    - IQKeyboardNotification (= 1.0.3)
+    - IQTextInputViewNotification (= 1.0.5)
+  - IQKeyboardManagerSwift/IQTextView (7.2.0):
+    - IQKeyboardManagerSwift/IQKeyboardToolbarManager/IQKeyboardToolbar
+    - IQKeyboardNotification (= 1.0.3)
+    - IQTextInputViewNotification (= 1.0.5)
+  - IQKeyboardManagerSwift/Resign (7.2.0):
+    - IQKeyboardManagerSwift/Core
+    - IQKeyboardNotification (= 1.0.3)
+    - IQTextInputViewNotification (= 1.0.5)
+  - IQKeyboardNotification (1.0.3)
+  - IQTextInputViewNotification (1.0.5):
+    - IQKeyboardCore (= 1.0.5)
+  - KeychainAccess (4.2.2)
+  - Kingfisher (7.12.0)
+  - ReachabilitySwift (5.2.4)
+  - SDWebImage (5.21.7):
+    - SDWebImage/Core (= 5.21.7)
+  - SDWebImage/Core (5.21.7)
   - SVProgressHUD (2.2.5)
-  - SwiftyJSON (5.0.0)
+  - SwiftyJSON (5.0.2)
   - TabPageViewController (0.2.7)
   - Toast-Swift (5.0.0)
   - UIScrollView-InfiniteScroll (1.1.0)
-  - youtube-ios-player-helper-swift (1.1)
 
 DEPENDENCIES:
   - AACarousel
-  - Alamofire
-  - Crashlytics
+  - Alamofire (~> 5.9)
   - CRRefresh
-  - Fabric
   - FSCalendar
-  - IQKeyboardManagerSwift
-  - KeychainAccess
-  - Kingfisher
-  - ReachabilitySwift
-  - SDWebImage
+  - IQKeyboardManagerSwift (~> 7.0)
+  - KeychainAccess (~> 4.2)
+  - Kingfisher (~> 7.11)
+  - ReachabilitySwift (~> 5.2)
+  - SDWebImage (~> 5.19)
   - SVProgressHUD
-  - SwiftyJSON
+  - SwiftyJSON (~> 5.0.2)
   - TabPageViewController
   - Toast-Swift
   - UIScrollView-InfiniteScroll
-  - youtube-ios-player-helper-swift
 
 SPEC REPOS:
   trunk:
     - AACarousel
     - Alamofire
-    - Crashlytics
     - CRRefresh
-    - Fabric
     - FSCalendar
+    - IQKeyboardCore
     - IQKeyboardManagerSwift
+    - IQKeyboardNotification
+    - IQTextInputViewNotification
     - KeychainAccess
     - Kingfisher
     - ReachabilitySwift
@@ -59,27 +90,26 @@ SPEC REPOS:
     - TabPageViewController
     - Toast-Swift
     - UIScrollView-InfiniteScroll
-    - youtube-ios-player-helper-swift
 
 SPEC CHECKSUMS:
   AACarousel: e0dbd2d3153c56c36df8aa282553f20fc88e132b
-  Alamofire: afc3e7c6db61476cb45cdd23fed06bad03bbc321
-  Crashlytics: 540b7e5f5da5a042647227a5e3ac51d85eed06df
+  Alamofire: c5f37d8f438dc1d7fd3ff767f2f80fd01ca381d7
   CRRefresh: 1415d4ae06837fa7bb064c44f2e102f3ef517044
-  Fabric: 706c8b8098fff96c33c0db69cbf81f9c551d0d74
   FSCalendar: 3a5ed3636e2ba1b83ebebfcf0c2603105a6f5efe
-  IQKeyboardManagerSwift: 9ac7524fad9f9fe9a3b98c927e7772471ca546d2
-  KeychainAccess: 3b1bf8a77eb4c6ea1ce9404c292e48f948954c6b
-  Kingfisher: de969e451c81ca6c07a454bc36fea84b8b08c3c7
-  ReachabilitySwift: 4032e2f59586e11e3b0ebe15b167abdd587a388b
-  SDWebImage: 5fcdb02cc35e05fc35791ec514b191d27189f872
+  IQKeyboardCore: 28c8bf3bcd8ba5aa1570b318cbc4da94b861711e
+  IQKeyboardManagerSwift: 12d6ae3632ef744ccd033c048b566af13cc10d49
+  IQKeyboardNotification: d7382c4466c5a5adef92c7452ebf861b36050088
+  IQTextInputViewNotification: 4381fb828881983205fbee38f17da8a9fe2e835c
+  KeychainAccess: c0c4f7f38f6fc7bbe58f5702e25f7bd2f65abf51
+  Kingfisher: 53a10ea35051a436b5fb626ca2dd8f3144d755e9
+  ReachabilitySwift: 32793e867593cfc1177f5d16491e3a197d2fccda
+  SDWebImage: e9fc87c1aab89a8ab1bbd74eba378c6f53be8abf
   SVProgressHUD: 1428aafac632c1f86f62aa4243ec12008d7a51d6
-  SwiftyJSON: 36413e04c44ee145039d332b4f4e2d3e8d6c4db7
+  SwiftyJSON: f5b1bf1cd8dd53cd25887ac0eabcfd92301c6a5a
   TabPageViewController: c37a1257a50c2b50712dde61bf499768eee95b67
   Toast-Swift: 36f4720243c8582c2be243a60a51e193c761f541
   UIScrollView-InfiniteScroll: 3ef456bcbe759c19f510a383cff96e6647c98c98
-  youtube-ios-player-helper-swift: 51a3c5325317c8271d0c7985c1bbe5a252ffb2fd
 
-PODFILE CHECKSUM: 603566cd34abf517f4ac06990ce8b7791603e97f
+PODFILE CHECKSUM: 98db108ecfa68e5656bf5ea1fa5dc0cf51002988
 
-COCOAPODS: 1.8.1
+COCOAPODS: 1.16.2

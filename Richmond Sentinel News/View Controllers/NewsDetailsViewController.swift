@@ -11,6 +11,7 @@ import AVFoundation
 import AVKit
 import AACarousel
 import WebKit
+import IQKeyboardManagerSwift
 
 class NewsDetailsViewController: UIViewController, UICollectionViewDelegate, UICollectionViewDataSource, UITextFieldDelegate, UICollectionViewDelegateFlowLayout, AACarouselDelegate,WKNavigationDelegate, WKUIDelegate {
    
@@ -22,6 +23,7 @@ class NewsDetailsViewController: UIViewController, UICollectionViewDelegate, UIC
     @IBOutlet weak var imgBottom: UIButton!
     @IBOutlet weak var imgSquare: UIButton!
     @IBOutlet weak var imgMiddle: UIButton!
+    @IBOutlet weak var hgt_imgMiddle: NSLayoutConstraint!
     @IBOutlet weak var lblDescription: UILabel!
     @IBOutlet weak var txtDescription: UITextView!
     @IBOutlet weak var txtDesc_height : NSLayoutConstraint!
@@ -85,7 +87,10 @@ class NewsDetailsViewController: UIViewController, UICollectionViewDelegate, UIC
         //self.carouselView.bottomViewHeight = 100
         //self.carouselView.bottomViewHeight = 30
         self.txtSearchbox.setUpTopSearchBoxAttributes()
-        self.txtSearchbox.addRightButtonOnKeyboardWithText("Cancel", target: self, action: #selector(self.dismissKeyboard), titleText: "")
+        self.txtSearchbox.iq.addRightButton(
+            target: self,
+            configuration: IQBarButtonItemConfiguration(title: "Cancel", action: #selector(self.dismissKeyboard))
+        )
         self.vw_navigation.backgroundColor = UIColor.ColorCodes.navigationbar
         //self.view.backgroundColor = UIColor.ColorCodes.navigationbar
         
@@ -498,14 +503,14 @@ class NewsDetailsViewController: UIViewController, UICollectionViewDelegate, UIC
             self.imgAuthor.sd_setImage(with: URL(string: self.objNews.AuthorImage.ChangeSpacetoPer20()), placeholderImage: UIImage(named: ""), options: .refreshCached, completed: nil)
             self.imgAuthor.layer.borderColor = UIColor.lightGray.cgColor
             
-//            if(self.objNews.NewsSummary.count > 0)
-//            {
-//                 self.lblSummary.text = self.objNews.NewsSummary
-//            }
-//            else
-//            {
+            if(self.objNews.NewsSummary.count > 0 && self.objNews.NewsSummary != "-")
+            {
+                 self.lblSummary.text = self.objNews.NewsSummary
+            }
+            else
+            {
                 self.lblSummary.text = ""
-//            }
+            }
             
             if(self.objNews.NewsIsRead == 0)
             {
@@ -825,6 +830,11 @@ class NewsDetailsViewController: UIViewController, UICollectionViewDelegate, UIC
                     if(self.BannerAdvsArray.count > 0)
                     {
                         self.UserZoneBannerAdvsArray = self.BannerAdvsArray.filter({ $0.isUserZoneAdv == 1})
+                        self.hgt_imgMiddle.constant = (self.imgMiddle.frame.size.width * 69.0)/(320.0)
+                    }
+                    else
+                    {
+                        self.hgt_imgMiddle.constant = 0
                     }
                     
                     if(self.SquareAdvsArray.count > 0)

@@ -104,6 +104,9 @@
 		43F003082238FB800051B4A4 /* ClsCoupon.swift in Sources */ = {isa = PBXBuildFile; fileRef = 43F003072238FB800051B4A4 /* ClsCoupon.swift */; };
 		68DBA849F50350129394B183 /* Pods_Richmond_Sentinel_News.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A13D2F97786CECECB2BA456C /* Pods_Richmond_Sentinel_News.framework */; };
 		7961CFE18A8B2AE40F3FF1EC /* Pods_Richmond_Sentinel_NewsUITests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 5F26F8154EB145D093EEE039 /* Pods_Richmond_Sentinel_NewsUITests.framework */; };
+		841DBE0230AD7BF500C081CA /* YTPlayerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 841DBE0130AD7BF500C081CA /* YTPlayerView.swift */; };
+		841DBE0530AD8A3400C081CA /* YTPlayerView-iframe-player.html in Resources */ = {isa = PBXBuildFile; fileRef = 841DBE0330AD8A3400C081CA /* YTPlayerView-iframe-player.html */; };
+		841DBE0630AD8A3400C081CA /* YTPlayerView-iframe-playerIPAD.html in Resources */ = {isa = PBXBuildFile; fileRef = 841DBE0430AD8A3400C081CA /* YTPlayerView-iframe-playerIPAD.html */; };
 		842DB8372D25785700FF85BA /* SquareAdvtTblCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 842DB8362D25785700FF85BA /* SquareAdvtTblCell.swift */; };
 		F22EDC0B71A5C063D8880DEF /* Pods_Richmond_Sentinel_NewsTests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = B07E6196E6CA35E68435D869 /* Pods_Richmond_Sentinel_NewsTests.framework */; };
 /* End PBXBuildFile section */
@@ -235,6 +238,9 @@
 		43F003072238FB800051B4A4 /* ClsCoupon.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClsCoupon.swift; sourceTree = "<group>"; };
 		51BC402DA10A0A425B396549 /* Pods-Richmond Sentinel NewsUITests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Richmond Sentinel NewsUITests.release.xcconfig"; path = "Pods/Target Support Files/Pods-Richmond Sentinel NewsUITests/Pods-Richmond Sentinel NewsUITests.release.xcconfig"; sourceTree = "<group>"; };
 		5F26F8154EB145D093EEE039 /* Pods_Richmond_Sentinel_NewsUITests.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_Richmond_Sentinel_NewsUITests.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		841DBE0130AD7BF500C081CA /* YTPlayerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = YTPlayerView.swift; sourceTree = "<group>"; };
+		841DBE0330AD8A3400C081CA /* YTPlayerView-iframe-player.html */ = {isa = PBXFileReference; lastKnownFileType = text.html; path = "YTPlayerView-iframe-player.html"; sourceTree = "<group>"; };
+		841DBE0430AD8A3400C081CA /* YTPlayerView-iframe-playerIPAD.html */ = {isa = PBXFileReference; lastKnownFileType = text.html; path = "YTPlayerView-iframe-playerIPAD.html"; sourceTree = "<group>"; };
 		842DB8362D25785700FF85BA /* SquareAdvtTblCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = SquareAdvtTblCell.swift; path = "Richmond Sentinel News/Custom Cells/SquareAdvtTblCell.swift"; sourceTree = "<group>"; };
 		8714DB6A390195E048EFE089 /* Pods-Richmond SentinelTests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Richmond SentinelTests.debug.xcconfig"; path = "Pods/Target Support Files/Pods-Richmond SentinelTests/Pods-Richmond SentinelTests.debug.xcconfig"; sourceTree = "<group>"; };
 		9F3AAE6B3428B95F0788DCFA /* Pods-Richmond Sentinel.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Richmond Sentinel.release.xcconfig"; path = "Pods/Target Support Files/Pods-Richmond Sentinel/Pods-Richmond Sentinel.release.xcconfig"; sourceTree = "<group>"; };
@@ -326,6 +332,9 @@
 		43541810220AAC45004AE191 /* Utilities */ = {
 			isa = PBXGroup;
 			children = (
+				841DBE0330AD8A3400C081CA /* YTPlayerView-iframe-player.html */,
+				841DBE0430AD8A3400C081CA /* YTPlayerView-iframe-playerIPAD.html */,
+				841DBE0130AD7BF500C081CA /* YTPlayerView.swift */,
 				4337857C2226A2D8009FE6F0 /* CustomInfiniteIndicator.swift */,
 				435ED25B2213F65F00A47CF0 /* NetworkUtilities.swift */,
 				43541811220AAC70004AE191 /* ExtendedFunctionalities.swift */,
@@ -718,6 +727,8 @@
 				43221C2D22E58D90007F4117 /* splash_2688x1242.jpg in Resources */,
 				434BFFA622313DC200AF4FFE /* SquareAdvtTblCell.xib in Resources */,
 				430AC8C922326E2700DFFF67 /* img_Square_Advt.jpg in Resources */,
+				841DBE0530AD8A3400C081CA /* YTPlayerView-iframe-player.html in Resources */,
+				841DBE0630AD8A3400C081CA /* YTPlayerView-iframe-playerIPAD.html in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -754,7 +765,8 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "\"${PODS_ROOT}/Fabric/run\" 42afc6414f94d8ea2a21bcd0363e32a20272e5be ae03e56c74c7594fc7147bb5825952e960cd3b528512f907292d4805eaa47ff0\n";
+			shellScript = "
+";
 		};
 		645CE2284683AB37D8E75640 /* [CP] Check Pods Manifest.lock */ = {
 			isa = PBXShellScriptBuildPhase;
@@ -808,9 +820,13 @@
 			inputFileListPaths = (
 				"${PODS_ROOT}/Target Support Files/Pods-Richmond Sentinel News/Pods-Richmond Sentinel News-frameworks-${CONFIGURATION}-input-files.xcfilelist",
 			);
+			inputPaths = (
+			);
 			name = "[CP] Embed Pods Frameworks";
 			outputFileListPaths = (
 				"${PODS_ROOT}/Target Support Files/Pods-Richmond Sentinel News/Pods-Richmond Sentinel News-frameworks-${CONFIGURATION}-output-files.xcfilelist",
+			);
+			outputPaths = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
@@ -881,6 +897,7 @@
 				43541815220AAFDF004AE191 /* MoreListClCell.swift in Sources */,
 				435ED25A2213E63700A47CF0 /* CustomClasses.swift in Sources */,
 				43A4B0492208557700EAEC22 /* CouponCategoryWiseListViewController.swift in Sources */,
+				841DBE0230AD7BF500C081CA /* YTPlayerView.swift in Sources */,
 				4363B24F222FCE4500CFD903 /* TeamMember.swift in Sources */,
 				43541819220AD906004AE191 /* SearchViewController.swift in Sources */,
 				435ED260221417DA00A47CF0 /* ClsNews.swift in Sources */,
@@ -1106,7 +1123,7 @@
 				DEVELOPMENT_TEAM = 638BW42L7E;
 				HEADER_SEARCH_PATHS = "\"$(inherited)\"";
 				INFOPLIST_FILE = "Richmond Sentinel News/Info.plist";
-				IPHONEOS_DEPLOYMENT_TARGET = 13.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.6;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -1135,7 +1152,7 @@
 				DEVELOPMENT_TEAM = 638BW42L7E;
 				HEADER_SEARCH_PATHS = "\"$(inherited)\"";
 				INFOPLIST_FILE = "Richmond Sentinel News/Info.plist";
-				IPHONEOS_DEPLOYMENT_TARGET = 13.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.6;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -1161,6 +1178,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				DEVELOPMENT_TEAM = 638BW42L7E;
 				INFOPLIST_FILE = "Richmond SentinelTests/Info.plist";
+				IPHONEOS_DEPLOYMENT_TARGET = 15.6;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -1186,6 +1204,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				DEVELOPMENT_TEAM = 638BW42L7E;
 				INFOPLIST_FILE = "Richmond SentinelTests/Info.plist";
+				IPHONEOS_DEPLOYMENT_TARGET = 15.6;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -1210,6 +1229,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				DEVELOPMENT_TEAM = 638BW42L7E;
 				INFOPLIST_FILE = "Richmond SentinelUITests/Info.plist";
+				IPHONEOS_DEPLOYMENT_TARGET = 15.6;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -1234,6 +1254,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				DEVELOPMENT_TEAM = 638BW42L7E;
 				INFOPLIST_FILE = "Richmond SentinelUITests/Info.plist";
+				IPHONEOS_DEPLOYMENT_TARGET = 15.6;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",

@@ -48,21 +48,18 @@ class NetworkUtilities : NSObject
     
     override init() {
         super.init()
-        self.reachablity?.startListening()
-        self.reachablity?.listener = { status in
-            if let isNetworkReachable = self.reachablity?.isReachable,
-                isNetworkReachable == true {
-                print("+++++++++++++++++++++++++++++++++++++++++++++++++++++++++")
-                print("Internet Connected")
-                print("+++++++++++++++++++++++++++++++++++++++++++++++++++++++++")
-                
-                NotificationCenter.default.post(name: NSNotification.Name(rawValue: NotificationNamesConstant.keyInternetStatusChanged), object: nil, userInfo: nil)
-            } else {
-                print("+++++++++++++++++++++++++++++++++++++++++++++++++++++++++")
-                print("Internet Disconnected")
-                print("+++++++++++++++++++++++++++++++++++++++++++++++++++++++++")
-            }
-        }
+        self.reachablity?.startListening(onUpdatePerforming: { status in
+                switch status {
+                case .notReachable:
+                    print("Internet Not Connected")
+                case .reachable(.ethernetOrWiFi):
+                    print("Connected via WiFi")
+                case .reachable(.cellular):
+                    print("Connected via Cellular")
+                case .unknown:
+                    print("Unknown Status")
+                }
+            })
     }
     
     private func validateResponse(json: [String: Any]) -> String? {
@@ -124,7 +121,8 @@ class NetworkUtilities : NSObject
             //"Authorization": Utility.getDeviceToken()]
         //        let fullURL = self.makeAPIPath(with: urlString)
         //        print("Calling POST: \(fullURL)")
-        Alamofire.upload(multipartFormData: { (multipartFormData:MultipartFormData) in
+        AF.upload(
+            multipartFormData: { multipartFormData in
 //            if fromWhere == "ProfileSettingPage"
 //            {
 //                for (key, value) in imageParameters!
@@ -176,68 +174,99 @@ class NetworkUtilities : NSObject
                 multipartFormData.append((value as AnyObject).data(using: String.Encoding.utf8.rawValue)!, withName: key)
             }
             
-        }, usingThreshold: 1, to: urlString, method: .post, headers: headers) { (encodingResult:SessionManager.MultipartFormDataEncodingResult) in
-            
-            switch encodingResult {
-            case .success(let upload, _, _):
-                upload.responseJSON { response in
-                    if let json = response.result.value as? [String: Any] {
-                        print("JSON: \(json)") // serialized json response
-                        
-                        let jsonobj = JSON(json)
-                        if(response.response?.statusCode == 200)
-                        {
-                            if let data = jsonobj.dictionary!["Responsebody"] {
-                                handleCorrectResponse(with: JSON(data))
-                            } else {
-                                handleCorrectResponse(with: jsonobj)
-                            }
-                        }
-                        else
-                        {
-                            if let error = json["error"] as? String {
-                                return completion(self.wrongResponse(with: error))
-                            }
-                            else
-                            {
-                                return completion(self.wrongResponse(with: json["ExceptionMessage"] as? String))
-                            }
-                        }
-                        
-                    }else if let data = response.data {
-                        let dataString = String(data: data, encoding: .utf8)
-                        print("Data: \(String(describing: dataString))") // original server data as UTF8 string
-                        do {
-                            let json = try JSON.init(data:data)
-                            
-                            if(response.response?.statusCode == 200)
-                            {
-                                handleCorrectResponse(with: json)
-                            }
-                            else if((json.dictionary!["error"]) != nil)
-                            {
-                                return completion(self.wrongResponse(with: json.dictionary!["error"]?.string))
-                            }
-                            else
-                            {
-                                return completion(self.wrongResponse(with: nil))
-                            }
-                            
-                        } catch {
-                            print("Error while converting to json: \(error.localizedDescription)")
-                            completion(self.wrongResponse(with: error.localizedDescription))
-                        }
+        },
+              to: urlString,
+                 method: .post,
+                 headers: headers
+          )
+        .responseJSON { response in
+            switch response.result {
+            case .success(let value):
+                
+                if let json = value as? [String: Any] {
+
+                    print("JSON: \(json)")
+                    let jsonobj = JSON(json)
+                    
+                    if response.response?.statusCode == 200 {
+                       if let data = jsonobj.dictionary?["Responsebody"] {
+                           handleCorrectResponse(with: JSON(data))
+                       } else {
+                           handleCorrectResponse(with: jsonobj)
+                       }
                     } else {
-                        completion(self.wrongResponse(with: nil))
+                            if let error = json["error"] as? String {
+                                completion(self.wrongResponse(with: error))
+                            } else {
+                                completion(
+                                    self.wrongResponse(
+                                        with: json["ExceptionMessage"] as? String
+                                    )
+                                )
+                            }
                     }
-                    
-                    print(response.request as Any)  // original URL request
-                    print(response.response as Any) // URL response
-                    print(response.result.value as Any)   // result of response serialization
-                    
-                    print("check now")
+                } else {
+                        completion(self.wrongResponse(with: nil))
                 }
-                break
+                
+//                upload.responseJSON { response in
+//                    if let json = response.result.value as? [String: Any] {
+//                        print("JSON: \(json)") // serialized json response
+//                        
+//                        let jsonobj = JSON(json)
+//                        if(response.response?.statusCode == 200)
+//                        {
+//                            if let data = jsonobj.dictionary!["Responsebody"] {
+//                                handleCorrectResponse(with: JSON(data))
+//                            } else {
+//                                handleCorrectResponse(with: jsonobj)
+//                            }
+//                        }
+//                        else
+//                        {
+//                            if let error = json["error"] as? String {
+//                                return completion(self.wrongResponse(with: error))
+//                            }
+//                            else
+//                            {
+//                                return completion(self.wrongResponse(with: json["ExceptionMessage"] as? String))
+//                            }
+//                        }
+//                        
+//                    }else if let data = response.data {
+//                        let dataString = String(data: data, encoding: .utf8)
+//                        print("Data: \(String(describing: dataString))") // original server data as UTF8 string
+//                        do {
+//                            let json = try JSON.init(data:data)
+//                            
+//                            if(response.response?.statusCode == 200)
+//                            {
+//                                handleCorrectResponse(with: json)
+//                            }
+//                            else if((json.dictionary!["error"]) != nil)
+//                            {
+//                                return completion(self.wrongResponse(with: json.dictionary!["error"]?.string))
+//                            }
+//                            else
+//                            {
+//                                return completion(self.wrongResponse(with: nil))
+//                            }
+//                            
+//                        } catch {
+//                            print("Error while converting to json: \(error.localizedDescription)")
+//                            completion(self.wrongResponse(with: error.localizedDescription))
+//                        }
+//                    } else {
+//                        completion(self.wrongResponse(with: nil))
+//                    }
+//                    
+//                    print(response.request as Any)  // original URL request
+//                    print(response.response as Any) // URL response
+//                    print(response.result.value as Any)   // result of response serialization
+//                    
+//                    print("check now")
+//                }
+//                break
                 
             case .failure(let error):
                 print(error)
@@ -281,7 +310,8 @@ class NetworkUtilities : NSObject
         //        let fullURL = self.makeAPIPath(with: urlString)
         //        print("Calling POST: \(fullURL)")
         
-        Alamofire.request(urlString, method: .post, parameters: parameters, encoding: URLEncoding.httpBody, headers: headers)
+        AF.request(urlString, method: .post, parameters: parameters, encoding: URLEncoding.httpBody, headers: headers)
+        //Alamofire.request(urlString, method: .post, parameters: parameters, encoding: URLEncoding.httpBody, headers: headers)
             .responseJSON { response in
 //                if (response.response?.statusCode == 401)
 //                {
@@ -291,7 +321,7 @@ class NetworkUtilities : NSObject
 //                    Utility.hideLoader()
 //                    return
 //                }
-                if let json = response.result.value as? [String: Any] {
+                if let json = response.value as? [String: Any] {
                     print("JSON: \(json)") // serialized json response
                     
                     let jsonobj = JSON(json)
@@ -403,7 +433,7 @@ class NetworkUtilities : NSObject
 //        print("Calling POST: \(fullURL)")
         
         
-        Alamofire.request(urlString, method: .post, parameters: parameters, encoding: JSONEncoding.default, headers: headers)
+        AF.request(urlString, method: .post, parameters: parameters, encoding: JSONEncoding.default, headers: headers)
 //            .responseString{ response in
 //
 //            }
@@ -413,7 +443,7 @@ class NetworkUtilities : NSObject
                 {
                     completion(self.wrongResponse(with: response.error?.localizedDescription))
                 }
-                else if let json = response.result.value as? [String: Any] {
+                else if let json = response.value as? [String: Any] {
                     print("JSON: \(json)") // serialized json response
                    
                     let jsonobj = JSON(json)
@@ -515,7 +545,7 @@ class NetworkUtilities : NSObject
         //        print("Calling POST: \(fullURL)")
         
         
-        Alamofire.request(urlString, method: .post, parameters: parameters, encoding: JSONEncoding.default, headers: headers)
+        AF.request(urlString, method: .post, parameters: parameters, encoding: JSONEncoding.default, headers: headers)
             //            .responseString{ response in
             //
             //            }
@@ -528,7 +558,7 @@ class NetworkUtilities : NSObject
                 {
                     completion(self.wrongResponse(with: response.error?.localizedDescription))
                 }
-                else if let json = response.result.value as? [String: Any] {
+                else if let json = response.value as? [String: Any] {
                     print("JSON: \(json)") // serialized json response
 
                     let jsonobj = JSON(json)
@@ -617,8 +647,8 @@ class NetworkUtilities : NSObject
 //        //        }
         
         
-        Alamofire.request(urlString, method: .get, parameters: parameters, headers: headers).responseJSON { response in
-            if let json = response.result.value as? [String: Any] {
+        AF.request(urlString, method: .get, parameters: parameters, headers: headers).responseJSON { response in
+            if let json = response.value as? [String: Any] {
                 print("JSON: \(json)") // serialized json response
                     let jsonobj = JSON(json)
                 if(response.response?.statusCode == 200)
@@ -711,8 +741,8 @@ class NetworkUtilities : NSObject
         //        //        }
         
         
-        Alamofire.request(urlString, method: .get, parameters: parameters, headers: headers).responseJSON { response in
-            if let json = response.result.value as? [String: Any] {
+        AF.request(urlString, method: .get, parameters: parameters, headers: headers).responseJSON { response in
+            if let json = response.value as? [String: Any] {
                 print("JSON: \(json)") // serialized json response
                 let jsonobj = JSON(json)
                 if(response.response?.statusCode == 200)
@@ -805,8 +835,8 @@ class NetworkUtilities : NSObject
         //        //        }
         
         
-        Alamofire.request(urlString, method: .get, parameters: parameters, headers: headers).responseJSON { response in
-            if let json = response.result.value as? [String: Any] {
+        AF.request(urlString, method: .get, parameters: parameters, headers: headers).responseJSON { response in
+            if let json = response.value as? [String: Any] {
                 print("JSON: \(json)") // serialized json response
                 let jsonobj = JSON(json)
                 if(response.response?.statusCode == 200)
@@ -898,8 +928,8 @@ class NetworkUtilities : NSObject
         //        fullURL = urlString
         //        //        }
         
-        Alamofire.request(urlString, method: .put, parameters: parameters, encoding: JSONEncoding.default, headers: headers).responseJSON { response in
-            if let json = response.result.value as? [String: Any] {
+        AF.request(urlString, method: .put, parameters: parameters, encoding: JSONEncoding.default, headers: headers).responseJSON { response in
+            if let json = response.value as? [String: Any] {
                 print("JSON: \(json)") // serialized json response
                 let jsonobj = JSON(json)
                 if(response.response?.statusCode == 200)
