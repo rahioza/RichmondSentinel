@@ -24,6 +24,7 @@ class NewsDetailsViewController: UIViewController, UICollectionViewDelegate, UIC
     @IBOutlet weak var imgSquare: UIButton!
     @IBOutlet weak var imgMiddle: UIButton!
     @IBOutlet weak var hgt_imgMiddle: NSLayoutConstraint!
+    @IBOutlet weak var hgt_imgBottom: NSLayoutConstraint!
     @IBOutlet weak var lblDescription: UILabel!
     @IBOutlet weak var txtDescription: UITextView!
     @IBOutlet weak var txtDesc_height : NSLayoutConstraint!
@@ -831,12 +832,14 @@ class NewsDetailsViewController: UIViewController, UICollectionViewDelegate, UIC
                     {
                         self.UserZoneBannerAdvsArray = self.BannerAdvsArray.filter({ $0.isUserZoneAdv == 1})
                         self.hgt_imgMiddle.constant = (self.imgMiddle.frame.size.width * 69.0)/(320.0)
+                        self.hgt_imgBottom.constant = (self.imgMiddle.frame.size.width * 69.0)/(320.0)
                     }
                     else
                     {
                         self.hgt_imgMiddle.constant = 0
+                        self.hgt_imgBottom.constant = 0
                     }
-                    
+                                        
                     if(self.SquareAdvsArray.count > 0)
                     {
                         self.UserZoneSquareAdvsArray = self.SquareAdvsArray.filter({ $0.isUserZoneAdv == 1})

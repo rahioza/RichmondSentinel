@@ -120,7 +120,7 @@
                                 <rect key="frame" x="0.0" y="64" width="320" height="504"/>
                                 <subviews>
                                     <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="ONB-rq-gAa">
-                                        <rect key="frame" x="0.0" y="0.0" width="320" height="1045.5"/>
+                                        <rect key="frame" x="0.0" y="0.0" width="320" height="976.5"/>
                                         <subviews>
                                             <imageView hidden="YES" userInteractionEnabled="NO" contentMode="scaleToFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="2ab-6d-4Bz">
                                                 <rect key="frame" x="0.0" y="0.0" width="320" height="160"/>
@@ -403,9 +403,9 @@
                                                 <nil key="highlightedColor"/>
                                             </label>
                                             <button opaque="NO" tag="2" contentMode="scaleAspectFill" contentHorizontalAlignment="fill" contentVerticalAlignment="fill" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="fLA-tu-cNF">
-                                                <rect key="frame" x="0.0" y="956.5" width="320" height="69"/>
+                                                <rect key="frame" x="0.0" y="956.5" width="320" height="0.0"/>
                                                 <constraints>
-                                                    <constraint firstAttribute="width" secondItem="fLA-tu-cNF" secondAttribute="height" multiplier="320:69" id="c5u-im-zgR"/>
+                                                    <constraint firstAttribute="height" id="ILe-tj-w6i"/>
                                                 </constraints>
                                                 <connections>
                                                     <action selector="RedirectToAdv:" destination="qm4-JZ-SLJ" eventType="touchUpInside" id="u2A-Ou-ZNT"/>
@@ -546,6 +546,7 @@
                         <outlet property="clMoreStories" destination="XfG-K4-TNj" id="xUQ-rd-3Jm"/>
                         <outlet property="cl_latest_videos_height" destination="D1d-46-bwB" id="7ZS-iX-dvo"/>
                         <outlet property="cl_more_stories_height" destination="iUV-3V-TQj" id="La1-7E-329"/>
+                        <outlet property="hgt_imgBottom" destination="ILe-tj-w6i" id="mbx-hK-DYg"/>
                         <outlet property="hgt_imgMiddle" destination="xMD-qa-IpP" id="b7j-F4-qIy"/>
                         <outlet property="imgAuthor" destination="r9M-8V-rJc" id="ANY-u9-agg"/>
                         <outlet property="imgBottom" destination="fLA-tu-cNF" id="qEO-6d-GFS"/>
